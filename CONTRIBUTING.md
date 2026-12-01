@@ -77,6 +77,8 @@ The site is hosted on [Netlify](https://www.netlify.com). To connect or redeploy
 
 Every push to the deploy branch (`main`) triggers a production deploy. **Feature-branch pushes do not publish production.** **PRs get preview deploys by default** — each PR gets a unique URL (`deploy-preview-<PR#>--<site>.netlify.app`). Always verify the preview before merging.
 
+Netlify form detection and evaluation form email hooks are **not** configured from this repo. They are adopted in `opsdevcode/repave-aws-infra` Pulumi stack `netlify` against the existing site `zingy-lamington-a3286a`. Do not create a second Netlify site from the CLI (`netlify init` / Add new site) to “fix” Forms.
+
 ## Navigation and CTA acceptance
 
 Standing review rule (also in `.cursor/rules/html-pr-review.mdc`):

@@ -9,10 +9,10 @@ second CRM and not the Repave hosted-generate waitlist.
 Forms are not proven until all of these are true:
 
 1. `/evaluate` is on production Netlify (`opsdevco.de`), not only a PR preview.
-2. Netlify UI → project `zingy-lamington-a3286a` → Forms → **Enable form detection** (this is a UI toggle, not git).
-3. After that toggle, trigger a production deploy so Netlify parses `public/__forms.html`.
-4. Forms list shows `evaluation-request` and `evaluation-feedback`.
-5. Form notifications → Email notification to the founder inbox already on the Netlify account (do not invent an address in git).
+2. Enable form detection on project `zingy-lamington-a3286a` via Pulumi stack `netlify` in `opsdevcode/repave-aws-infra` (`PATCH /api/v1/sites/{id}` with `processing_settings.ignore_html_forms: false`). Do not create a replacement site. The Netlify UI toggle is a fallback only when `NETLIFY_API_TOKEN` is missing — not the automation path. See that repo’s `docs/company-site-netlify.md`.
+3. After form detection is on, trigger a production deploy so Netlify parses `public/__forms.html`.
+4. `GET /api/v1/sites/{id}/forms` lists `evaluation-request` and `evaluation-feedback`.
+5. Form notifications: stack `netlify` adopts existing email hooks or creates `submission_created` hooks for those form names using `NETLIFY_FORM_NOTIFY_EMAIL` / `formNotifyEmail` set to the address already on the Netlify account (do not invent an address in git).
 6. A founder submits a real request and sees the inbox row plus email.
 
 POST target is `/__forms.html`. A GET 200 on that file is not proof the POST handler is registered.

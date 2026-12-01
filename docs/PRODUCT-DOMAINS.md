@@ -13,7 +13,8 @@ Convergence is not a product and must not receive a product-style subdomain.
 | Registrar         | GoDaddy                                                       |
 | Authoritative DNS | AWS Route53                                                   |
 | DNS changes       | Pulumi (`opsdevcode/repave-aws-infra`, stack `domains`)       |
-| Company website   | Netlify (`opsdevco.de`, `www`)                                |
+| Company website   | Netlify (`opsdevco.de`, `www`; site `zingy-lamington-a3286a`) |
+| Company Forms     | Pulumi stack `netlify` in `opsdevcode/repave-aws-infra`       |
 | Product HTTP      | EKS ingress-nginx NLB (IP-mode, AWS Load Balancer Controller) |
 
 Do **not** manage product records at GoDaddy. Do **not** run
@@ -37,16 +38,16 @@ backup for the same hosts.
 
 ## Current registry
 
-| Host                        | Role                  | Serving                              |
-| --------------------------- | --------------------- | ------------------------------------ |
-| `opsdevco.de`               | Company               | Netlify                              |
-| `www.opsdevco.de`           | Company               | CNAME → apex (Netlify 301 to apex)   |
-| `opsdevco.de/products/mint` | Mint sales / adoption | Netlify company funnel               |
+| Host                        | Role                  | Serving                                                      |
+| --------------------------- | --------------------- | ------------------------------------------------------------ |
+| `opsdevco.de`               | Company               | Netlify                                                      |
+| `www.opsdevco.de`           | Company               | CNAME → apex (Netlify 301 to apex)                           |
+| `opsdevco.de/products/mint` | Mint sales / adoption | Netlify company funnel                                       |
 | `mint.opsdevco.de`          | Mint language site    | EKS ingress (specmint-language static image); Pages fallback |
-| `repave.opsdevco.de`        | Repave                | EKS / child Route53 zone             |
-| `overpass.opsdevco.de`      | Overpass              | EKS (parent Route53 alias → NLB)     |
-| `toll.opsdevco.de`          | Toll                  | EKS (parent Route53 alias → NLB)     |
-| `dispatch.opsdevco.de`      | Dispatch              | EKS (parent Route53 alias → NLB)     |
+| `repave.opsdevco.de`        | Repave                | EKS / child Route53 zone                                     |
+| `overpass.opsdevco.de`      | Overpass              | EKS (parent Route53 alias → NLB)                             |
+| `toll.opsdevco.de`          | Toll                  | EKS (parent Route53 alias → NLB)                             |
+| `dispatch.opsdevco.de`      | Dispatch              | EKS (parent Route53 alias → NLB)                             |
 
 The application registry is `PRODUCT_URLS` in `lib/site.ts`. Intended hosts
 remain `<product>.opsdevco.de`. **Visitor links on this site only go to hosts
