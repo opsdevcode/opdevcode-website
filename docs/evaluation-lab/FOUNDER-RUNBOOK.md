@@ -9,9 +9,13 @@ second CRM and not the Repave hosted-generate waitlist.
 Forms are not proven until all of these are true:
 
 1. `/evaluate` is on production Netlify (`opsdevco.de`), not only a PR preview.
-2. Site settings → Forms shows `evaluation-request` and `evaluation-feedback`.
-3. Form notifications email the founder (not configured in git).
-4. A founder submits a real request and sees the inbox row plus email.
+2. Netlify UI → project `zingy-lamington-a3286a` → Forms → **Enable form detection** (this is a UI toggle, not git).
+3. After that toggle, trigger a production deploy so Netlify parses `public/__forms.html`.
+4. Forms list shows `evaluation-request` and `evaluation-feedback`.
+5. Form notifications → Email notification to the founder inbox already on the Netlify account (do not invent an address in git).
+6. A founder submits a real request and sees the inbox row plus email.
+
+POST target is `/__forms.html`. A GET 200 on that file is not proof the POST handler is registered.
 
 Deploy previews may register forms separately from production. Local `next dev`
 POSTs fail and must not be counted as production. Honeypot field `bot-field`
