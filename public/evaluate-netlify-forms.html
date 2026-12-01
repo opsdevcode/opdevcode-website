@@ -6,7 +6,7 @@
   </head>
   <body>
     <!-- Static HTML so Netlify registers forms even when the React tree hydrates them. Do not use as a public UI. -->
-    <form name="evaluation-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <form name="evaluation-request" method="POST" netlify data-netlify="true" data-netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="evaluation-request" />
       <input name="bot-field" />
       <input name="request_ref" />
@@ -17,7 +17,7 @@
       <input name="problem" />
       <input name="consent" />
     </form>
-    <form name="evaluation-feedback" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <form name="evaluation-feedback" method="POST" netlify data-netlify="true" data-netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="evaluation-feedback" />
       <input name="bot-field" />
       <input name="request_ref" />

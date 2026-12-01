@@ -49,7 +49,7 @@ export function encodeNetlifyForm(form: HTMLFormElement): string {
 
 export async function postNetlifyForm(form: HTMLFormElement): Promise<{ ok: boolean; status: number }> {
   const body = encodeNetlifyForm(form)
-  const response = await fetch('/', {
+  const response = await fetch('/evaluate-netlify-forms.html', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
