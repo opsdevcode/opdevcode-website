@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { EVALUATE_THANKS_HREF, availableScenarios } from '@/lib/evaluation-catalog'
-import { postNetlifyForm, readAcceptedEvaluation, writeAcceptedEvaluation } from '@/lib/evaluation-session'
+import { EVAL_QUERY_REF_KEY } from '@/lib/analytics.contract.mjs'
+import {
+  postNetlifyForm,
+  readAcceptedEvaluation,
+  writeAcceptedEvaluation,
+} from '@/lib/evaluation-session'
 
 export default function EvaluateFeedbackForm() {
   const scenarios = availableScenarios()
@@ -13,9 +18,19 @@ export default function EvaluateFeedbackForm() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const fromQuery = String(params.get('ref') || '').trim()
+    let fromStored = ''
+    try {
+      fromStored = String(sessionStorage.getItem(EVAL_QUERY_REF_KEY) || '').trim()
+    } catch {
+      fromStored = ''
+    }
     const accepted = readAcceptedEvaluation()
     if (fromQuery) {
       setRequestRef(fromQuery)
+      return
+    }
+    if (fromStored) {
+      setRequestRef(fromStored)
       return
     }
     if (accepted?.request_ref) setRequestRef(accepted.request_ref)

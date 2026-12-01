@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
+import Script from 'next/script'
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from 'next/font/google'
 import './globals.css'
 import GtmClicks from '@/components/GtmClicks'
 import UmamiTracker from '@/components/UmamiTracker'
+import { UMAMI_SANITIZE_INLINE } from '@/lib/analytics.contract.mjs'
 import {
   COMPANY_LOGO_SRC,
   SITE_DESCRIPTION,
@@ -70,6 +72,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body>
+        <Script id="opsdevcode-umami-sanitize" strategy="beforeInteractive">
+          {UMAMI_SANITIZE_INLINE}
+        </Script>
         <UmamiTracker />
         <GtmClicks />
         {children}

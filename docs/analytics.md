@@ -38,7 +38,7 @@ Pageviews are native Umami pageviews. Custom events:
   `/evaluate` alone is not a start.
 - `evaluation_submit` — after a successful Netlify Forms POST from the request
   form, and Repave waitlist confirm. Direct visits to `/evaluate/thanks` do not
-  fire it. Never includes form fields.
+  fire it. Never includes form fields. Feedback POSTs do not fire it.
 
 Allowed properties: `product`, `source_surface`, `cta`, `proof_type`,
 `destination_product`. Contract: `lib/analytics.contract.mjs`.
@@ -47,7 +47,15 @@ Allowed properties: `product`, `source_surface`, `cta`, `proof_type`,
 
 Do not send names, emails, repository names, form contents, tokens, or query
 strings as custom properties. Do not call `identify`. Do not add analytics
-cookies.
+cookies. Do not put `EVAL-…` correlation labels in page URLs: Umami records
+pageview `url` and `referrer`. Feedback reuses `sessionStorage`; the thanks
+page must not append `?ref=`.
+
+A blocking `beforeInteractive` script strips `ref` from `location` and installs
+Umami `data-before-send` **before** `script.js` can send a pageview. A React
+`useEffect` on the feedback form is not the gate: Umami would already have
+captured `url`/`referrer`. UTM query params stay; only `ref` / `request_ref` /
+EVAL-… values are removed.
 
 Recommended founder-content UTM (do not hard-code post names):
 

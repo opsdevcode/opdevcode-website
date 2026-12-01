@@ -1,5 +1,9 @@
 /** Browser-only correlation for evaluation forms. Not authentication. */
 
+import { EVAL_QUERY_REF_KEY, EVAL_REF_EXACT_RE } from '@/lib/analytics.contract.mjs'
+
+export { EVAL_QUERY_REF_KEY }
+
 export const EVAL_ACCEPT_KEY = 'opsdevcode.eval.accepted'
 export const EVAL_START_KEY = 'opsdevcode.eval.start'
 
@@ -16,7 +20,7 @@ export function readAcceptedEvaluation(): AcceptedEvaluation | null {
     const parsed = JSON.parse(raw) as Partial<AcceptedEvaluation>
     if (parsed.kind !== 'request' && parsed.kind !== 'feedback') return null
     const request_ref = String(parsed.request_ref || '').trim()
-    if (!/^EVAL-\d{8}-[0-9a-f]{6}$/i.test(request_ref)) return null
+    if (!EVAL_REF_EXACT_RE.test(request_ref)) return null
     return { kind: parsed.kind, request_ref }
   } catch {
     return null
@@ -49,7 +53,9 @@ export function encodeNetlifyForm(form: HTMLFormElement): string {
 
 export const NETLIFY_FORMS_POST_PATH = '/__forms.html'
 
-export async function postNetlifyForm(form: HTMLFormElement): Promise<{ ok: boolean; status: number }> {
+export async function postNetlifyForm(
+  form: HTMLFormElement
+): Promise<{ ok: boolean; status: number }> {
   const body = encodeNetlifyForm(form)
   const response = await fetch(NETLIFY_FORMS_POST_PATH, {
     method: 'POST',
