@@ -15,7 +15,8 @@ import {
   REPAVE_PROOF_ANCHOR,
 } from '@/lib/repave-evaluation'
 import { pageMeta } from '@/lib/seo'
-import { REPAVE_EVALUATE_URL, REPAVE_PROOF_URL } from '@/lib/site'
+import { EVALUATE_HREF } from '@/lib/evaluation-catalog'
+import { REPAVE_PROOF_URL } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
@@ -83,9 +84,9 @@ export default function RepaveEvaluationPage() {
           <a className="btn primary" href={proofHref} rel="noopener noreferrer">
             Open Repave product proof
           </a>
-          <a className="btn" href={REPAVE_EVALUATE_URL} rel="noopener noreferrer">
+          <Link className="btn" href={EVALUATE_HREF}>
             Request a founder-assisted evaluation
-          </a>
+          </Link>
         </p>
         <p className="cta-follow">
           <Link href="/labs">All labs</Link>

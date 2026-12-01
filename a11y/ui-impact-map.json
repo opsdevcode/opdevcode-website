@@ -49,6 +49,9 @@
         { "path": "/labs/reclaim", "states": ["default"] },
         { "path": "/labs/mint", "states": ["default"] },
         { "path": "/labs/repave-evaluation", "states": ["default"] },
+        { "path": "/evaluate", "states": ["default"] },
+        { "path": "/evaluate/thanks", "states": ["default"] },
+        { "path": "/evaluate/feedback", "states": ["default"] },
         { "path": "/about", "states": ["default"] },
         { "path": "/services", "states": ["default"] },
         { "path": "/privacy", "states": ["default"] }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Netlify form discovery</title>
+  </head>
+  <body>
+    <!-- Static HTML so Netlify registers forms even when the React tree hydrates them. Do not use as a public UI. -->
+    <form name="evaluation-request" method="POST" netlify data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="evaluation-request" />
+      <input name="bot-field" />
+      <input name="request_ref" />
+      <input name="contact_name" />
+      <input name="email" />
+      <input name="role" />
+      <input name="scenario_id" />
+      <input name="problem" />
+      <input name="consent" />
+    </form>
+    <form name="evaluation-feedback" method="POST" netlify data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="evaluation-feedback" />
+      <input name="bot-field" />
+      <input name="request_ref" />
+      <input name="usefulness" />
+      <input name="incorrect" />
+      <input name="missing_evidence" />
+      <input name="adoption_blockers" />
+      <input name="next_scenario" />
+      <input name="byo_interest" />
+      <input name="self_hosted_interest" />
+      <input name="continue_interest" />
+    </form>
+  </body>
+</html>

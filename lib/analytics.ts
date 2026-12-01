@@ -27,6 +27,7 @@ export type GtmProperties = {
     | 'sibling_product'
     | 'other_public'
     | 'labs'
+    | 'evaluate'
   cta?: 'explore' | 'proof' | 'evaluate' | 'contact' | 'waitlist'
   proof_type?: 'lifecycle' | 'other'
   destination_product?: 'repave' | 'overpass' | 'toll' | 'dispatch'

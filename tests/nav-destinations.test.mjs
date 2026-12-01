@@ -43,6 +43,7 @@ describe('navigation destinations', () => {
       'src/app/products/mint/integration-authors/page.tsx',
       'src/app/architecture/page.tsx',
       'src/app/labs/page.tsx',
+      'src/app/evaluate/page.tsx',
       'src/app/approach/page.tsx',
       'src/app/about/page.tsx',
       'src/app/services/page.tsx',

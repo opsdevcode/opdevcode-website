@@ -255,6 +255,63 @@
   font-size: var(--text-sm);
 }
 
+.eval-form {
+  display: grid;
+  gap: 16px;
+  max-width: 40rem;
+  margin: 0 0 var(--space-32);
+}
+
+.eval-field {
+  display: grid;
+  gap: 6px;
+}
+
+.eval-field label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.eval-field input,
+.eval-field select,
+.eval-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.eval-field--consent {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px 12px;
+}
+
+.eval-field--consent input {
+  width: auto;
+  margin-top: 4px;
+}
+
+.eval-honeypot {
+  position: absolute;
+  left: -10000px;
+  height: 0;
+  overflow: hidden;
+}
+
+.eval-ref {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.eval-form-error {
+  margin: 0;
+  color: #9b1c1c;
+  font-size: var(--text-sm);
+}
+
 .eval-transcript {
   overflow: auto;
   max-height: 28rem;
