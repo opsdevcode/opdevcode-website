@@ -23,8 +23,10 @@ export default function PrivacyPage() {
           <div>
             <h2>What we collect</h2>
             <p>
-              If you email OpsDevCode, we have your email and whatever you send. It is used to
-              respond and do the work. It is not sold or shared.
+              If you email OpsDevCode, we have your email and whatever you send. Guided evaluation
+              and feedback forms on /evaluate are stored in the company site form inbox and emailed
+              to the founder. They are used to schedule evaluations, not sold, not public, and not
+              sent to Umami.
             </p>
           </div>
           <div>

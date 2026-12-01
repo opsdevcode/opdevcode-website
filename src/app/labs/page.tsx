@@ -80,7 +80,10 @@ export default function LabsPage() {
         </ol>
         <h2>What these labs are not</h2>
         <ul>
-          <li>Not a signup. Evaluation stays on Repave waitlist and Calendly.</li>
+          <li>
+            Not a signup. Guided evaluation is <Link href="/evaluate">/evaluate</Link>. Hosted
+            generate waitlist stays on Repave.
+          </li>
           <li>Not live-cloud discovery. Overpass citations are posted, simulated facts.</li>
           <li>
             Not a destroy button. REQUEST_RECLAIM is intent. Verified reclaim needs present+0.
