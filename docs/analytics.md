@@ -33,10 +33,12 @@ Pageviews are native Umami pageviews. Custom events:
 - `product_explore` — click toward a product host
 - `evaluation_cta` — waitlist, evaluate, Calendly, or contact
 - `proof_view` — Repave `/proof`, company `/labs` evidence panels (`proof_type: other`), and the recorded Repave evaluation (`/labs/repave-evaluation`, `proof_type: lifecycle`)
-- `evaluation_start` — `/evaluate`, simulated labs, and `/labs/mint`
-  (`product: mint`)
-- `evaluation_submit` — company `/evaluate/thanks` after a form POST, and
-  Repave waitlist confirm. Never includes form fields.
+- `evaluation_start` — first focus on the `/evaluate` request form (once per
+  browser session), simulated labs, and `/labs/mint` (`product: mint`). Opening
+  `/evaluate` alone is not a start.
+- `evaluation_submit` — after a successful Netlify Forms POST from the request
+  form, and Repave waitlist confirm. Direct visits to `/evaluate/thanks` do not
+  fire it. Never includes form fields.
 
 Allowed properties: `product`, `source_surface`, `cta`, `proof_type`,
 `destination_product`. Contract: `lib/analytics.contract.mjs`.

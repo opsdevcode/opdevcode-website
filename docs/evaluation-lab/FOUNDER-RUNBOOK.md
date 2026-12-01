@@ -4,6 +4,19 @@ Public catalog: `/evaluate`. Requests use Netlify Forms (`evaluation-request`).
 Feedback uses `evaluation-feedback`. This is the company form inbox — not a
 second CRM and not the Repave hosted-generate waitlist.
 
+## Launch blockers (production)
+
+Forms are not proven until all of these are true:
+
+1. `/evaluate` is on production Netlify (`opsdevco.de`), not only a PR preview.
+2. Site settings → Forms shows `evaluation-request` and `evaluation-feedback`.
+3. Form notifications email the founder (not configured in git).
+4. A founder submits a real request and sees the inbox row plus email.
+
+Deploy previews may register forms separately from production. Local `next dev`
+POSTs fail and must not be counted as production. Honeypot field `bot-field`
+must stay empty. Correlation `EVAL-…` values are labels, not authentication.
+
 ## Workflow
 
 REQUESTED → REVIEWED → ACCEPTED or DECLINED → PREPARED → ACTIVE → COMPLETED →

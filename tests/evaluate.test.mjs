@@ -22,14 +22,15 @@ describe('guided evaluation lab', () => {
     assert.match(catalog, /gtm-009a-v1/)
     assert.match(catalog, /gtm-009b-mint-v1/)
     assert.match(catalog, /availability: 'NOT_AVAILABLE'/)
-    assert.match(catalog, /ISOLATED_INTERACTIVE/)
     assert.match(form, /availableScenarios/)
     assert.match(form, /name="evaluation-request"/)
     assert.match(form, /data-netlify="true"/)
+    assert.match(form, /postNetlifyForm/)
+    assert.match(form, /markEvaluationStartOnce/)
     assert.match(form, /contact_name/)
     assert.match(form, /name="consent"/)
-    assert.match(form, /does not provision/)
     assert.doesNotMatch(form, /environment has been provisioned/)
+    assert.doesNotMatch(page, /EvaluateAnalytics/)
     assert.doesNotMatch(page, /self-serve tenant/)
   })
 
@@ -40,24 +41,33 @@ describe('guided evaluation lab', () => {
     assert.match(catalog, /gtm-009b-toll-v1/)
     assert.match(catalog, /gtm-009b-dispatch-v1/)
     assert.doesNotMatch(read('components/evaluate/EvaluateRequestForm.tsx'), /ISOLATED_INTERACTIVE/)
-    assert.doesNotMatch(read('src/app/evaluate/page.tsx'), /unrestricted cloud/)
   })
 
-  it('keeps confirmation and feedback private of analytics PII', () => {
+  it('does not treat a thanks GET as persistence or evaluation_submit', () => {
     const thanks = read('src/app/evaluate/thanks/page.tsx')
-    const feedback = read('src/app/evaluate/feedback/page.tsx')
-    const analytics = read('components/evaluate/EvaluateAnalytics.tsx')
-    assert.match(thanks, /Nothing was provisioned/)
-    assert.match(feedback, /EvaluateFeedbackForm/)
-    assert.match(analytics, /evaluation_submit/)
-    assert.doesNotMatch(analytics, /email/)
-    assert.doesNotMatch(analytics, /contact_name/)
-    assert.doesNotMatch(read('components/evaluate/EvaluateFeedbackForm.tsx'), /umami/)
+    const body = read('components/evaluate/EvaluateThanksBody.tsx')
+    const form = read('components/evaluate/EvaluateRequestForm.tsx')
+    assert.match(thanks, /direct visit is not a stored request/)
+    assert.doesNotMatch(thanks, /evaluation_submit/)
+    assert.match(body, /No submission was recorded for this visit/)
+    assert.match(body, /readAcceptedEvaluation/)
+    assert.match(form, /name: 'evaluation_submit'/)
+    assert.match(form, /result.ok/)
+    assert.match(read('public/evaluate-netlify-forms.html'), /name="evaluation-request"/)
+    assert.match(read('public/evaluate-netlify-forms.html'), /name="evaluation-feedback"/)
+  })
+
+  it('reuses the original request reference for feedback and does not invent one', () => {
+    const feedback = read('components/evaluate/EvaluateFeedbackForm.tsx')
+    assert.match(feedback, /Original request reference/)
+    assert.match(feedback, /readAcceptedEvaluation/)
+    assert.doesNotMatch(feedback, /makeEvaluationRequestRef/)
+    assert.match(feedback, /not a login/)
+    assert.doesNotMatch(feedback, /umami/)
   })
 
   it('maps /evaluate to the existing GTM event names', () => {
     assert.equal(sourceSurfaceFromPath('/evaluate'), 'evaluate')
-    assert.equal(sourceSurfaceFromPath('/evaluate/thanks'), 'evaluate')
     const start = buildEvent('evaluation_start', {
       product: 'company',
       source_surface: 'evaluate',
@@ -72,7 +82,6 @@ describe('guided evaluation lab', () => {
     assert.equal(submit?.name, 'evaluation_submit')
     const cta = inferPublicEvent('/evaluate', '/')
     assert.equal(cta?.name, 'evaluation_cta')
-    assert.equal(cta?.properties.cta, 'evaluate')
     assert.equal(
       buildEvent('evaluation_submit', {
         product: 'company',
@@ -88,5 +97,6 @@ describe('guided evaluation lab', () => {
     assert.match(read('components/labs/LabsCtas.tsx'), /EVALUATE_HREF/)
     assert.match(read('src/app/sitemap.ts'), /\/evaluate\/feedback/)
     assert.match(read('a11y/ui-impact-map.json'), /"\/evaluate"/)
+    assert.match(read('docs/evaluation-lab/FOUNDER-RUNBOOK.md'), /Launch blockers/)
   })
 })

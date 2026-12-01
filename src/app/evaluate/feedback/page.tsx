@@ -20,8 +20,9 @@ export default function EvaluateFeedbackPage() {
         <p className="rail-label">Evaluation</p>
         <h1 className="page-title">Evaluation feedback</h1>
         <p className="lede">
-          Tell the founder what was useful, incorrect, or blocking. This stays private. It does not
-          identify you in Umami.
+          Tell the founder what was useful, incorrect, or blocking. Paste the original EVAL
+          reference from the request. That label is not a login. This stays private and is not sent
+          to Umami.
         </p>
         <EvaluateFeedbackForm />
         <p className="cta-follow">

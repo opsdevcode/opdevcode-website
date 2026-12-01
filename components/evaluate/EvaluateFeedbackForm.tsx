@@ -1,20 +1,67 @@
 'use client'
 
-import { useMemo } from 'react'
-import { EVALUATE_THANKS_HREF, availableScenarios, makeEvaluationRequestRef } from '@/lib/evaluation-catalog'
+import { useEffect, useState } from 'react'
+import { EVALUATE_THANKS_HREF, availableScenarios } from '@/lib/evaluation-catalog'
+import { postNetlifyForm, readAcceptedEvaluation, writeAcceptedEvaluation } from '@/lib/evaluation-session'
 
 export default function EvaluateFeedbackForm() {
   const scenarios = availableScenarios()
-  const fallbackRef = useMemo(() => makeEvaluationRequestRef(), [])
+  const [requestRef, setRequestRef] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const fromQuery = String(params.get('ref') || '').trim()
+    const accepted = readAcceptedEvaluation()
+    if (fromQuery) {
+      setRequestRef(fromQuery)
+      return
+    }
+    if (accepted?.request_ref) setRequestRef(accepted.request_ref)
+  }, [])
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setError('')
+    const form = event.currentTarget
+    const honeypot = String(new FormData(form).get('bot-field') || '')
+    if (honeypot) {
+      setError('This host did not accept that submission.')
+      return
+    }
+    const ref = String(new FormData(form).get('request_ref') || '').trim()
+    if (!ref) {
+      setError('Enter the correlation reference from the original evaluation request.')
+      return
+    }
+    setBusy(true)
+    try {
+      const result = await postNetlifyForm(form)
+      if (!result.ok) {
+        setError(
+          `This host did not store the feedback (HTTP ${result.status}). Netlify Forms must be registered on the production site.`
+        )
+        return
+      }
+      writeAcceptedEvaluation({ kind: 'feedback', request_ref: ref })
+      window.location.assign(`${EVALUATE_THANKS_HREF}?kind=feedback`)
+    } catch {
+      setError('This host could not reach Netlify Forms. Feedback was not stored.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <form
       className="eval-form"
       name="evaluation-feedback"
       method="POST"
-      action={`${EVALUATE_THANKS_HREF}?kind=feedback`}
+      action="/"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
+      onSubmit={onSubmit}
     >
       <input type="hidden" name="form-name" value="evaluation-feedback" />
       <p className="eval-honeypot">
@@ -22,8 +69,20 @@ export default function EvaluateFeedbackForm() {
         <input id="fb-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
       </p>
       <div className="eval-field">
-        <label htmlFor="fb-ref">Request reference</label>
-        <input id="fb-ref" name="request_ref" type="text" defaultValue={fallbackRef} required />
+        <label htmlFor="fb-ref">Original request reference</label>
+        <input
+          id="fb-ref"
+          name="request_ref"
+          type="text"
+          required
+          value={requestRef}
+          onChange={(event) => setRequestRef(event.target.value)}
+          autoComplete="off"
+        />
+        <p className="lab-hint">
+          Use the EVAL-… label from the evaluation request. It is a correlation id, not a login.
+          This form does not invent a new reference.
+        </p>
       </div>
       <div className="eval-field">
         <label htmlFor="fb-useful">Usefulness</label>
@@ -84,11 +143,16 @@ export default function EvaluateFeedbackForm() {
         </select>
       </div>
       <p className="note">
-        Feedback is stored privately with the founder. It is not sent to Umami and is not a public
-        review.
+        Feedback is stored privately with the founder after a successful POST. It is not sent to
+        Umami and is not a public review.
       </p>
-      <button className="btn primary" type="submit">
-        Send feedback
+      {error ? (
+        <p className="eval-form-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <button className="btn primary" type="submit" disabled={busy || !requestRef.trim()}>
+        {busy ? 'Submitting…' : 'Send feedback'}
       </button>
     </form>
   )

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
-import EvaluateAnalytics from '@/components/evaluate/EvaluateAnalytics'
 import EvaluateRequestForm from '@/components/evaluate/EvaluateRequestForm'
 import NetlifyFormDetect from '@/components/evaluate/NetlifyFormDetect'
 import { EVALUATION_SCENARIOS, EVALUATE_FEEDBACK_HREF, EVALUATE_HREF } from '@/lib/evaluation-catalog'
@@ -19,7 +18,6 @@ export const metadata: Metadata = pageMeta({
 export default function EvaluatePage() {
   return (
     <PageFrame>
-      <EvaluateAnalytics event="evaluation_start" />
       <NetlifyFormDetect />
       <section className="section labs-hub">
         <p className="rail-label">Evaluation</p>
