@@ -4,9 +4,15 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  EVAL_QUERY_REF_KEY,
+  UMAMI_BEFORE_SEND_NAME,
+  UMAMI_SANITIZE_INLINE,
   analyticsBuildEnabled,
   buildEvent,
+  captureAndStripEvalRefFromLocation,
   inferPublicEvent,
+  sanitizeAnalyticsHref,
+  sanitizeAnalyticsPayload,
   sourceSurfaceFromPath,
   trackerEnabled,
 } from '../lib/analytics.contract.mjs'
@@ -173,6 +179,59 @@ describe('public-estate analytics contract', { concurrency: false }, () => {
     assert.match(privacy, /not product evidence/)
     assert.match(layout, /UmamiTracker/)
     assert.match(layout, /GtmClicks/)
+    assert.match(layout, /strategy="beforeInteractive"/)
+    assert.match(layout, /UMAMI_SANITIZE_INLINE/)
     assert.doesNotMatch(privacy, /No analytics, no tracking pixels, no cookies/)
+    const tracker = readFileSync(join(root, 'components/UmamiTracker.tsx'), 'utf8')
+    assert.match(tracker, /captureAndStripEvalRefFromLocation/)
+    assert.match(tracker, /data-before-send=\{UMAMI_BEFORE_SEND_NAME\}/)
+    const captureIdx = tracker.indexOf('captureAndStripEvalRefFromLocation')
+    const activeIdx = tracker.indexOf('setActive(trackerEnabled')
+    assert.equal(captureIdx >= 0 && captureIdx < activeIdx, true)
+  })
+
+  it('strips evaluation refs from href, referrer, and payload data without dropping UTM', () => {
+    assert.equal(
+      sanitizeAnalyticsHref('/evaluate/feedback?ref=EVAL-20261201-5c7fb9'),
+      '/evaluate/feedback'
+    )
+    assert.equal(
+      sanitizeAnalyticsHref(
+        '/evaluate/feedback?ref=EVAL-20261201-5c7fb9&utm_source=linkedin&utm_medium=organic_social'
+      ),
+      '/evaluate/feedback?utm_source=linkedin&utm_medium=organic_social'
+    )
+    assert.equal(
+      sanitizeAnalyticsHref('/evaluate/thanks?kind=request'),
+      '/evaluate/thanks?kind=request'
+    )
+    assert.equal(
+      sanitizeAnalyticsHref('https://opsdevco.de/evaluate/feedback?ref=EVAL-20261201-5c7fb9'),
+      'https://opsdevco.de/evaluate/feedback'
+    )
+    const payload = sanitizeAnalyticsPayload('event', {
+      url: '/evaluate/feedback?ref=EVAL-20261201-5c7fb9',
+      referrer: '/evaluate/thanks?kind=request&ref=EVAL-20261201-5c7fb9',
+      data: { product: 'company', request_ref: 'EVAL-20261201-5c7fb9' },
+    })
+    assert.equal(payload?.url, '/evaluate/feedback')
+    assert.equal(payload?.referrer, '/evaluate/thanks?kind=request')
+    assert.equal('request_ref' in (payload?.data || {}), false)
+    assert.equal(JSON.stringify(payload).includes('EVAL-'), false)
+    const loc = { href: 'https://opsdevco.de/evaluate/feedback?ref=EVAL-20261201-aabbcc' }
+    const hist = {
+      state: null,
+      replaceState(_s, _t, url) {
+        loc.href = `https://opsdevco.de${url}`
+      },
+    }
+    const store = new Map()
+    const fakeStore = { setItem: (k, v) => store.set(k, v), getItem: (k) => store.get(k) }
+    assert.equal(captureAndStripEvalRefFromLocation(loc, hist, fakeStore), true)
+    assert.equal(store.get(EVAL_QUERY_REF_KEY), 'EVAL-20261201-aabbcc')
+    assert.equal(loc.href.includes('ref='), false)
+    assert.match(UMAMI_SANITIZE_INLINE, new RegExp(UMAMI_BEFORE_SEND_NAME))
+    assert.match(UMAMI_SANITIZE_INLINE, /replaceState/)
+    assert.doesNotMatch(UMAMI_SANITIZE_INLINE, /beforeInteractive/)
   })
 })

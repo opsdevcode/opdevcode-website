@@ -51,6 +51,12 @@ cookies. Do not put `EVAL-…` correlation labels in page URLs: Umami records
 pageview `url` and `referrer`. Feedback reuses `sessionStorage`; the thanks
 page must not append `?ref=`.
 
+A blocking `beforeInteractive` script strips `ref` from `location` and installs
+Umami `data-before-send` **before** `script.js` can send a pageview. A React
+`useEffect` on the feedback form is not the gate: Umami would already have
+captured `url`/`referrer`. UTM query params stay; only `ref` / `request_ref` /
+EVAL-… values are removed.
+
 Recommended founder-content UTM (do not hard-code post names):
 
 `utm_source=linkedin&utm_medium=organic_social&utm_campaign=founder_content&utm_content=<stable-post-topic>`

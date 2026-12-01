@@ -67,7 +67,8 @@ describe('guided evaluation lab', () => {
     assert.doesNotMatch(feedback, /makeEvaluationRequestRef/)
     assert.match(feedback, /not a login/)
     assert.doesNotMatch(feedback, /umami/)
-    assert.match(feedback, /replaceState/)
+    assert.match(feedback, /EVAL_QUERY_REF_KEY/)
+    assert.doesNotMatch(feedback, /replaceState/)
     assert.equal(
       buildEvent('evaluation_submit', {
         product: 'company',

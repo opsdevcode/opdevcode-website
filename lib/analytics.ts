@@ -4,9 +4,15 @@ export {
   ALLOWED_DOMAINS,
   SCRIPT_URL,
   TRACKED_HOSTS,
+  UMAMI_BEFORE_SEND_NAME,
+  UMAMI_SANITIZE_INLINE,
+  EVAL_QUERY_REF_KEY,
   allowedDomainsAttr,
   analyticsBuildEnabled,
+  captureAndStripEvalRefFromLocation,
   inferPublicEvent,
+  sanitizeAnalyticsHref,
+  sanitizeAnalyticsPayload,
   sourceSurfaceFromPath,
   trackerEnabled,
 } from './analytics.contract.mjs'
@@ -41,6 +47,10 @@ export type GtmEvent = {
 declare global {
   interface Window {
     umami?: { track: (name: string, data?: Record<string, string>) => void }
+    opsdevcodeUmamiBeforeSend?: (
+      type: string,
+      payload: Record<string, unknown>
+    ) => Record<string, unknown>
   }
 }
 
