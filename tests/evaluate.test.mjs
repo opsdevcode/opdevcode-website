@@ -100,4 +100,14 @@ describe('guided evaluation lab', () => {
     assert.match(read('a11y/ui-impact-map.json'), /"\/evaluate"/)
     assert.match(read('docs/evaluation-lab/FOUNDER-RUNBOOK.md'), /Launch blockers/)
   })
+
+  it('points form detection at infra IaC rather than a UI-only toggle', () => {
+    const runbook = read('docs/evaluation-lab/FOUNDER-RUNBOOK.md')
+    assert.match(runbook, /repave-aws-infra/)
+    assert.match(runbook, /stack `netlify`/)
+    assert.match(runbook, /ignore_html_forms/)
+    assert.match(runbook, /GET 200 on that file is not proof/)
+    assert.doesNotMatch(runbook, /this is a UI toggle, not git/)
+    assert.match(read('docs/CLI-SETUP.md'), /stack `netlify`/)
+  })
 })
