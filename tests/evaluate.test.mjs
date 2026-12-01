@@ -53,8 +53,9 @@ describe('guided evaluation lab', () => {
     assert.match(body, /readAcceptedEvaluation/)
     assert.match(form, /name: 'evaluation_submit'/)
     assert.match(form, /result.ok/)
-    assert.match(read('public/evaluate-netlify-forms.html'), /name="evaluation-request"/)
-    assert.match(read('public/evaluate-netlify-forms.html'), /name="evaluation-feedback"/)
+    assert.match(read('public/__forms.html'), /name="evaluation-request"/)
+    assert.match(read('public/__forms.html'), /name="evaluation-feedback"/)
+    assert.match(read('lib/evaluation-session.ts'), /NETLIFY_FORMS_POST_PATH = '\/__forms.html'/)
   })
 
   it('reuses the original request reference for feedback and does not invent one', () => {

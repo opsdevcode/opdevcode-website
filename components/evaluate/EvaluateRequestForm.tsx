@@ -81,7 +81,7 @@ export default function EvaluateRequestForm() {
       className="eval-form"
       name="evaluation-request"
       method="POST"
-      action="/evaluate-netlify-forms.html"
+      action="/__forms.html"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
       onSubmit={onSubmit}
