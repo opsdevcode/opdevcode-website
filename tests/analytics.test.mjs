@@ -96,6 +96,15 @@ describe('public-estate analytics contract', { concurrency: false }, () => {
       null
     )
     assert.equal(
+      buildEvent('evaluation_submit', {
+        product: 'company',
+        source_surface: 'evaluate',
+        cta: 'evaluate',
+        request_ref: 'EVAL-20261201-5c7fb9',
+      }),
+      null
+    )
+    assert.equal(
       buildEvent('product_explore', {
         product: 'not-a-product',
         source_surface: 'company_home',

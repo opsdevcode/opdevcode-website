@@ -56,6 +56,8 @@ describe('guided evaluation lab', () => {
     assert.match(read('public/__forms.html'), /name="evaluation-request"/)
     assert.match(read('public/__forms.html'), /name="evaluation-feedback"/)
     assert.match(read('lib/evaluation-session.ts'), /NETLIFY_FORMS_POST_PATH = '\/__forms.html'/)
+    assert.doesNotMatch(body, /\?ref=/)
+    assert.match(body, /href=\{EVALUATE_FEEDBACK_HREF\}/)
   })
 
   it('reuses the original request reference for feedback and does not invent one', () => {
@@ -65,6 +67,15 @@ describe('guided evaluation lab', () => {
     assert.doesNotMatch(feedback, /makeEvaluationRequestRef/)
     assert.match(feedback, /not a login/)
     assert.doesNotMatch(feedback, /umami/)
+    assert.match(feedback, /replaceState/)
+    assert.equal(
+      buildEvent('evaluation_submit', {
+        product: 'company',
+        source_surface: 'evaluate',
+        request_ref: 'EVAL-20261201-5c7fb9',
+      }),
+      null
+    )
   })
 
   it('maps /evaluate to the existing GTM event names', () => {

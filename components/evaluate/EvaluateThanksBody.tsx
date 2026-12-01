@@ -33,8 +33,6 @@ export default function EvaluateThanksBody() {
     )
   }
 
-  const feedbackHref = `${EVALUATE_FEEDBACK_HREF}?ref=${encodeURIComponent(accepted.request_ref)}`
-
   return (
     <>
       <h1 className="page-title">
@@ -52,7 +50,7 @@ export default function EvaluateThanksBody() {
       </p>
       <p className="cta-follow">
         <Link href={EVALUATE_HREF}>Back to evaluation</Link>
-        <Link href={feedbackHref}>Send feedback with this reference</Link>
+        <Link href={EVALUATE_FEEDBACK_HREF}>Send feedback with this reference</Link>
         <Link href="/labs">Labs</Link>
       </p>
     </>

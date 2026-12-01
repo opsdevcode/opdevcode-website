@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { EVALUATE_THANKS_HREF, availableScenarios } from '@/lib/evaluation-catalog'
-import { postNetlifyForm, readAcceptedEvaluation, writeAcceptedEvaluation } from '@/lib/evaluation-session'
+import {
+  postNetlifyForm,
+  readAcceptedEvaluation,
+  writeAcceptedEvaluation,
+} from '@/lib/evaluation-session'
 
 export default function EvaluateFeedbackForm() {
   const scenarios = availableScenarios()
@@ -16,6 +20,13 @@ export default function EvaluateFeedbackForm() {
     const accepted = readAcceptedEvaluation()
     if (fromQuery) {
       setRequestRef(fromQuery)
+      // Same-session thanks links no longer put EVAL-… in the URL. Strip leftover
+      // ?ref= so Umami pageviews/referrers do not keep the correlation label.
+      if (params.has('ref')) {
+        params.delete('ref')
+        const next = `${window.location.pathname}${params.toString() ? `?${params}` : ''}${window.location.hash}`
+        window.history.replaceState(window.history.state, '', next)
+      }
       return
     }
     if (accepted?.request_ref) setRequestRef(accepted.request_ref)
