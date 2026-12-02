@@ -1,6 +1,6 @@
 # Public direction contract
 
-Source of truth: [`lib/public-direction.ts`](../lib/public-direction.ts).
+Shipped payload: [`lib/public-direction.ts`](../lib/public-direction.ts). Process labels: [`lib/public-direction.disclosure.ts`](../lib/public-direction.disclosure.ts) (tests and docs only; pages must not import it).
 
 Public routes: `/direction` (availability) and `/updates` (sequenced facts). There is no company blog; `/updates` is not a dated feed.
 
@@ -12,7 +12,7 @@ Public routes: `/direction` (availability) and `/updates` (sequenced facts). The
 | `CONTROLLED` | Partner or evaluator material. Not stored here.                                  | No                   |
 | `PRIVATE`    | Default. Unpublished work, strategy, and schedules.                              | No                   |
 
-Default disclosure is `PRIVATE`. Adding a row without `disclosure: 'PUBLIC'` is a contract break. Tests refuse `CONTROLLED` or `PRIVATE` objects in the shipped arrays.
+Default disclosure is `PRIVATE`. The shipped payload has no classification tokens. Pages must not import the process module. Export scan fails if `CONTROLLED` or quoted `PRIVATE` appear in `out/`.
 
 ## Availability ladder
 
@@ -28,7 +28,8 @@ Only [`PUBLIC_MINT_SPECMINT_ALLOWLIST`](../lib/public-direction.ts) may mention 
 
 - No dates, quarters, or unpublished work on the public routes
 - No private schedules in client JS, source maps, `out/`, or page metadata
+- `CONTROLLED` and quoted `PRIVATE` stay out of the client bundle
 - `productionBrowserSourceMaps` is false
-- `scripts/scan-public-direction-leakage.mjs` scans the contract, pages, and `out/` when present
+- `scripts/scan-public-direction-leakage.mjs` scans the payload, pages, process module, and `out/` when present
 
 Promotion of new facts is a founder content review, then an allowlist PR. The review workflow is not stored in this public repository.

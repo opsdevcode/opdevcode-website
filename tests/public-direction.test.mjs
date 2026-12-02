@@ -12,21 +12,23 @@ function read(rel) {
 }
 
 const contract = read('lib/public-direction.ts')
+const disclosure = read('lib/public-direction.disclosure.ts')
 const directionPage = read('src/app/direction/page.tsx')
 const updatesPage = read('src/app/updates/page.tsx')
 
 describe('public direction contract', () => {
-  it('defaults disclosure to PRIVATE and ships only PUBLIC rows', () => {
-    assert.match(contract, /DEFAULT_DISCLOSURE: DisclosureLevel = 'PRIVATE'/)
-    assert.match(contract, /SHIPPED_DISCLOSURE: DisclosureLevel = 'PUBLIC'/)
-    assert.match(contract, /DISCLOSURE_LEVELS = \['PUBLIC', 'CONTROLLED', 'PRIVATE'\]/)
-    const shipped = [...contract.matchAll(/disclosure: '([A-Z]+)'/g)].map((m) => m[1])
-    assert.ok(shipped.length >= 10)
-    for (const level of shipped) {
-      assert.equal(level, 'PUBLIC')
-    }
-    assert.doesNotMatch(contract, /disclosure: 'CONTROLLED'/)
-    assert.doesNotMatch(contract, /disclosure: 'PRIVATE'/)
+  it('keeps classification tokens off the shipped payload', () => {
+    assert.match(disclosure, /DEFAULT_DISCLOSURE: DisclosureLevel = 'PRIVATE'/)
+    assert.match(disclosure, /SHIPPED_DISCLOSURE: DisclosureLevel = 'PUBLIC'/)
+    assert.match(disclosure, /DISCLOSURE_LEVELS = \['PUBLIC', 'CONTROLLED', 'PRIVATE'\]/)
+    assert.doesNotMatch(contract, /CONTROLLED/)
+    assert.doesNotMatch(contract, /['"]PRIVATE['"]/)
+    assert.doesNotMatch(contract, /DEFAULT_DISCLOSURE/)
+    assert.doesNotMatch(contract, /DISCLOSURE_LEVELS/)
+    assert.doesNotMatch(contract, /disclosure:\s*['"]PUBLIC['"]/)
+    assert.doesNotMatch(directionPage, /public-direction\.disclosure/)
+    assert.doesNotMatch(updatesPage, /public-direction\.disclosure/)
+    assert.doesNotMatch(contract, /public-direction\.disclosure/)
   })
 
   it('covers all five families on the availability ladder', () => {

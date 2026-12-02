@@ -85,7 +85,7 @@ Standing review rule (also in `.cursor/rules/html-pr-review.mdc`):
 
 - Nav, cards, and CTAs must have real destinations. No `#`, empty, placeholder, or fake-available actions.
 - Hash links are in-page navigation only when the label says so (skip to content, on-page section list). Do not use `#products`, `#architecture`, `#pricing`, or `#contact` as the destination for those topics — use `/products`, `/architecture`, `/services`, `/about`, `/direction`, `/updates`, Calendly, or mailto.
-- Public availability and sequenced facts ship only from the allowlist in [`lib/public-direction.ts`](lib/public-direction.ts). See [`docs/public-direction.md`](docs/public-direction.md).
+- Public availability and sequenced facts ship only from the allowlist in [`lib/public-direction.ts`](lib/public-direction.ts). Process classification lives in [`lib/public-direction.disclosure.ts`](lib/public-direction.disclosure.ts) and must not be imported by pages. See [`docs/public-direction.md`](docs/public-direction.md).
 - Reuse existing pages. Do not create thin pages just to retire an anchor.
 - Links navigate; buttons act. Keep native new-tab behavior on external URLs.
 - Accept a change only after desktop, mobile menu, keyboard (focus, skip link, Escape), direct URL load, Back, and product-selection journeys work.

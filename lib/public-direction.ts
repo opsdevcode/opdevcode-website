@@ -1,11 +1,9 @@
 /**
- * Public direction data contract.
- *
- * Disclosure defaults to PRIVATE. CONTROLLED and PRIVATE material is not stored
- * in this repository. Only rows classified PUBLIC may appear on /direction and
+ * Public direction payload. The only data that may appear on /direction and
  * /updates, in client bundles, metadata, or build artifacts.
  *
  * Mint and SpecMint facts ship only through PUBLIC_MINT_SPECMINT_ALLOWLIST.
+ * Do not import process classification modules from pages or this file.
  */
 
 import { MINT_GET_STARTED_HREF, MINT_HUB_HREF } from '@/lib/mint-journey'
@@ -18,15 +16,6 @@ import {
   REPAVE_PROOF_URL,
   SPECMINT_PLATFORM_URL,
 } from '@/lib/site'
-
-export const DISCLOSURE_LEVELS = ['PUBLIC', 'CONTROLLED', 'PRIVATE'] as const
-export type DisclosureLevel = (typeof DISCLOSURE_LEVELS)[number]
-
-/** Anything not explicitly allowlisted stays here. */
-export const DEFAULT_DISCLOSURE: DisclosureLevel = 'PRIVATE'
-
-/** The only classification that may ship on public routes. */
-export const SHIPPED_DISCLOSURE: DisclosureLevel = 'PUBLIC'
 
 export const AVAILABILITY_STATES = [
   'active-development',
@@ -41,7 +30,6 @@ export const PUBLIC_FAMILY_SLUGS = ['mint', 'repave', 'overpass', 'toll', 'dispa
 export type PublicFamilySlug = (typeof PUBLIC_FAMILY_SLUGS)[number]
 
 export type AvailabilityLadderEntry = {
-  disclosure: 'PUBLIC'
   state: AvailabilityState
   label: string
   meaning: string
@@ -50,7 +38,6 @@ export type AvailabilityLadderEntry = {
 
 export const AVAILABILITY_LADDER: readonly AvailabilityLadderEntry[] = [
   {
-    disclosure: 'PUBLIC',
     state: 'active-development',
     label: 'Active development',
     meaning:
@@ -58,7 +45,6 @@ export const AVAILABILITY_LADDER: readonly AvailabilityLadderEntry[] = [
     inUse: true,
   },
   {
-    disclosure: 'PUBLIC',
     state: 'proof',
     label: 'Proof',
     meaning:
@@ -66,7 +52,6 @@ export const AVAILABILITY_LADDER: readonly AvailabilityLadderEntry[] = [
     inUse: true,
   },
   {
-    disclosure: 'PUBLIC',
     state: 'guided-eval',
     label: 'Guided eval',
     meaning:
@@ -74,14 +59,12 @@ export const AVAILABILITY_LADDER: readonly AvailabilityLadderEntry[] = [
     inUse: true,
   },
   {
-    disclosure: 'PUBLIC',
     state: 'verified-public',
     label: 'Verified public',
     meaning: 'A public surface the company stands behind as published. No family is at this state.',
     inUse: false,
   },
   {
-    disclosure: 'PUBLIC',
     state: 'ga',
     label: 'GA',
     meaning: 'Generally available to customers on published terms. No family is at this state.',
@@ -90,7 +73,6 @@ export const AVAILABILITY_LADDER: readonly AvailabilityLadderEntry[] = [
 ] as const
 
 export type PublicDirectionFamily = {
-  disclosure: 'PUBLIC'
   slug: PublicFamilySlug
   name: string
   domain: string
@@ -104,7 +86,6 @@ export type PublicDirectionFamily = {
 
 export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
   {
-    disclosure: 'PUBLIC',
     slug: 'mint',
     name: 'Mint',
     domain: 'Governed automation language',
@@ -126,7 +107,6 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
     nextStepHref: MINT_GET_STARTED_HREF,
   },
   {
-    disclosure: 'PUBLIC',
     slug: 'repave',
     name: 'Repave',
     domain: 'Governed software delivery',
@@ -148,7 +128,6 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
     nextStepHref: REPAVE_EVALUATE_URL,
   },
   {
-    disclosure: 'PUBLIC',
     slug: 'overpass',
     name: 'Overpass',
     domain: 'Infrastructure state and understanding',
@@ -168,7 +147,6 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
     nextStepHref: PRODUCT_URLS.overpass,
   },
   {
-    disclosure: 'PUBLIC',
     slug: 'toll',
     name: 'Toll',
     domain: 'Engineering economics',
@@ -190,7 +168,6 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
     nextStepHref: PRODUCT_URLS.toll,
   },
   {
-    disclosure: 'PUBLIC',
     slug: 'dispatch',
     name: 'Dispatch',
     domain: 'Governed intelligent experience',
@@ -213,7 +190,6 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
 ] as const
 
 export type PublicMintSpecmintFact = {
-  disclosure: 'PUBLIC'
   id: string
   title: string
   body: string
@@ -224,7 +200,6 @@ export type PublicMintSpecmintFact = {
 /** Mint and SpecMint public facts. Nothing else about those names ships. */
 export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] = [
   {
-    disclosure: 'PUBLIC',
     id: 'mint-entry',
     title: 'Mint is the public entry product',
     body: 'The language, CLI, SDK, editor, and protocol. It names intent and compiles it offline. It does not own Repave, Overpass, Toll, or Dispatch domains.',
@@ -232,7 +207,6 @@ export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] =
     hrefLabel: 'Mint briefing',
   },
   {
-    disclosure: 'PUBLIC',
     id: 'mint-install',
     title: 'Local install. No apply.',
     body: 'Install locally. Compilation is deterministic and fail-closed. There is no mint apply and no default live provider execution. Not production-ready.',
@@ -240,7 +214,6 @@ export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] =
     hrefLabel: 'Get started',
   },
   {
-    disclosure: 'PUBLIC',
     id: 'mint-lab',
     title: 'Captured compile lab',
     body: 'The company Mint lab is a captured check-and-plan. It does not compile in the browser. Plan is not apply.',
@@ -248,7 +221,6 @@ export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] =
     hrefLabel: 'Mint lab',
   },
   {
-    disclosure: 'PUBLIC',
     id: 'mint-source',
     title: 'Language source is public',
     body: 'Language source lives in the specmint-language GitHub repository. Official records live in the static mint-registry Git repo, not a hosted service.',
@@ -256,7 +228,6 @@ export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] =
     hrefLabel: 'specmint-language',
   },
   {
-    disclosure: 'PUBLIC',
     id: 'specmint-runtime',
     title: 'SpecMint is the runtime, not a SKU',
     body: 'SpecMint is the governed lifecycle runtime behind Mint. It is not a customer SKU. SpecMint core is public. The hosted service stays private and is not generally available.',
@@ -266,7 +237,6 @@ export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] =
 ] as const
 
 export type PublicUpdate = {
-  disclosure: 'PUBLIC'
   id: string
   sequence: string
   title: string
@@ -282,7 +252,6 @@ export type PublicUpdate = {
  */
 export const PUBLIC_UPDATES: readonly PublicUpdate[] = [
   {
-    disclosure: 'PUBLIC',
     id: 'five-families',
     sequence: '01',
     title: 'Five independently adoptable product families',
@@ -293,7 +262,6 @@ export const PUBLIC_UPDATES: readonly PublicUpdate[] = [
     hrefLabel: 'Products',
   },
   {
-    disclosure: 'PUBLIC',
     id: 'mint-public-entry',
     sequence: '02',
     title: 'Mint language is publicly installable',
@@ -304,7 +272,6 @@ export const PUBLIC_UPDATES: readonly PublicUpdate[] = [
     hrefLabel: 'Mint',
   },
   {
-    disclosure: 'PUBLIC',
     id: 'guided-eval-doors',
     sequence: '03',
     title: 'Guided evaluation for Repave and Mint',
@@ -315,7 +282,6 @@ export const PUBLIC_UPDATES: readonly PublicUpdate[] = [
     hrefLabel: 'Evaluate',
   },
   {
-    disclosure: 'PUBLIC',
     id: 'identity-hosts',
     sequence: '04',
     title: 'Overpass, Toll, and Dispatch publish identity hosts',

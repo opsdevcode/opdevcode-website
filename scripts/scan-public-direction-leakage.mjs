@@ -12,9 +12,17 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 export const SOURCE_PATHS = [
   'lib/public-direction.ts',
+  'lib/public-direction.disclosure.ts',
   'src/app/direction/page.tsx',
   'src/app/updates/page.tsx',
   'docs/public-direction.md',
+]
+
+/** Pages and the shipped payload. Classification tokens must not appear here. */
+export const SHIPPED_SOURCE_PATHS = [
+  'lib/public-direction.ts',
+  'src/app/direction/page.tsx',
+  'src/app/updates/page.tsx',
 ]
 
 const TEXT_EXTS = new Set(['.html', '.js', '.css', '.json', '.txt', '.xml', '.svg'])
@@ -49,6 +57,18 @@ export const SOURCE_FORBIDDEN = [
 export const EXPORT_FORBIDDEN = SOURCE_FORBIDDEN.filter(
   (rule) => rule.id !== 'year' && rule.id !== 'iso-date'
 )
+
+/**
+ * Classification tokens. English "private" in public SpecMint copy is allowed;
+ * all-caps PRIVATE and CONTROLLED are process labels and must not ship.
+ */
+export const BUNDLE_FORBIDDEN = [
+  { id: 'controlled-token', re: /\bCONTROLLED\b/ },
+  { id: 'private-class', re: /['"]PRIVATE['"]/ },
+  { id: 'default-disclosure', re: /DEFAULT_DISCLOSURE/ },
+  { id: 'disclosure-levels', re: /DISCLOSURE_LEVELS/ },
+  { id: 'disclosure-field', re: /disclosure:\s*['"]PUBLIC['"]/ },
+]
 
 export const FORBIDDEN = SOURCE_FORBIDDEN
 
@@ -95,6 +115,12 @@ export function scanSources(root = ROOT) {
     const hits = findForbidden(readFileSync(full, 'utf8'), SOURCE_FORBIDDEN)
     if (hits.length) findings.push({ file: rel, hits })
   }
+  for (const rel of SHIPPED_SOURCE_PATHS) {
+    const full = join(root, rel)
+    if (!existsSync(full)) continue
+    const hits = findForbidden(readFileSync(full, 'utf8'), BUNDLE_FORBIDDEN)
+    if (hits.length) findings.push({ file: rel, hits })
+  }
   return findings
 }
 
@@ -112,6 +138,8 @@ export function scanExport(outDir) {
     }
     if (!TEXT_EXTS.has(extname(file))) continue
     const text = readFileSync(file, 'utf8')
+    const bundleHits = findForbidden(text, BUNDLE_FORBIDDEN)
+    if (bundleHits.length) findings.push({ file: rel, hits: bundleHits })
     const scan = isDirectionExportPath(rel) || DIRECTION_FINGERPRINT.test(text)
     if (!scan) continue
     const hits = findForbidden(text, EXPORT_FORBIDDEN)
