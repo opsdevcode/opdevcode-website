@@ -79,7 +79,7 @@ export default function EvaluateFeedbackForm() {
       onSubmit={onSubmit}
     >
       <input type="hidden" name="form-name" value="evaluation-feedback" />
-      <p className="eval-honeypot">
+      <p className="eval-honeypot" aria-hidden="true">
         <label htmlFor="fb-bot">Leave blank</label>
         <input id="fb-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
       </p>

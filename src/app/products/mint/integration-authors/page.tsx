@@ -29,9 +29,9 @@ export default function MintIntegrationAuthorsPage() {
         <h1 className="page-title">Realize a capability. Do not take apply.</h1>
         <p className="lede">
           An integration is how Mint realizes a promise for a service. Execute stays fail-closed
-          unless a privileged runtime is allowed. Protocol and authoring live on{' '}
+          unless a privileged runtime is allowed. Protocol and authoring live in the{' '}
           <a href={MINT_REFERENCE_URL} target="_blank" rel="noopener noreferrer">
-            mint.opsdevco.de/reference
+            language repository
           </a>
           — this page is the company adoption path, not the spec.
         </p>

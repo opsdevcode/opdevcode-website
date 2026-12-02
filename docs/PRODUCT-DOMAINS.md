@@ -25,12 +25,12 @@ on Netlify; those names are Route53 aliases to the cluster NLB.
 `opsdevco.de` zone holds Netlify, mail, and product aliases plus NS for
 `repave`.
 
-Mint’s commercial funnel is the company page `https://opsdevco.de/products/mint`
-(plus audience and get-started routes under that prefix). Language, community,
-and reference canonical URLs are `https://mint.opsdevco.de`. Do **not** put
-Mint in `PRODUCT_URLS` / `PRODUCT_HOST_LIVE` — that host is not a customer SKU
-like Repave. Do **not** 200-rewrite `mint.opsdevco.de` onto this Netlify site.
-DNS and serving for that hostname are a sibling workstream, not this repo.
+Mint’s public funnel is the company page `https://opsdevco.de/products/mint`
+(plus audience, get-started, and `/labs/mint`). Do **not** put Mint in
+`PRODUCT_URLS` / `PRODUCT_HOST_LIVE`. Do **not** href `https://mint.opsdevco.de`
+from this site while that host presents a TLS name mismatch. Do **not**
+200-rewrite `mint.opsdevco.de` onto this Netlify site. DNS and serving for that
+hostname are a sibling workstream, not this repo.
 
 `repave.dev` is a permanent **308** to `https://repave.opsdevco.de` (path and
 query preserved) via ingress-nginx; the portal `CanonicalHostMiddleware` is

@@ -7,6 +7,8 @@ import GtmClicks from '@/components/GtmClicks'
 import UmamiTracker from '@/components/UmamiTracker'
 import { UMAMI_SANITIZE_INLINE } from '@/lib/analytics.contract.mjs'
 import {
+  COMPANY_APPLE_ICON_SRC,
+  COMPANY_BANNER_SRC,
   COMPANY_LOGO_SRC,
   SITE_DESCRIPTION,
   SITE_SHARE_TITLE,
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/brand/og-opsdevcode.svg',
+        url: COMPANY_BANNER_SRC,
         width: 1200,
         height: 630,
         alt: SITE_SHARE_TITLE,
@@ -59,9 +61,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_SHARE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ['/brand/og-opsdevcode.svg'],
+    images: [COMPANY_BANNER_SRC],
   },
-  icons: { icon: COMPANY_LOGO_SRC, apple: COMPANY_LOGO_SRC },
+  icons: { icon: COMPANY_LOGO_SRC, apple: COMPANY_APPLE_ICON_SRC },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

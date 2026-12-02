@@ -49,6 +49,27 @@ async function applyState(page, state) {
   throw new Error(`Unknown state: ${state}`)
 }
 
+async function assertPageImagesLoaded(page, url) {
+  await page.evaluate(async () => {
+    for (const img of document.images) {
+      img.loading = 'eager'
+      if (img.complete) continue
+      await new Promise((resolve) => {
+        img.addEventListener('load', resolve, { once: true })
+        img.addEventListener('error', resolve, { once: true })
+      })
+    }
+  })
+  const broken = await page.evaluate(() =>
+    [...document.images]
+      .filter((img) => !img.complete || img.naturalWidth === 0)
+      .map((img) => img.currentSrc || img.getAttribute('src') || '')
+  )
+  if (broken.length) {
+    throw new Error(`Broken images on ${url}: ${broken.join(', ')}`)
+  }
+}
+
 async function scanPage({ page, origin, route, state, viewport, axeTags }) {
   await page.setViewportSize({ width: viewport.width, height: viewport.height })
   const url = `${origin}${route.path === '/' ? '/' : route.path}`
@@ -57,6 +78,7 @@ async function scanPage({ page, origin, route, state, viewport, axeTags }) {
     throw new Error(`Failed to load ${url}: ${response?.status()}`)
   }
   await applyState(page, state)
+  await assertPageImagesLoaded(page, url)
 
   const builder = new AxeBuilder({ page }).withTags(axeTags)
   const results = await builder.analyze()

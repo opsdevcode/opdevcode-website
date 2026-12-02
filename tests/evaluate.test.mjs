@@ -24,6 +24,7 @@ describe('guided evaluation lab', () => {
     assert.match(catalog, /availability: 'NOT_AVAILABLE'/)
     assert.match(form, /availableScenarios/)
     assert.match(form, /name="evaluation-request"/)
+    assert.match(form, /aria-hidden="true"/)
     assert.match(form, /data-netlify="true"/)
     assert.match(form, /postNetlifyForm/)
     assert.match(form, /markEvaluationStartOnce/)
@@ -63,6 +64,7 @@ describe('guided evaluation lab', () => {
   it('reuses the original request reference for feedback and does not invent one', () => {
     const feedback = read('components/evaluate/EvaluateFeedbackForm.tsx')
     assert.match(feedback, /Original request reference/)
+    assert.match(feedback, /aria-hidden="true"/)
     assert.match(feedback, /readAcceptedEvaluation/)
     assert.doesNotMatch(feedback, /makeEvaluationRequestRef/)
     assert.match(feedback, /not a login/)
@@ -105,8 +107,9 @@ describe('guided evaluation lab', () => {
     )
   })
 
-  it('wires footer, labs CTA, and sitemap to /evaluate', () => {
+  it('wires footer, labs CTA, primary nav, and sitemap to /evaluate', () => {
     assert.match(read('components/Footer.tsx'), /href="\/evaluate"/)
+    assert.match(read('components/Header.tsx'), /href: '\/evaluate'/)
     assert.match(read('components/labs/LabsCtas.tsx'), /EVALUATE_HREF/)
     assert.match(read('src/app/sitemap.ts'), /\/evaluate\/feedback/)
     assert.match(read('a11y/ui-impact-map.json'), /"\/evaluate"/)

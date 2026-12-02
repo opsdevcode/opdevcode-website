@@ -12,9 +12,8 @@ import {
 import { pageMeta } from '@/lib/seo'
 import {
   MINT_ACTION_RELEASE_URL,
-  MINT_QUICKSTART_URL,
+  MINT_LANGUAGE_URL,
   MINT_RELEASE_URL,
-  MINT_SITE_URL,
   MINT_STARTER_URL,
 } from '@/lib/site'
 
@@ -39,20 +38,14 @@ export default function MintGetStartedPage() {
         </p>
         <MintJourneyNav />
         <p className="cta-row">
-          <a
-            className="btn primary"
-            href={MINT_QUICKSTART_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open the language quickstart
-          </a>
+          <Link className="btn primary" href="/labs/mint">
+            Open the Mint lab
+          </Link>
         </p>
         <p className="cta-follow">
-          <Link href="/labs/mint">Mint lab</Link>
           <Link href={MINT_HUB_HREF}>Mint briefing</Link>
-          <a href={MINT_SITE_URL} target="_blank" rel="noopener noreferrer">
-            Language site
+          <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
+            Language source
           </a>
         </p>
         <h2>Install the language CLI</h2>
@@ -70,12 +63,9 @@ mint version`}</code>
         </pre>
         <h2>Confirm without applying</h2>
         <p>
-          The ten-minute loop is on the{' '}
-          <a href={MINT_QUICKSTART_URL} target="_blank" rel="noopener noreferrer">
-            mint.opsdevco.de quickstart
-          </a>
-          , not this company page. Planning does not write infrastructure. <code>mint apply</code>{' '}
-          is unknown.
+          The ten-minute loop is this page: install, <code>mint version</code>, then inspect a plan.
+          Walk captured compiler output on the <Link href="/labs/mint">Mint lab</Link>. Planning
+          does not write infrastructure. <code>mint apply</code> is unknown.
         </p>
         <h2>Pin on pull request</h2>
         <p>
