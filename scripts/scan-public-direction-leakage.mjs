@@ -20,7 +20,7 @@ export const SOURCE_PATHS = [
 const TEXT_EXTS = new Set(['.html', '.js', '.css', '.json', '.txt', '.xml', '.svg'])
 
 const DIRECTION_FINGERPRINT =
-  /direction-compact-list|What is public now|There was no company blog to extend/
+  /direction-compact-list|What is public now|Sequenced facts about published surfaces/
 
 /** Patterns that must not appear in the direction contract, pages, or docs. */
 export const SOURCE_FORBIDDEN = [

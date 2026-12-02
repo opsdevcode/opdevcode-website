@@ -32,8 +32,7 @@ export default function UpdatesPage() {
         <p className="rail-label">Updates</p>
         <h1 className="page-title">Public updates</h1>
         <p className="lede">
-          Sequenced facts about published surfaces. This is not a blog. There is no calendar. There
-          was no company blog to extend; this route is the public update list.
+          Sequenced facts about published surfaces. This is not a blog. There is no calendar.
         </p>
         <p className="cta-row">
           <Link className="btn primary" href={DIRECTION_HREF}>
