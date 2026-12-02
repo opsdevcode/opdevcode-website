@@ -721,6 +721,51 @@
   max-width: 62ch;
   color: var(--color-text-secondary);
 }
+.lede.approach-prose {
+  color: inherit;
+}
+.approach-ask {
+  display: grid;
+  gap: var(--space-24) var(--space-32);
+  margin-top: var(--space-8);
+}
+@media (min-width: 800px) {
+  .approach-ask {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.approach-ask h3 {
+  margin: 0 0 var(--space-8);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.approach-ask p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.approach-authority code {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .principle-rows li {
+    grid-template-columns: 3rem 1fr;
+    gap: var(--space-12);
+  }
+  .approach-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .approach-cta .btn {
+    justify-content: center;
+    text-align: center;
+  }
+}
 .approach-seq {
   list-style: none;
   margin: 0 0 var(--space-32);
@@ -751,7 +796,7 @@
 }
 .approach-seq p {
   margin: 0 0 var(--space-12);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
 }
 .approach-seq p:last-child {

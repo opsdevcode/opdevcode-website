@@ -22,7 +22,7 @@ export default function ApproachPage() {
         <h1 className="page-title">
           {OUTCOME_LINE} {GOVERN_LINE} {VERIFY_LINE}
         </h1>
-        <p className="lede">
+        <p className="lede approach-prose">
           {PLATFORM_NAME} keeps those three steps distinct. A human, an automation, or an agent can
           name an outcome. Domain products still own gates, stores, and evidence. Coordination does
           not become a fifth product, and understanding a request does not authorize it.
@@ -43,7 +43,7 @@ export default function ApproachPage() {
         <h2 id="method-heading" className="section-title">
           The method
         </h2>
-        <p className="lede">
+        <p className="lede approach-prose">
           Three steps, always in this order. Who asks is not a fourth step — it is a participant.
         </p>
         <ol className="approach-seq">
@@ -162,13 +162,13 @@ export default function ApproachPage() {
         <h2 id="who-asks-heading" className="section-title">
           Who can ask
         </h2>
-        <p className="lede">
+        <p className="lede approach-prose">
           The same method applies whether the request comes from a person, a pipeline, or an agent.
           The participant changes. The gate does not.
         </p>
-        <div className="product-page-grid">
+        <div className="approach-ask">
           <div>
-            <h2>A human</h2>
+            <h3>A human</h3>
             <p>
               An engineer or operator names an outcome in Mint, on a product host, or in a
               conversation Dispatch can carry. They remain accountable for confirmation where the
@@ -176,7 +176,7 @@ export default function ApproachPage() {
             </p>
           </div>
           <div>
-            <h2>An automation</h2>
+            <h3>An automation</h3>
             <p>
               CI, a bot, or a scheduled job can submit the same shape of request. Automation does
               not inherit extra authority. If the domain product would refuse a person, it refuses
@@ -184,7 +184,7 @@ export default function ApproachPage() {
             </p>
           </div>
           <div>
-            <h2>An agent</h2>
+            <h3>An agent</h3>
             <p>
               An agent may propose. It does not evaluate policy and does not approve its own work.
               Dispatch is the governed experience for that path — emerging, not a generally
@@ -192,7 +192,7 @@ export default function ApproachPage() {
             </p>
           </div>
           <div>
-            <h2>Relay is not a product</h2>
+            <h3>Relay is not a product</h3>
             <p>
               Relay is supporting conversational runtime consumed over a contract. It can carry a
               notification. It is not in the public family and does not join the product marks.
@@ -205,7 +205,7 @@ export default function ApproachPage() {
         <h2 id="authority-heading" className="section-title">
           Where authority lives
         </h2>
-        <p className="lede">
+        <p className="lede approach-prose">
           Independently adoptable products. Use one or several. None is a required first step.
         </p>
         <ul className="approach-authority">
@@ -281,7 +281,7 @@ export default function ApproachPage() {
         <h2 id="maps-heading" className="section-title">
           How the parts fit
         </h2>
-        <p className="lede">
+        <p className="lede approach-prose">
           Policy is a plane through the products, not a product of its own. The family map is the
           commercial shape.
         </p>
@@ -300,7 +300,7 @@ export default function ApproachPage() {
         <h2 id="next-heading" className="section-title">
           Where to go next
         </h2>
-        <p className="cta-row">
+        <p className="cta-row approach-cta">
           <Link className="btn primary" href="/products">
             Products
           </Link>
