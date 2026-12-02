@@ -32,9 +32,15 @@ describe('public direction contract', () => {
   })
 
   it('covers all five families on the availability ladder', () => {
+    for (const name of ['Mint', 'Repave', 'Overpass', 'Toll', 'Dispatch']) {
+      assert.match(directionPage, new RegExp(name))
+    }
     for (const slug of ['mint', 'repave', 'overpass', 'toll', 'dispatch']) {
       assert.match(contract, new RegExp(`slug: '${slug}'`))
     }
+    assert.match(directionPage, /AVAILABILITY_LADDER\.filter\(\(entry\) => entry\.inUse\)/)
+    assert.doesNotMatch(directionPage, /Five states/)
+    assert.doesNotMatch(directionPage, /In use' : 'Not claimed'/)
     for (const state of ['active-development', 'proof', 'guided-eval', 'verified-public', 'ga']) {
       assert.match(contract, new RegExp(`state: '${state}'`))
     }

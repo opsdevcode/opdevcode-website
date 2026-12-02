@@ -20,7 +20,7 @@ export const dynamic = 'force-static'
 export const metadata: Metadata = pageMeta({
   title: 'Direction',
   description:
-    'Public availability for Mint, Repave, Overpass, Toll, and Dispatch. Labeled states, not a schedule. Unpublished work is not listed.',
+    'Public availability for Mint, Repave, Overpass, Toll, and Dispatch. Labeled from published surfaces, not a schedule. Unpublished work is not listed.',
   path: DIRECTION_HREF,
 })
 
@@ -31,8 +31,9 @@ export default function DirectionPage() {
         <p className="rail-label">Direction</p>
         <h1 className="page-title">What is public now</h1>
         <p className="lede">
-          Availability is labeled. This page is not a schedule. Unpublished work is not listed.
-          Product pages still use maturity labels; this page uses the public availability ladder.
+          Availability for Mint, Repave, Overpass, Toll, and Dispatch. Labeled from published
+          surfaces. This page is not a schedule. Unpublished work is not listed. Product pages still
+          use maturity labels; this page uses the public availability ladder.
         </p>
         <p className="cta-row">
           <Link className="btn primary" href={EVALUATE_HREF}>
@@ -47,19 +48,15 @@ export default function DirectionPage() {
       <section className="section">
         <h2 className="section-title">Availability</h2>
         <p className="note">
-          Five states. Verified public and GA are defined so the ladder is complete. No family is at
-          those states.
+          Only states assigned to a public family. No family is verified public or generally
+          available.
         </p>
         <ol className="principle-rows">
-          {AVAILABILITY_LADDER.map((entry, index) => (
+          {AVAILABILITY_LADDER.filter((entry) => entry.inUse).map((entry, index) => (
             <li key={entry.state}>
               <span>{String(index + 1).padStart(2, '0')} /</span>
               <div>
-                <h3>
-                  {entry.label}
-                  <span className="meta-sep"> · </span>
-                  {entry.inUse ? 'In use' : 'Not claimed'}
-                </h3>
+                <h3>{entry.label}</h3>
                 <p>{entry.meaning}</p>
               </div>
             </li>

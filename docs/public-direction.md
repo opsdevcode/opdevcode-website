@@ -18,7 +18,7 @@ Default disclosure is `PRIVATE`. The shipped payload has no classification token
 
 `active development` / `proof` / `guided eval` / `verified public` / `GA`
 
-No family is verified public or GA. Product pages keep maturity labels; this contract is availability.
+No family is verified public or GA. The public `/direction` page names Mint, Repave, Overpass, Toll, and Dispatch, and renders only in-use states. Unused rungs stay in this contract. Product pages keep maturity labels; this contract is availability.
 
 ## Mint and SpecMint
 
