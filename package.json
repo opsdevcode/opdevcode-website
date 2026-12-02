@@ -17,6 +17,7 @@
     "test:a11y:force": "A11Y_FORCE_RUN=1 node a11y/run.mjs --force",
     "test:a11y:fixture": "node a11y/run.mjs --fixture-only",
     "test:a11y:detect": "node a11y/detect-ui-impact.mjs",
+    "test:leakage": "node scripts/scan-public-direction-leakage.mjs",
     "test:assets": "node --test tests/public-assets.test.mjs",
     "og:generate": "node scripts/screenshot-og.js",
     "netlify:login": "netlify login",

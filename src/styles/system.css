@@ -992,3 +992,35 @@
 .wrap.home .product-card--portfolio.product-card--dispatch {
   border-top-color: var(--color-dispatch);
 }
+
+.direction-compact-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.direction-compact-list li + li {
+  margin-top: 4px;
+}
+.direction-domain {
+  margin: 0 0 var(--space-12);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.update-families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin: var(--space-12) 0;
+}
+.update-family {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.update-family-mark {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}

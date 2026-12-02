@@ -40,6 +40,8 @@ export default function Footer() {
           <Link href="/evaluate">Evaluate</Link>
           <Link href="/approach">Approach</Link>
           <Link href="/architecture">Architecture</Link>
+          <Link href="/direction">Direction</Link>
+          <Link href="/updates">Updates</Link>
           <Link href="/services">Services</Link>
           <Link href="/about">Company</Link>
           <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">

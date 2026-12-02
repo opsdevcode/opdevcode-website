@@ -12,6 +12,7 @@ const navItems = [
   { href: '/evaluate', label: 'Evaluate', match: '/evaluate' },
   { href: '/approach', label: 'Approach', match: '/approach' },
   { href: '/architecture', label: 'Architecture', match: '/architecture' },
+  { href: '/direction', label: 'Direction', match: '/direction' },
   { href: '/about', label: 'Company', match: '/about' },
   { href: CALENDLY_URL, label: 'Talk', external: true },
 ]
