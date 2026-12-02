@@ -38,11 +38,11 @@ A11Y_SKIP_BROWSER=0 node --test tests/a11y-fixture-gate.test.mjs
 
 [`ui-impact-map.json`](ui-impact-map.json) maps UI-affecting path globs to routes and states (`default`, `menu-open`). Edit the map when routes or path ownership change.
 
-| Impact      | Behavior                                                        |
-| ----------- | --------------------------------------------------------------- |
-| `marketing` | Build `out/`, scan mapped routes at desktop + mobile            |
-| `none`      | Skip browsers; print `Not applicable — no UI-affecting changes` |
-| unknown     | `conservative_run` (never silent skip) or `fail_detection`      |
+| Impact      | Behavior                                                                                                                      |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `marketing` | Build `out/`, scan mapped routes at desktop + mobile. Fails if axe reports violations or if any `<img>` has `naturalWidth` 0. |
+| `none`      | Skip browsers; print `Not applicable — no UI-affecting changes`                                                               |
+| unknown     | `conservative_run` (never silent skip) or `fail_detection`                                                                    |
 
 ## Artifacts
 

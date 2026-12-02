@@ -71,10 +71,11 @@ export default function RepaveEvaluationPage() {
         </pre>
         <figure className="eval-visual">
           <Image
-            src="/media/gtm-009a-linkedin.svg"
+            src="/media/gtm-009a-linkedin.png"
             width={390}
             height={488}
             alt="Recorded Repave evaluation: observation completed, governed no, status unknown; plan generated with 1 pass, 1 fail, 8 skip; no git changes, no apply."
+            priority
           />
           <figcaption>
             Technical summary of the recorded CLI result. FAIL is not shown as pass. SKIP is muted.

@@ -49,6 +49,7 @@ describe('governed-section brand system', () => {
   it('keeps referenced SEO and mark assets on disk', () => {
     for (const name of [
       'og-opsdevcode.svg',
+      'og-opsdevcode.png',
       'favicon-opsdevcode.svg',
       'github-avatar-opsdevcode.png',
       'mark-opsdevcode.svg',

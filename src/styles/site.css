@@ -1649,12 +1649,19 @@ footer {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 32px;
+  margin-bottom: 12px;
+  padding: 4px 0;
+  overflow: hidden;
 }
 .footer-product-mark {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
   flex-shrink: 0;
+  object-fit: contain;
 }
 @media (max-width: 640px) {
   :root {

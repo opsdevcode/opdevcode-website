@@ -127,6 +127,7 @@ describe('a11y change detector', () => {
 
   it('classifyPath covers map ids', () => {
     assert.equal(classifyPath('a11y/run.mjs', map).impact, 'marketing')
+    assert.equal(classifyPath('tests/public-assets.test.mjs', map).impact, 'marketing')
     assert.equal(classifyPath('docs/CLI-SETUP.md', map).impact, 'none')
     assert.equal(classifyPath('nope.xyz', map).impact, 'unknown')
   })

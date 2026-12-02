@@ -24,6 +24,7 @@ describe('navigation destinations', () => {
     const header = read('components/Header.tsx')
     assert.match(header, /href: '\/products'/)
     assert.match(header, /href: '\/labs'/)
+    assert.match(header, /href: '\/evaluate'/)
     assert.match(header, /href: '\/approach'/)
     assert.match(header, /href: '\/architecture'/)
     assert.match(header, /href: '\/about'/)

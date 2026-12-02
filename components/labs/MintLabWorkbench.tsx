@@ -70,14 +70,9 @@ export default function MintLabWorkbench() {
         <code>latest</code> tag and no <code>mint apply</code>.
       </p>
       <p className="cta-row">
-        <a
-          className="btn primary"
-          href={MINT_QUICKSTART_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link className="btn primary" href={MINT_QUICKSTART_URL}>
           Get started
-        </a>
+        </Link>
       </p>
       <p className="cta-follow">
         <Link href="/products/mint">Mint product</Link>

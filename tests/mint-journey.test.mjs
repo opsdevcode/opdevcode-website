@@ -51,7 +51,26 @@ describe('mint sales and adoption journey', () => {
     assert.match(release, /MINT_LAB_PYPI_VERSION = '0\.8\.0a2'/)
     assert.match(authors, /No live AWS, Azure, GCP/)
     assert.match(authors, /does not recreate/)
-    assert.match(start, /MINT_SITE_URL/)
-    assert.match(start, /mint\.opsdevco\.de quickstart/)
+    assert.match(start, /\/labs\/mint/)
+    assert.doesNotMatch(start, /mint\.opsdevco\.de/)
+  })
+
+  it('does not advertise https://mint.opsdevco.de as a product host', () => {
+    const surfaces = [
+      'lib/site.ts',
+      'lib/products.ts',
+      'src/app/products/mint/page.tsx',
+      'src/app/products/mint/get-started/page.tsx',
+      'src/app/products/mint/developers/page.tsx',
+      'src/app/products/mint/platform-teams/page.tsx',
+      'src/app/products/mint/integration-authors/page.tsx',
+      'components/labs/MintLabWorkbench.tsx',
+      'components/Footer.tsx',
+      'src/app/page.tsx',
+    ]
+    for (const rel of surfaces) {
+      assert.doesNotMatch(read(rel), /href=\{?['"`]https:\/\/mint\.opsdevco\.de/, rel)
+      assert.doesNotMatch(read(rel), /href="https:\/\/mint\.opsdevco\.de/, rel)
+    }
   })
 })

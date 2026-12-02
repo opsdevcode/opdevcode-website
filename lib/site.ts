@@ -37,15 +37,19 @@ export const MINT_LANGUAGE_URL = 'https://github.com/opsdevcode/specmint-languag
 export const MINT_REGISTRY_URL = 'https://github.com/opsdevcode/mint-registry'
 export const MINT_REGISTRY_RELEASE_URL = `${MINT_REGISTRY_URL}/releases/tag/${MINT_REGISTRY_TAG}`
 export const SPECMINT_PLATFORM_URL = 'https://github.com/opsdevcode/specmint-platform'
-/** Language, community, and reference. Not a customer SKU host. Not PRODUCT_URLS. */
-export const MINT_SITE_URL = 'https://mint.opsdevco.de'
-export const MINT_DOCS_URL = `${MINT_SITE_URL}/docs`
-export const MINT_QUICKSTART_URL = `${MINT_DOCS_URL}/quickstart`
-export const MINT_COMMUNITY_URL = `${MINT_SITE_URL}/community`
-export const MINT_REFERENCE_URL = `${MINT_SITE_URL}/reference`
-export const MINT_INTEGRATION_AUTHORING_URL = `${MINT_REFERENCE_URL}/integration-authoring`
-export const MINT_INTEGRATION_PROTOCOL_URL = `${MINT_REFERENCE_URL}/integration-protocol`
+/**
+ * Company Mint briefing. Do not advertise https://mint.opsdevco.de — that host
+ * currently presents a TLS name mismatch. Public Mint stays on this site.
+ */
+export const MINT_SITE_URL = '/products/mint'
+export const MINT_LAB_HREF = '/labs/mint'
 export const MINT_ISSUES_URL = `${MINT_LANGUAGE_URL}/issues`
+export const MINT_DOCS_URL = MINT_SITE_URL
+export const MINT_QUICKSTART_URL = '/products/mint/get-started'
+export const MINT_COMMUNITY_URL = MINT_ISSUES_URL
+export const MINT_REFERENCE_URL = MINT_LANGUAGE_URL
+export const MINT_INTEGRATION_AUTHORING_URL = MINT_LANGUAGE_URL
+export const MINT_INTEGRATION_PROTOCOL_URL = MINT_LANGUAGE_URL
 export const MINT_ACTION_URL = 'https://github.com/opsdevcode/mint-action'
 export const MINT_ACTION_RELEASE_URL = `${MINT_ACTION_URL}/releases/tag/${MINT_ACTION_TAG}`
 export const MINT_STARTER_URL = 'https://github.com/opsdevcode/mint-starter'
@@ -57,7 +61,8 @@ export const SITE_SHARE_TITLE = `OpsDevCode — ${SITE_TAGLINE.replace(/\.$/, ''
 export const COMPANY_MARK_SRC = '/brand/mark-opsdevcode.svg'
 export const COMPANY_LOCKUP_SRC = '/brand/lockup-opsdevcode.svg'
 export const COMPANY_LOGO_SRC = '/brand/favicon-opsdevcode.svg'
-export const COMPANY_BANNER_SRC = '/brand/og-opsdevcode.svg'
+export const COMPANY_BANNER_SRC = '/brand/og-opsdevcode.png'
+export const COMPANY_APPLE_ICON_SRC = '/brand/github-avatar-opsdevcode.png'
 
 /** Official product marks — files in public/brand/, not a second drawing. */
 export const PRODUCT_MARK_SRC = {

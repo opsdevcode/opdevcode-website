@@ -60,7 +60,12 @@
     {
       "id": "a11y-harness",
       "impact": "marketing",
-      "globs": ["a11y/**", "tests/a11y-*.test.mjs", "tests/ui-impact-detect.test.mjs"],
+      "globs": [
+        "a11y/**",
+        "tests/a11y-*.test.mjs",
+        "tests/public-assets.test.mjs",
+        "tests/ui-impact-detect.test.mjs"
+      ],
       "routes": [
         { "path": "/", "states": ["default", "menu-open"] },
         { "path": "/products", "states": ["default"] },

@@ -42,6 +42,13 @@ export function ProductMark({
   if (!src) return null
   const title = productTitles[slug as keyof typeof productTitles]
   return (
-    <Image src={src} alt={decorative ? '' : title} className={className} width={32} height={32} />
+    <Image
+      src={src}
+      alt={decorative ? '' : title}
+      className={className}
+      width={32}
+      height={32}
+      loading="eager"
+    />
   )
 }

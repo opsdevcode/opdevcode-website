@@ -17,11 +17,9 @@ import {
   MINT_INTEGRATION_PROTOCOL_URL,
   MINT_ISSUES_URL,
   MINT_LANGUAGE_URL,
-  MINT_QUICKSTART_URL,
   MINT_REFERENCE_URL,
   MINT_REGISTRY_RELEASE_URL,
   MINT_REGISTRY_URL,
-  MINT_SITE_URL,
   MINT_STARTER_URL,
   SPECMINT_PLATFORM_URL,
 } from '@/lib/site'
@@ -85,9 +83,6 @@ mint version`}</code>
           </p>
           <p className="cta-follow">
             <Link href="/labs/mint">Mint lab</Link>
-            <a href={MINT_SITE_URL} target="_blank" rel="noopener noreferrer">
-              Language site
-            </a>
             <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
               View source
             </a>
@@ -125,11 +120,8 @@ mint version`}</code>
               A local CLI that names intent, compiles it deterministically, binds realizations, and
               produces a governed plan. There is no <code>mint apply</code> and no default live
               provider execution. This company page is the product briefing and sales journey. The
-              language, community, and reference live on{' '}
-              <a href={MINT_SITE_URL} target="_blank" rel="noopener noreferrer">
-                mint.opsdevco.de
-              </a>
-              . The Mint lab is captured output, not a second compiler.
+              captured compiler lab is on <Link href="/labs/mint">/labs/mint</Link>. Language source
+              is on GitHub. The Mint lab is captured output, not a second compiler.
             </p>
           </div>
           <div>
@@ -159,12 +151,12 @@ mint version`}</code>
             <h2>How to start</h2>
             <p>
               Company adoption stays on <Link href={MINT_GET_STARTED_HREF}>Get started</Link>. The
-              ten-minute loop, CLI contract, and protocol live on the{' '}
-              <a href={MINT_QUICKSTART_URL} target="_blank" rel="noopener noreferrer">
-                language quickstart
-              </a>{' '}
-              at mint.opsdevco.de — not this briefing. Current published language is{' '}
-              {MINT_GITHUB_TAG}. Pin{' '}
+              ten-minute loop, CLI contract, and protocol live on that company path and on the{' '}
+              <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
+                language repository
+              </a>
+              — not a dedicated Mint HTTPS host. Current published language is {MINT_GITHUB_TAG}.
+              Pin{' '}
               <a href={MINT_ACTION_URL} target="_blank" rel="noopener noreferrer">
                 opsdevcode/mint-action
               </a>{' '}
@@ -244,12 +236,12 @@ mint version`}</code>
           <div>
             <h2>Community</h2>
             <p>
-              Language community and contribution paths live on{' '}
+              Language community and contribution paths stay on the{' '}
               <a href={MINT_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
-                mint.opsdevco.de/community
+                language issue tracker
               </a>
               . File issues on the language repository. Release Please owns prerelease tags. This
-              company site does not republish that handbook.
+              company site does not republish a separate Mint handbook.
             </p>
           </div>
           <div>

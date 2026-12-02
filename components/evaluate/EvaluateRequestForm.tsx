@@ -8,7 +8,11 @@ import {
   availableScenarios,
   makeEvaluationRequestRef,
 } from '@/lib/evaluation-catalog'
-import { markEvaluationStartOnce, postNetlifyForm, writeAcceptedEvaluation } from '@/lib/evaluation-session'
+import {
+  markEvaluationStartOnce,
+  postNetlifyForm,
+  writeAcceptedEvaluation,
+} from '@/lib/evaluation-session'
 
 export default function EvaluateRequestForm() {
   const scenarios = availableScenarios()
@@ -25,7 +29,8 @@ export default function EvaluateRequestForm() {
     setRequestRef(makeEvaluationRequestRef())
   }, [])
 
-  const missing = !name.trim() || !email.trim() || !role.trim() || !scenario || !consent || !requestRef
+  const missing =
+    !name.trim() || !email.trim() || !role.trim() || !scenario || !consent || !requestRef
 
   function onStart() {
     if (!markEvaluationStartOnce()) return
@@ -88,7 +93,7 @@ export default function EvaluateRequestForm() {
     >
       <input type="hidden" name="form-name" value="evaluation-request" />
       <input type="hidden" name="request_ref" value={requestRef} />
-      <p className="eval-honeypot">
+      <p className="eval-honeypot" aria-hidden="true">
         <label htmlFor="eval-bot">Leave blank</label>
         <input id="eval-bot" name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
       </p>
