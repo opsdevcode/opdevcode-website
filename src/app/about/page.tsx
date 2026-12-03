@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = pageMeta({
   title: 'Company',
   description:
-    'OpsDevCode is the company behind OpsDevCode Platform: Mint is the public entry language, with independently adoptable products for governed delivery, infrastructure state, economics, and intent.',
+    'OpsDevCode is the company behind OpsDevCode Platform: Mint is the governed automation language, with independently adoptable products for governed delivery, infrastructure state, economics, and intent.',
   path: '/about',
 })
 
@@ -90,10 +90,11 @@ export default function AboutPage() {
           <div className="faq-item">
             <dt>What are Mint and SpecMint?</dt>
             <dd>
-              Mint is the public entry product: the language, CLI, SDK, editor, and protocol.
-              SpecMint is the governed lifecycle runtime behind Mint, not a customer SKU. SpecMint
-              core is public; the hosted service stays private. Domain products remain Repave,
-              Overpass, Toll, and Dispatch. Relay is delivery, not a product.
+              Mint is the governed automation language: CLI, SDK, editor, and protocol. It compiles
+              offline and does not require SpecMint or a domain runtime. SpecMint is a separate
+              governed lifecycle runtime, not a customer SKU. SpecMint core is public; the hosted
+              service stays private. Domain products remain Repave, Overpass, Toll, and Dispatch.
+              Relay is delivery, not a product.
             </dd>
           </div>
           <div className="faq-item">
@@ -120,8 +121,9 @@ export default function AboutPage() {
           <div className="faq-item">
             <dt>Is Mint a fifth OpsDevCode product?</dt>
             <dd>
-              Yes. Mint is the public entry product. It does not own the Repave, Overpass, Toll, or
-              Dispatch domains. SpecMint is the runtime behind Mint, not a customer SKU.{' '}
+              Yes. Mint is the governed automation language. It does not own the Repave, Overpass,
+              Toll, or Dispatch domains, and it does not require SpecMint to compile. SpecMint is a
+              separate runtime, not a customer SKU.{' '}
               <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
                 github.com/opsdevcode/specmint-language
               </a>

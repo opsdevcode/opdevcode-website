@@ -11,7 +11,7 @@ does not own marketing copy or infrastructure.
 OpsDevCode is drawn as an engineering _section cut_ through a living system:
 open joints, planes, and witness marks. The four domain products are different
 **readings of the same cut** (delivery, state, economics, interaction)—not four
-mascots and not a mandatory pipeline. Mint is the public entry language, drawn
+mascots and not a mandatory pipeline. Mint is the governed automation language, drawn
 in the same 32-unit stroke grammar with a distinct ink-green accent. It does
 not own those domain readings.
 

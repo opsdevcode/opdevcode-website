@@ -56,8 +56,8 @@ export default function MintPlatformTeamsPage() {
         </p>
         <h2>Availability</h2>
         <p>
-          Public preview / alpha. Not production-ready. No <code>mint apply</code>. No hosted Mint
-          SKU.
+          Alpha / Developer Preview. Not production-ready. No <code>mint apply</code>. No hosted
+          Mint SKU.
         </p>
       </section>
     </PageFrame>

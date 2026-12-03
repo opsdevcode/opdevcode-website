@@ -101,9 +101,9 @@ describe('product portfolio', () => {
   })
 
   it('keeps the company thesis architectural', () => {
-    assert.match(siteSrc, /Infrastructure for modern engineering organizations/)
+    assert.match(siteSrc, /Engineering without the boundaries/)
     assert.match(siteSrc, /OpsDevCode is the company/)
-    assert.match(siteSrc, /OpsDevCode Platform is the modular offering/)
+    assert.match(siteSrc, /independently adoptable products/)
     assert.doesNotMatch(siteSrc, /Governed golden paths for platform engineering/)
     assert.doesNotMatch(siteSrc, /intelligent platform layer/)
     assert.doesNotMatch(siteSrc, /Platform engineering as a service/)
@@ -147,10 +147,12 @@ describe('product portfolio', () => {
   it('uses a parent-brand homepage, not a fifth product sales page', () => {
     const home = readFileSync(join(root, 'src/app/page.tsx'), 'utf8')
     const header = readFileSync(join(root, 'components/Header.tsx'), 'utf8')
-    assert.match(home, /OUTCOME_LINE/)
-    assert.match(home, /GOVERN_LINE/)
-    assert.match(home, /VERIFY_LINE/)
+    assert.match(home, /HEADLINE/)
+    assert.match(home, /SUPPORTING/)
+    assert.doesNotMatch(home, /OUTCOME_LINE/)
     const platform = readFileSync(join(root, 'lib/platform.ts'), 'utf8')
+    assert.match(platform, /Engineering without the boundaries/)
+    assert.match(platform, /independent capabilities designed to work together/)
     assert.match(platform, /Define the outcome/)
     assert.match(platform, /Govern the change/)
     assert.match(platform, /Verify the result/)
@@ -159,7 +161,11 @@ describe('product portfolio', () => {
     assert.match(home, /Five products/)
     assert.match(home, /Independently adoptable/)
     assert.match(home, /Different engineering problems/)
-    assert.match(home, /Start with the problem/)
+    assert.match(home, /Three ways in/)
+    assert.match(home, /Not a sequence/)
+    assert.match(home, /ADOPTION_PATHS/)
+    assert.match(home, /no mandatory first product/)
+    assert.doesNotMatch(home, /Start with the problem/)
     assert.match(home, /Built as a product company/)
     assert.match(home, /PLATFORM_NAME/)
     assert.match(home, /home-product-names/)
@@ -213,7 +219,7 @@ describe('product portfolio', () => {
     assert.match(architecture, /SpecMint/)
     assert.match(architecture, /Relay/)
     assert.match(architecture, /object-storage/)
-    assert.match(architecture, /Repave is\s+optional/)
+    assert.match(architecture, /Repave\s+is\s+optional/)
     assert.match(architecture, /Open Policy Agent/)
     assert.match(header, /\/architecture/)
     assert.match(sitemap, /\/architecture/)
@@ -221,7 +227,7 @@ describe('product portfolio', () => {
     assert.doesNotMatch(architecture, /production-proven policy control plane/)
   })
 
-  it('publishes Mint as the public entry product on a dedicated page', () => {
+  it('publishes Mint as the governed automation language on a dedicated page', () => {
     const mintPage = readFileSync(join(root, 'src/app/products/mint/page.tsx'), 'utf8')
     const about = readFileSync(join(root, 'src/app/about/page.tsx'), 'utf8')
     const approach = readFileSync(join(root, 'src/app/approach/page.tsx'), 'utf8')
@@ -270,9 +276,10 @@ describe('product portfolio', () => {
     assert.match(mintPage, /<blockquote className="product-quote">/)
     assert.match(
       mintPage,
-      /Mint is the public entry product: the language, CLI, SDK, editor, and protocol/
+      /Mint is the governed automation language: CLI, SDK, editor, and protocol/
     )
-    assert.match(mintPage, /governed lifecycle runtime behind Mint/)
+    assert.match(mintPage, /separate[\s\S]*lifecycle runtime/)
+    assert.match(mintPage, /does not require SpecMint/)
     assert.match(mintPage, /not a customer SKU/)
     assert.match(mintPage, /ten-minute loop/)
     assert.match(mintPage, /mint integrations test/)
@@ -293,8 +300,11 @@ describe('product portfolio', () => {
     assert.doesNotMatch(mintPage, /0\.1\.0a2/)
     assert.doesNotMatch(mintPage, /href=["']#/)
     assert.doesNotMatch(approach, /not a published syntax/)
-    assert.match(about, /Yes\. Mint is the public entry product/)
-    assert.match(architecture, /Mint is the public entry/)
+    assert.match(about, /Yes\. Mint is the governed automation language/)
+    assert.match(architecture, /Mint is the governed[\s\S]*automation language/)
+    assert.match(architecture, /does not[\s\S]*require SpecMint/)
+    assert.match(mintPage, /Verified capability/)
+    assert.match(mintPage, /Alpha \/ Developer Preview/)
     assert.match(productsSrc, /maturityIndex: '00'/)
     assert.match(productsSrc, /Not production-ready/)
   })

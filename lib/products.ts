@@ -40,7 +40,7 @@ export type Product = {
 }
 
 export const maturityCopy: Record<ProductMaturity, string> = {
-  'public-preview': 'Public preview',
+  'public-preview': 'Alpha / Developer Preview',
   'early-access': 'Early access',
   'in-development': 'In development',
   emerging: 'Emerging',
@@ -55,8 +55,8 @@ export const products: Product[] = [
     summary:
       'Express governed automation intent, compile it deterministically, and produce a plan domain products can own.',
     body: [
-      'Mint is the public platform-entry product: the language, CLI, SDK, editor, and protocol. It names intent and compiles it offline. It does not take lifecycle control from SpecMint or domain authority from Repave, Overpass, Toll, or Dispatch.',
-      'This is public preview / alpha. Install locally. There is no mint apply and no default live provider execution. Hosted SpecMint is not generally available and is not a customer SKU. Company briefing and captured lab live on /products/mint and /labs/mint. Language source is GitHub. This company site is sales and adoption only.',
+      'Mint is the governed automation language: CLI, SDK, editor, and protocol. It names intent and compiles it offline. It does not require SpecMint or a domain runtime, and it does not take lifecycle control from SpecMint or domain authority from Repave, Overpass, Toll, or Dispatch.',
+      'This is Alpha / Developer Preview. Install locally. There is no mint apply and no default live provider execution. Hosted SpecMint is not generally available and is not a customer SKU. Company briefing and captured lab live on /products/mint and /labs/mint. Language source is GitHub. This company site is sales and adoption only.',
       'Integrations realize capabilities for a target. Executors stay privileged and separate. Official records live in the static mint-registry Git repo, not a hosted service.',
     ],
     owns: [
@@ -76,15 +76,16 @@ export const products: Product[] = [
       'Live provider apply or mint apply',
     ],
     maturity: 'public-preview',
-    maturityLabel: 'Public preview',
+    maturityLabel: 'Alpha / Developer Preview',
     maturityIndex: '00',
     compareRole: 'Name intent',
     compareProblem: 'Automation intent lives in tickets and scripts, with no governed language.',
     compareInput: 'A Mint project, catalogs, and declared realizations.',
     compareOutcome: 'Canonical MintIR and an offline governed plan — not an apply.',
-    compareAvailability: 'Public preview / alpha. Local install. Not production-ready.',
+    compareAvailability:
+      'Alpha / Developer Preview. Local install. Compiles without SpecMint. Not generally available.',
     maturityNote:
-      'Public preview / alpha. The language CLI is installable. There is no mint apply and no default live provider execution. Compilation is deterministic and fail-closed. Not production-ready. Hosted SpecMint stays private.',
+      'Alpha / Developer Preview. The language CLI is installable and compiles offline without SpecMint or a domain runtime. There is no mint apply and no default live provider execution. Compilation is deterministic and fail-closed. Not production-ready. Hosted SpecMint stays private.',
     href: '/products/mint',
     publicUrl: '/products/mint',
     ctaLabel: 'Get started',

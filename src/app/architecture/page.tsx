@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = pageMeta({
   title: 'Architecture',
   description:
-    'OpsDevCode Platform is modular. Mint is the public entry language. Authority stays with Repave, Overpass, Toll, and Dispatch. SpecMint is the governed lifecycle runtime.',
+    'OpsDevCode Platform is modular and technology-agnostic. Mint is a language that compiles offline. Authority stays with independently adoptable products. SpecMint is a separate runtime, not a Mint requirement.',
   path: '/architecture',
 })
 
@@ -20,16 +20,18 @@ export default function ArchitecturePage() {
         <h1 className="page-title">A modular platform. Authority stays with the products.</h1>
         <p className="lede">
           {PLATFORM_NAME} composes independently adoptable products. Decisions can share a shape.
-          Stores, gates, and remediations do not move into one service. This is not a fifth product.
+          Stores, gates, and remediations do not move into one service. This is not a fifth product,
+          not a Repave-first stack, and not a required sequence.
         </p>
         <SystemMap variant="policy" />
         <h2>What the company is, and is not</h2>
         <p>
-          OpsDevCode is the company. {PLATFORM_NAME} is the offering. Mint is the public entry
-          product — the language, CLI, SDK, editor, and protocol. SpecMint runs the governed
-          lifecycle and is not a customer SKU. SpecMint core is public; the hosted service stays
-          private. Domain products remain Repave, Overpass, Toll, and Dispatch. Relay is delivery,
-          not a product.
+          OpsDevCode is the company. {PLATFORM_NAME} is the offering. Mint is the governed
+          automation language — CLI, SDK, editor, and protocol. It compiles offline and does not
+          require SpecMint or a domain runtime. SpecMint is a separate governed lifecycle runtime
+          and is not a customer SKU. SpecMint core is public; the hosted service stays private.
+          Domain products remain Repave, Overpass, Toll, and Dispatch. Relay is delivery, not a
+          product.
         </p>
         <p>
           Relay is supporting conversational runtime consumed over a contract. It is not a public
@@ -62,15 +64,17 @@ export default function ArchitecturePage() {
           </li>
         </ul>
         <p>Missing facts stay unknown. Unknown is not allow, deny, compliant, or noncompliant.</p>
-        <h2>One public demonstration path</h2>
+        <h2>A conceptual composition example</h2>
         <p>
-          Mint names intent in Mint, Markdown, JSON, or YAML. SpecMint compiles that intent and
-          federates product capability manifests. Capability
-          <code>infrastructure.object-storage</code> routes to Overpass. Overpass returns a plan and
-          result. Dispatch notifies. Relay carries the notification. Toll may be discovered and does
-          not invent spend. Evidence cites tenant and environment identifiers only. Repave is
-          optional. No provider is mutated. This is a lab demonstration, not a production-connected
-          customer result. Walk the same contract on <Link href="/labs">/labs</Link>.
+          Products can compose. They do not have to. Mint names intent in Mint, Markdown, JSON, or
+          YAML and compiles it locally without SpecMint. When a lab demonstrates composition,
+          SpecMint may federate product capability manifests, capability{' '}
+          <code>infrastructure.object-storage</code> may route to Overpass, Overpass may return a
+          plan, Dispatch may notify, and Relay may carry the notification. Toll may be discovered
+          and does not invent spend. Evidence cites tenant and environment identifiers only. Repave
+          is optional. No provider is mutated. That walk is a conceptual lab demonstration, not a
+          production-connected customer result and not a required adoption path. Walk a captured
+          contract on <Link href="/labs">/labs</Link>.
         </p>
         <h2>Policy does not replace product workflows</h2>
         <p>

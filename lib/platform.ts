@@ -1,5 +1,9 @@
 /** Public-safe company vs platform language. No live providers or customer results. */
 
+export const HEADLINE = 'Engineering without the boundaries.'
+export const SUPPORTING =
+  'Build, govern, understand, and operate technology through independent capabilities designed to work together.'
+
 export const OUTCOME_LINE = 'Define the outcome.'
 export const GOVERN_LINE = 'Govern the change.'
 export const VERIFY_LINE = 'Verify the result.'

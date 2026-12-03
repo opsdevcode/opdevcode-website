@@ -283,6 +283,13 @@
   background: color-mix(in srgb, var(--color-bg-muted) 40%, var(--color-bg));
   color: var(--color-text);
 }
+.sysmap-conceptual {
+  margin: 0 0 var(--space-12);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
 .sysmap-bed {
   stroke: none;
 }

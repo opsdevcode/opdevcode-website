@@ -12,7 +12,7 @@ import { CALENDLY_URL } from '@/lib/site'
 export const metadata: Metadata = pageMeta({
   title: 'Products',
   description:
-    'Mint is the public entry language. Repave, Overpass, Toll, and Dispatch are independently adoptable domain products in the OpsDevCode Platform.',
+    'Mint is the governed automation language. Repave, Overpass, Toll, and Dispatch are independently adoptable domain products in the OpsDevCode Platform.',
   path: '/products',
 })
 
@@ -30,10 +30,10 @@ export default function ProductsPage() {
         <p className="rail-label">Portfolio</p>
         <h1 className="page-title">Independently adoptable products</h1>
         <p className="lede">
-          Pick the job in front of you. Mint is a public developer entry, not a required first
-          product. Delivery, infrastructure state, and economics stay distinct. Dispatch is how
-          people ask across them — it does not replace them, and it is not yet a standalone
-          four-product interaction surface.
+          Pick the job in front of you. Language-led, product-led, and platform-led are independent
+          choices — not stages. Mint is a language you can adopt alone. Delivery, infrastructure
+          state, and economics stay distinct. Dispatch is how people ask across them — it does not
+          replace them, and it is not yet a standalone four-product interaction surface.
         </p>
         <p className="cta-row">
           <Link className="btn primary" href="/labs">

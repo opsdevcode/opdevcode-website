@@ -90,9 +90,10 @@ mint version`}</code>
         </header>
         <MintJourneyNav />
         <blockquote className="product-quote">
-          Mint is the public entry product: the language, CLI, SDK, editor, and protocol. SpecMint
-          is the governed lifecycle runtime behind Mint — not a customer SKU. SpecMint core is
-          public; the hosted service stays private and is not generally available.
+          Mint is the governed automation language: CLI, SDK, editor, and protocol. It compiles
+          offline and does not require SpecMint or a domain runtime. SpecMint is a separate governed
+          lifecycle runtime — not a customer SKU. SpecMint core is public; the hosted service stays
+          private and is not generally available.
         </blockquote>
         <h2>Choose a path</h2>
         <ul className="mint-path-list">
@@ -136,10 +137,15 @@ mint version`}</code>
             </p>
           </div>
           <div>
+            <h2>Verified capability</h2>
+            <p>{product.compareOutcome}</p>
+            <p className="product-maturity-note">{product.compareAvailability}</p>
+          </div>
+          <div>
             <h2>Availability</h2>
             <p className="product-maturity-note">{product.maturityNote}</p>
             <ul>
-              <li>Public preview / alpha — not production-ready.</li>
+              <li>Alpha / Developer Preview — not production-ready, not generally available.</li>
               <li>
                 There is no <code>mint apply</code>.
               </li>
@@ -170,18 +176,19 @@ mint version`}</code>
           <div>
             <h2>Mint versus SpecMint</h2>
             <p>
-              Mint is the language, CLI, SDK, editor, and protocol. SpecMint is the lifecycle
-              runtime and control plane behind Mint. SpecMint is not a customer SKU. SpecMint core
-              is public; the hosted service stays private and is not generally available. SpecMint
+              Mint is the language, CLI, SDK, editor, and protocol. SpecMint is a separate lifecycle
+              runtime. Mint compiles without it. SpecMint is not a customer SKU. SpecMint core is
+              public; the hosted service stays private and is not generally available. SpecMint
               continues after the plan: approval, fake/local execution, verification, and evidence.
             </p>
           </div>
           <div>
             <h2>How it fits</h2>
             <p>
-              Mint is a public entry layer, not a required stack. SpecMint composes the governed
-              lifecycle. Repave, Overpass, Toll, and Dispatch retain capability authority in their
-              domains. You can adopt those products without Mint.
+              Mint is a language you can adopt alone, not a required stack and not a runtime client.
+              SpecMint may compose a governed lifecycle later. Repave, Overpass, Toll, and Dispatch
+              retain capability authority in their domains. You can adopt those products without
+              Mint.
             </p>
           </div>
           <div>
