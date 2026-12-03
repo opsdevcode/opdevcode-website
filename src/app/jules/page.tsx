@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = pageMeta({
   title: 'JULES',
   description:
-    'An OpsDevCode model experiment for engineering decisions grounded in operational evidence.',
+    'An OpsDevCode research preview for platform engineering decisions across delivery, infrastructure, operations, and cost.',
   path: '/jules',
 })
 
@@ -18,9 +18,10 @@ export default function JulesPage() {
         <h1 className="page-title">JULES</h1>
         <p className="lede">Know what you can do next and what evidence supports it.</p>
         <p>
-          We’re building JULES to answer engineering questions using the state of your systems and
-          the policies that apply to them. Each recommendation should show which facts it used and
-          what still needs checking.
+          JULES explores how teams can make better platform engineering decisions using evidence
+          from across their systems. We’re starting with repository changes and working toward
+          questions that span delivery, infrastructure, operations, and cost. Each recommendation
+          should show which facts it used and what still needs checking.
         </p>
         <p>JULES is in development. This preview shows an illustrative example.</p>
       </section>
@@ -46,6 +47,12 @@ export default function JulesPage() {
           Overpass could provide infrastructure relationships and Toll could provide spend
           attribution. JULES would use the evidence from the products a team has installed, with
           Dispatch as the intended place to ask questions and review recommendations.
+        </p>
+        <p>
+          One question we want to explore is whether a team can retire a service. Repository
+          activity, infrastructure dependencies, ongoing spend, and who owns the service each
+          inform the decision. JULES should explain what the available evidence supports and
+          identify what the team still needs to verify.
         </p>
         <p className="cta-follow">
           <Link href="/products">Explore the OpsDevCode products</Link>
