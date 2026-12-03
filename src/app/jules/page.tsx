@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import { pageMeta } from '@/lib/seo'
+import { CALENDLY_URL } from '@/lib/site'
 
 export const metadata: Metadata = pageMeta({
   title: 'JULES',
@@ -51,10 +52,30 @@ export default function JulesPage() {
 
       <section className="section" aria-labelledby="jules-example">
         <h2 id="jules-example" className="section-title">
-          Can we retire this service?
+          Try a service-retirement decision
         </h2>
-        <p>Illustrative scenario with sample evidence.</p>
-        <div className="compare-band">
+        <p>
+          Simulated walkthrough with sample evidence. Open either profile to see how the
+          recommendation changes with the products available.
+        </p>
+        <details className="compare-band" open>
+          <summary>Repave only</summary>
+          <dl>
+            <div>
+              <dt>Repository evidence</dt>
+              <dd>{retirementEvidence[0][1]}</dd>
+            </div>
+            <div>
+              <dt>Recommended next step</dt>
+              <dd>
+                Verify infrastructure dependencies and ongoing charges before deciding whether to
+                retire the service.
+              </dd>
+            </div>
+          </dl>
+        </details>
+        <details className="compare-band">
+          <summary>Repave, Overpass, and Toll</summary>
           <dl>
             {retirementEvidence.map(([source, fact]) => (
               <div key={source}>
@@ -62,20 +83,15 @@ export default function JulesPage() {
                 <dd>{fact}</dd>
               </div>
             ))}
+            <div>
+              <dt>Recommended next step</dt>
+              <dd>
+                Hold the retirement. Coordinate with the dependent service’s owner, then confirm
+                which charges would stop and which resources other teams still use.
+              </dd>
+            </div>
           </dl>
-        </div>
-        <div className="access-block">
-          <h3>What JULES should recommend</h3>
-          <p>
-            Hold the retirement. Identify who owns the dependent service and confirm how they’ll
-            move off the shared infrastructure. Then check which charges should end and which
-            belong to resources other teams still use.
-          </p>
-          <p>
-            With Repave alone, JULES could show that the repository is ready to archive and flag
-            that infrastructure dependencies and ongoing charges still need checking.
-          </p>
-        </div>
+        </details>
       </section>
 
       <section className="section" aria-labelledby="jules-roadmap">
@@ -100,9 +116,12 @@ export default function JulesPage() {
           questions and review recommendations.
         </p>
         <p className="cta-row">
-          <Link className="btn primary" href="/labs">
-            Explore the platform labs
-          </Link>
+          <a className="btn primary" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+            Bring us a platform decision
+          </a>
+        </p>
+        <p className="cta-follow">
+          <Link href="/labs">Explore the platform labs</Link>
         </p>
         <p className="cta-follow">
           <Link href="/products">See how the products fit together</Link>
