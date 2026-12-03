@@ -6,9 +6,33 @@ import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = pageMeta({
   title: 'JULES',
   description:
-    'An OpsDevCode research preview for platform engineering decisions across delivery, infrastructure, operations, and cost.',
+    'Explore how JULES could help platform teams make decisions across repositories, infrastructure, policy, and cloud spend.',
   path: '/jules',
 })
+
+const retirementEvidence = [
+  ['Repave', 'The repository is ready to archive.'],
+  ['Overpass', 'An active service still depends on shared infrastructure owned by this service.'],
+  ['Toll', 'The service still has attributed cloud spend.'],
+] as const
+
+const roadmap = [
+  {
+    title: 'Get repository decisions right',
+    detail:
+      'Start with Repave and baseline upgrades. Test whether JULES can distinguish catalog approval, repository assignment, policy obligations, and observed state. The evaluation checks the recommendation, its citations, and whether it identifies missing evidence.',
+  },
+  {
+    title: 'Follow the impact of a change',
+    detail:
+      'Bring in Overpass infrastructure relationships and Toll spend attribution. Explore service retirement and migration decisions. Compare the same questions with Repave alone and with the full platform, including cases where the evidence is stale or incomplete.',
+  },
+  {
+    title: 'Make recommendations reviewable',
+    detail:
+      'Bring the experience into Dispatch. Explore how people can review evidence and hand a proposed action back to the owning product. Where a team uses Mint, explore how compiled policy artifacts can clarify what a change is required to satisfy.',
+  },
+] as const
 
 export default function JulesPage() {
   return (
@@ -16,46 +40,72 @@ export default function JulesPage() {
       <section className="section">
         <p className="rail-label">Research preview</p>
         <h1 className="page-title">JULES</h1>
-        <p className="lede">Know what you can do next and what evidence supports it.</p>
+        <p className="lede">See what a change would touch before you decide what to do.</p>
         <p>
-          JULES explores how teams can make better platform engineering decisions using evidence
-          from across their systems. We’re starting with repository changes and working toward
-          questions that span delivery, infrastructure, operations, and cost. Each recommendation
-          should show which facts it used and what still needs checking.
+          Can we retire this service? Should we move it to the new baseline? What would a
+          migration leave running? JULES is an OpsDevCode model experiment that asks what teams
+          could decide if repository state, infrastructure dependencies, policy, and spend were
+          available in the same conversation.
         </p>
-        <p>JULES is in development. This preview shows an illustrative example.</p>
       </section>
 
       <section className="section" aria-labelledby="jules-example">
-        <h2 id="jules-example">Can this repository move to the new baseline?</h2>
-        <p>
-          The catalog has approved a newer baseline. The repository still has an obligation to
-          follow its current baseline. The available records don’t show whether the newer baseline
-          was assigned to this repository.
-        </p>
-        <p>
-          <strong>Proposed next step.</strong> Check the repository’s assignment before proposing an
-          upgrade. Approval tells us the baseline can be used. Assignment tells us whether it
-          applies to this repository.
-        </p>
+        <h2 id="jules-example" className="section-title">
+          Can we retire this service?
+        </h2>
+        <p>Illustrative scenario with sample evidence.</p>
+        <div className="compare-band">
+          <dl>
+            {retirementEvidence.map(([source, fact]) => (
+              <div key={source}>
+                <dt>{source}</dt>
+                <dd>{fact}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="access-block">
+          <h3>What JULES should recommend</h3>
+          <p>
+            Hold the retirement. Identify who owns the dependent service and confirm how they’ll
+            move off the shared infrastructure. Then check which charges should end and which
+            belong to resources other teams still use.
+          </p>
+          <p>
+            With Repave alone, JULES could show that the repository is ready to archive and flag
+            that infrastructure dependencies and ongoing charges still need checking.
+          </p>
+        </div>
       </section>
 
-      <section className="section" aria-labelledby="jules-platform">
-        <h2 id="jules-platform">How it fits into OpsDevCode</h2>
+      <section className="section" aria-labelledby="jules-roadmap">
+        <h2 id="jules-roadmap" className="section-title">
+          Research roadmap
+        </h2>
         <p>
-          We’re starting with repository decisions backed by Repave. As the experiment expands,
-          Overpass could provide infrastructure relationships and Toll could provide spend
-          attribution. JULES would use the evidence from the products a team has installed, with
-          Dispatch as the intended place to ask questions and review recommendations.
+          The first experiment focuses on repository baseline decisions. The roadmap describes
+          what we want to test as the products evolve.
         </p>
+        <ol className="access-list">
+          {roadmap.map((stage) => (
+            <li key={stage.title}>
+              <strong>{stage.title}</strong>
+              <span>{stage.detail}</span>
+            </li>
+          ))}
+        </ol>
         <p>
-          One question we want to explore is whether a team can retire a service. Repository
-          activity, infrastructure dependencies, ongoing spend, and who owns the service each
-          inform the decision. JULES should explain what the available evidence supports and
-          identify what the team still needs to verify.
+          Each OpsDevCode product can be adopted on its own. JULES would work from the evidence
+          available in the products a team uses, with Dispatch as the intended place to ask
+          questions and review recommendations.
+        </p>
+        <p className="cta-row">
+          <Link className="btn primary" href="/labs">
+            Explore the platform labs
+          </Link>
         </p>
         <p className="cta-follow">
-          <Link href="/products">Explore the OpsDevCode products</Link>
+          <Link href="/products">See how the products fit together</Link>
         </p>
       </section>
     </PageFrame>
