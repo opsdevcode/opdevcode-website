@@ -305,6 +305,8 @@ describe('product portfolio', () => {
     assert.match(architecture, /does not[\s\S]*require SpecMint/)
     assert.match(mintPage, /Verified capability/)
     assert.match(mintPage, /Alpha \/ Developer Preview/)
+    assert.match(mintPage, /PyPI project name is/)
+    assert.match(mintPage, /not the SpecMint runtime/)
     assert.match(productsSrc, /maturityIndex: '00'/)
     assert.match(productsSrc, /Not production-ready/)
   })

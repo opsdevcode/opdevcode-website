@@ -44,11 +44,7 @@ export default function MintProductPage() {
       <section className="section product-page product-page--mint">
         <header className="product-page-head">
           <div>
-            <MaturityMeta
-              index={product.maturityIndex}
-              label={product.maturityLabel}
-              extra={product.domain}
-            />
+            <MaturityMeta index={product.maturityIndex} label={product.maturityLabel} />
             <h1 className="page-title">{product.name}</h1>
             <p className="product-job">{product.domain}</p>
             <dl className="buyer-strip">
@@ -74,6 +70,10 @@ export default function MintProductPage() {
 # or: uv tool install specmint
 mint version`}</code>
             </pre>
+            <p className="note">
+              The PyPI project name is <code>specmint</code>. That installs the Mint language CLI,
+              not the SpecMint runtime.
+            </p>
           </div>
           <ProductSignature slug={product.slug} />
           <p className="cta-row">
