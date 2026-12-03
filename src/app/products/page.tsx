@@ -149,7 +149,8 @@ export default function ProductsPage() {
             GitHub
           </a>
           . They are not the portfolio. Private product repositories are not published here.{' '}
-          <Link href="/approach">How the products fit</Link>.
+          <Link href="/approach">How the products fit</Link>. Public availability is labeled on{' '}
+          <Link href="/direction">Direction</Link>.
         </p>
       </section>
     </PageFrame>

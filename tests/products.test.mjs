@@ -203,6 +203,7 @@ describe('product portfolio', () => {
     assert.match(header, /label: 'Labs'/)
     assert.match(header, /label: 'Approach'/)
     assert.match(header, /label: 'Architecture'/)
+    assert.match(header, /label: 'Direction'/)
     assert.match(header, /label: 'Company'/)
     assert.match(header, /label: 'Talk'/)
     assert.doesNotMatch(header, /Convergence/)

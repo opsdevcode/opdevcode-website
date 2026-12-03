@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/approach',
     '/architecture',
+    '/direction',
+    '/updates',
     '/labs',
     '/labs/create',
     '/labs/observe',

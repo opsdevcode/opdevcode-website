@@ -43,6 +43,8 @@
         { "path": "/products/repave", "states": ["default"] },
         { "path": "/approach", "states": ["default"] },
         { "path": "/architecture", "states": ["default"] },
+        { "path": "/direction", "states": ["default"] },
+        { "path": "/updates", "states": ["default"] },
         { "path": "/labs", "states": ["default"] },
         { "path": "/labs/create", "states": ["default"] },
         { "path": "/labs/observe", "states": ["default"] },

@@ -27,6 +27,7 @@ describe('navigation destinations', () => {
     assert.match(header, /href: '\/evaluate'/)
     assert.match(header, /href: '\/approach'/)
     assert.match(header, /href: '\/architecture'/)
+    assert.match(header, /href: '\/direction'/)
     assert.match(header, /href: '\/about'/)
     assert.match(header, /href: CALENDLY_URL/)
     assert.doesNotMatch(header, /href: '#/)
@@ -43,6 +44,8 @@ describe('navigation destinations', () => {
       'src/app/products/mint/developers/page.tsx',
       'src/app/products/mint/integration-authors/page.tsx',
       'src/app/architecture/page.tsx',
+      'src/app/direction/page.tsx',
+      'src/app/updates/page.tsx',
       'src/app/labs/page.tsx',
       'src/app/evaluate/page.tsx',
       'src/app/approach/page.tsx',

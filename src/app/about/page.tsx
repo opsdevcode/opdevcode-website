@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import { pageMeta } from '@/lib/seo'
 import {
@@ -85,6 +86,15 @@ export default function AboutPage() {
             <dt>Is Repave the company platform?</dt>
             <dd>
               No. Repave is the governed software delivery product. It is independently adoptable.
+            </dd>
+          </div>
+          <div className="faq-item">
+            <dt>Where is public direction?</dt>
+            <dd>
+              Labeled availability for the five product families is on{' '}
+              <Link href="/direction">Direction</Link>. Sequenced public facts are on{' '}
+              <Link href="/updates">Updates</Link>. Unpublished work is not listed. Guided
+              evaluation stays on <Link href="/evaluate">Evaluate</Link>.
             </dd>
           </div>
           <div className="faq-item">
