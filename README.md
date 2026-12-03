@@ -61,6 +61,7 @@ npm run check
 | `/services`                                      | Secondary advisory / implementation                                                         |
 | `/about`                                         | Company and founder                                                                         |
 | `/privacy`                                       | Privacy                                                                                     |
+| `/security`                                      | Security and trust: hosted vs self-hosted responsibility, verified practices, reporting     |
 
 Redirects: `/tools` → `/products`, `/agentic` → `/products/dispatch`.
 
