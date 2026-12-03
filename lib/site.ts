@@ -3,6 +3,7 @@ import { MINT_ACTION_TAG, MINT_GITHUB_TAG, MINT_REGISTRY_TAG } from '@/lib/mint-
 export const SITE_URL = 'https://opsdevco.de'
 export const CALENDLY_URL = 'https://calendly.com/eric-opsdevco/30min'
 export const CONTACT_EMAIL = 'eric@opsdevco.de'
+export const SECURITY_REPORT_EMAIL = 'security@opsdevcode.com'
 
 export const PRODUCT_URLS = {
   repave: 'https://repave.opsdevco.de',
