@@ -724,17 +724,66 @@
 }
 
 /* Approach sequence */
+.approach-prose {
+  max-width: 62ch;
+  color: var(--color-text-secondary);
+}
+.lede.approach-prose {
+  color: inherit;
+}
+.approach-ask {
+  display: grid;
+  gap: var(--space-24) var(--space-32);
+  margin-top: var(--space-8);
+}
+@media (min-width: 800px) {
+  .approach-ask {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.approach-ask h3 {
+  margin: 0 0 var(--space-8);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.approach-ask p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.approach-authority code {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .principle-rows li {
+    grid-template-columns: 3rem 1fr;
+    gap: var(--space-12);
+  }
+  .approach-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .approach-cta .btn {
+    justify-content: center;
+    text-align: center;
+  }
+}
 .approach-seq {
   list-style: none;
   margin: 0 0 var(--space-32);
   padding: 0;
   display: grid;
-  gap: var(--space-16);
+  gap: var(--space-24);
 }
-@media (min-width: 800px) {
+@media (min-width: 900px) {
   .approach-seq {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-20);
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
   }
 }
 .approach-seq li {
@@ -747,14 +796,51 @@
   color: var(--color-primary);
   font-weight: 700;
 }
-.approach-seq h2 {
+.approach-seq h3 {
   font-size: var(--text-base);
   margin: 8px 0;
   max-width: none;
 }
 .approach-seq p {
-  margin: 0;
+  margin: 0 0 var(--space-12);
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+.approach-seq p:last-child {
+  margin-bottom: 0;
+}
+.approach-authority,
+.approach-refuse {
+  list-style: none;
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.approach-authority li,
+.approach-refuse li {
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--color-border);
   font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.approach-authority li {
+  display: grid;
+  gap: 4px;
+}
+@media (min-width: 720px) {
+  .approach-authority li {
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--space-16);
+    align-items: baseline;
+  }
+}
+.approach-authority strong {
+  color: var(--color-text);
+}
+.principle-rows p {
+  margin: 0;
+  max-width: 62ch;
   color: var(--color-text-secondary);
 }
 
