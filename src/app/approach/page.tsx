@@ -44,31 +44,33 @@ export default function ApproachPage() {
           The method
         </h2>
         <p className="lede approach-prose">
-          Three steps, always in this order. Who asks is not a fourth step — it is a participant.
+          When a change is governed, three steps stay distinct. That is the method, not an adoption
+          sequence and not a required first product. Who asks is a participant, not a fourth step.
         </p>
         <ol className="approach-seq">
           <li>
             <span>01</span>
             <h3>Define the outcome</h3>
             <p>
-              Name what should be true in a form the platform can compile. Mint is the public intent
-              language and toolchain: Mint, Markdown, JSON, or YAML in; canonical MintIR and an
-              offline plan out. Mint does not apply. It does not take lifecycle control from
-              SpecMint or domain authority from Repave, Overpass, Toll, or Dispatch.
+              Name what should be true in a form the platform can compile. Mint is the governed
+              automation language: Mint, Markdown, JSON, or YAML in; canonical MintIR and an offline
+              plan out. Mint does not apply. Local compile does not require SpecMint. Mint does not
+              take domain authority from Repave, Overpass, Toll, or Dispatch.
             </p>
             <p>
-              You can also start on a domain product with no Mint install. Mint is a public
-              developer entry, not a required first product.
+              You can also start on a domain product with no Mint install. Language-led,
+              product-led, and platform-led are independent choices — not stages.
             </p>
           </li>
           <li>
             <span>02</span>
             <h3>Govern the change</h3>
             <p>
-              SpecMint is the governed lifecycle runtime behind Mint. SpecMint core is public;
-              hosted execution stays private. SpecMint is not a customer SKU. Products still own
-              their gates: Repave for repository lifecycle, Overpass for infrastructure state, Toll
-              for economic evidence, Dispatch for governed interaction.
+              Domain products own gates. SpecMint is a separate governed lifecycle runtime Mint can
+              compose with later — it is not a Mint requirement and not a customer SKU. SpecMint
+              core is public; hosted execution stays private. Products still own their gates: Repave
+              for repository lifecycle, Overpass for infrastructure state, Toll for economic
+              evidence, Dispatch for governed interaction.
             </p>
             <p>
               A policy decision is an input to those workflows. It is not a substitute for them, and
@@ -212,8 +214,8 @@ export default function ApproachPage() {
           <li>
             <strong>Mint</strong>
             <span>
-              Names and compiles intent. Public preview. No <code>mint apply</code>. Not production
-              ready.
+              Names and compiles intent. Alpha / Developer Preview. Compiles without SpecMint. No{' '}
+              <code>mint apply</code>. Not production ready.
             </span>
           </li>
           <li>
@@ -247,8 +249,8 @@ export default function ApproachPage() {
           <li>
             <strong>SpecMint</strong>
             <span>
-              Governed lifecycle runtime behind Mint. Not a customer SKU. Hosted execution stays
-              private.
+              Separate governed lifecycle runtime. Mint compiles without it. Not a customer SKU.
+              Hosted execution stays private.
             </span>
           </li>
         </ul>
@@ -309,6 +311,9 @@ export default function ApproachPage() {
           </Link>
           <Link className="btn" href="/labs">
             Labs
+          </Link>
+          <Link className="btn" href="/direction">
+            Direction
           </Link>
           <a className="btn" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
             Talk to OpsDevCode

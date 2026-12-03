@@ -24,9 +24,9 @@ export default function AboutPage() {
         <p className="rail-label">Company</p>
         <h1 className="page-title">OpsDevCode</h1>
         <p className="lede">
-          OpsDevCode is the company. OpsDevCode Platform is the modular offering. Mint is the public
-          entry product. The domain products — Repave, Overpass, Toll, and Dispatch — can be adopted
-          independently.
+          OpsDevCode is the company. OpsDevCode Platform is the modular offering. Mint is the
+          governed automation language. Repave, Overpass, Toll, and Dispatch are independently
+          adoptable products. There is no mandatory first product.
         </p>
         <div className="product-page-grid">
           <div>

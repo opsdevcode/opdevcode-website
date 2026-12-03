@@ -55,7 +55,11 @@ describe('public direction contract', () => {
   it('mentions Mint and SpecMint only through the public allowlist', () => {
     assert.match(contract, /PUBLIC_MINT_SPECMINT_ALLOWLIST/)
     assert.match(contract, /SpecMint is the runtime, not a SKU/)
+    assert.match(contract, /Mint compiles without it/)
     assert.match(contract, /not a customer SKU/)
+    assert.match(contract, /Mint is the governed automation language/)
+    assert.doesNotMatch(contract, /public entry product/)
+    assert.doesNotMatch(contract, /runtime behind Mint/)
     assert.match(directionPage, /PUBLIC_MINT_SPECMINT_ALLOWLIST/)
     assert.match(directionPage, /Hosted SpecMint is not a customer SKU/)
     assert.doesNotMatch(directionPage, /mint\.opsdevco\.de/)

@@ -91,16 +91,17 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
     domain: 'Governed automation language',
     availability: 'proof',
     availabilityNote:
-      'Public preview / alpha. Local install and a captured lab. Not production-ready.',
+      'Alpha / Developer Preview. Local install and a captured lab. Compiles without SpecMint. Not production-ready.',
     publicNow: [
-      'Language, CLI, SDK, editor, and protocol as the public entry product',
-      'Local install. Deterministic offline compile and plan. No apply.',
+      'Governed automation language: CLI, SDK, editor, and protocol. Independently adoptable.',
+      'Local install. Deterministic offline compile and plan. No apply. No SpecMint runtime required.',
       'Company briefing on /products/mint and captured lab on /labs/mint',
       'Language source on GitHub',
     ],
     notClaimed: [
       'Production-ready language or hosted customer SKU',
       'mint apply or default live provider execution',
+      'A required first product or a SpecMint runtime dependency',
       'Hosted SpecMint as a customer SKU',
     ],
     nextStepLabel: 'Get started',
@@ -201,8 +202,8 @@ export type PublicMintSpecmintFact = {
 export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] = [
   {
     id: 'mint-entry',
-    title: 'Mint is the public entry product',
-    body: 'The language, CLI, SDK, editor, and protocol. It names intent and compiles it offline. It does not own Repave, Overpass, Toll, or Dispatch domains.',
+    title: 'Mint is the governed automation language',
+    body: 'The language, CLI, SDK, editor, and protocol. It names intent and compiles it offline without SpecMint or a domain runtime. It is independently adoptable. It does not own Repave, Overpass, Toll, or Dispatch domains.',
     href: MINT_HUB_HREF,
     hrefLabel: 'Mint briefing',
   },
@@ -230,7 +231,7 @@ export const PUBLIC_MINT_SPECMINT_ALLOWLIST: readonly PublicMintSpecmintFact[] =
   {
     id: 'specmint-runtime',
     title: 'SpecMint is the runtime, not a SKU',
-    body: 'SpecMint is the governed lifecycle runtime behind Mint. It is not a customer SKU. SpecMint core is public. The hosted service stays private and is not generally available.',
+    body: 'SpecMint is a separate governed lifecycle runtime. Mint compiles without it. SpecMint is not a customer SKU. SpecMint core is public. The hosted service stays private and is not generally available.',
     href: SPECMINT_PLATFORM_URL,
     hrefLabel: 'specmint-platform',
   },
@@ -256,7 +257,7 @@ export const PUBLIC_UPDATES: readonly PublicUpdate[] = [
     sequence: '01',
     title: 'Five independently adoptable product families',
     summary:
-      'Mint, Repave, Overpass, Toll, and Dispatch. Pick the job in front of you. Dispatch does not replace the others.',
+      'Mint, Repave, Overpass, Toll, and Dispatch. Language-led, product-led, and platform-led are independent choices, not stages. Dispatch does not replace the others.',
     families: ['mint', 'repave', 'overpass', 'toll', 'dispatch'],
     href: '/products',
     hrefLabel: 'Products',
@@ -266,7 +267,7 @@ export const PUBLIC_UPDATES: readonly PublicUpdate[] = [
     sequence: '02',
     title: 'Mint language is publicly installable',
     summary:
-      'Local install, captured lab, and GitHub source. Hosted SpecMint is not a customer SKU and is not generally available.',
+      'Local install, captured lab, and GitHub source. Mint compiles without SpecMint. Hosted SpecMint is not a customer SKU and is not generally available.',
     families: ['mint'],
     href: MINT_HUB_HREF,
     hrefLabel: 'Mint',

@@ -18,11 +18,11 @@ Default disclosure is `PRIVATE`. The shipped payload has no classification token
 
 `active development` / `proof` / `guided eval` / `verified public` / `GA`
 
-No family is verified public or GA. The public `/direction` page names Mint, Repave, Overpass, Toll, and Dispatch, and renders only in-use states. Unused rungs stay in this contract. Product pages keep maturity labels; this contract is availability.
+No family is verified public or GA. The public `/direction` page names Mint, Repave, Overpass, Toll, and Dispatch, and renders only in-use states. Unused rungs stay in this contract. Product pages keep maturity labels; this contract is availability. Families are independently adoptable: there is no mandatory first product and no required sequence.
 
 ## Mint and SpecMint
 
-Only [`PUBLIC_MINT_SPECMINT_ALLOWLIST`](../lib/public-direction.ts) may mention those names on `/direction` and `/updates`. Hosted SpecMint is not a customer SKU. Do not advertise `https://mint.opsdevco.de`.
+Only [`PUBLIC_MINT_SPECMINT_ALLOWLIST`](../lib/public-direction.ts) may mention those names on `/direction` and `/updates`. Mint compiles without SpecMint. Hosted SpecMint is not a customer SKU. Do not advertise `https://mint.opsdevco.de`. Mint availability stays at `proof` (Alpha / Developer Preview) unless the founder raises it.
 
 ## Leakage
 
