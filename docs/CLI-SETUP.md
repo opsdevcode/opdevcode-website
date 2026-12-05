@@ -14,15 +14,14 @@ GoDaddy API keys are **not** required and must not be added for product DNS.
 
 ```bash
 npm install
-npm run netlify:login
-npm run netlify:link
 ```
+
+This repository does not install netlify-cli. Production and preview deploys
+run from the linked Netlify project when the branch is pushed.
 
 ## 2. Deploy
 
-```bash
-npm run netlify:deploy
-```
+Push the deploy branch. Netlify builds from `netlify.toml`.
 
 ## 2b. Preview deploys (PRs)
 
@@ -52,10 +51,7 @@ object. It does not change Route53.
 
 | Script                | Command                  | Description                      |
 | --------------------- | ------------------------ | -------------------------------- |
-| Login                 | `npm run netlify:login`  | Authenticate with Netlify        |
-| Link                  | `npm run netlify:link`   | Link repo to Netlify site        |
-| Deploy                | `npm run netlify:deploy` | Deploy to production             |
-| Status                | `npm run netlify:status` | Show linked site info            |
+| Deploy                | git push to the deploy branch | Netlify Git integration builds `out/` |
 | Domain (Netlify site) | `npm run domain:netlify` | Attach company domain on Netlify |
 
 `npm run domain:godaddy` and `npm run domain:add` are retired (exit 1). They
