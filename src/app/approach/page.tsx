@@ -24,8 +24,9 @@ export default function ApproachPage() {
         </h1>
         <p className="lede approach-prose">
           {PLATFORM_NAME} keeps those three steps distinct. A human, an automation, or an agent can
-          name an outcome. Domain products still own gates, stores, and evidence. Coordination does
-          not become a fifth product, and understanding a request does not authorize it.
+          name an outcome. Domain products still own gates, stores, and evidence. Understanding a
+          request does not authorize it. Lantern can brief from evidence. It does not become the
+          gate, the store, or a required step.
         </p>
         <p className="approach-prose">
           Most engineering systems collapse those steps. A ticket becomes a script. A script becomes

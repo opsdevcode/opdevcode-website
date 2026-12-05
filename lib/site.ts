@@ -56,7 +56,7 @@ export const MINT_STARTER_URL = 'https://github.com/opsdevcode/mint-starter'
 export const MINT_RELEASE_URL = `${MINT_LANGUAGE_URL}/releases/tag/${MINT_GITHUB_TAG}`
 
 export const SITE_TITLE = 'OpsDevCode'
-export const SITE_TAGLINE = 'Engineering without the boundaries.'
+export const SITE_TAGLINE = 'Engineering without boundaries.'
 export const SITE_SHARE_TITLE = `OpsDevCode — ${SITE_TAGLINE.replace(/\.$/, '')}`
 export const COMPANY_MARK_SRC = '/brand/mark-opsdevcode.svg'
 export const COMPANY_LOCKUP_SRC = '/brand/lockup-opsdevcode.svg'
@@ -71,10 +71,11 @@ export const PRODUCT_MARK_SRC = {
   overpass: '/brand/mark-overpass.svg',
   toll: '/brand/mark-toll.svg',
   dispatch: '/brand/mark-dispatch.svg',
+  lantern: '/brand/mark-lantern.svg',
 } as const
 
 export const SITE_DESCRIPTION =
-  'OpsDevCode is the company. OpsDevCode Platform is independently adoptable products for language, delivery, infrastructure state, economics, and governed intent. Start with Mint, with one product, or with invited platform access — not a required sequence. Nothing here is generally available unless labeled otherwise.'
+  'OpsDevCode is the company. Independent products. One connected platform. independently adoptable products for language, delivery, infrastructure, economics, governed intent, and engineering intelligence. Nothing here is generally available unless labeled otherwise.'
 
 export function waitlistUrl(product: keyof typeof PRODUCT_URLS): string {
   if (product === 'repave') {

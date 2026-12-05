@@ -8,7 +8,7 @@ import {
   productSiteHref,
 } from '@/lib/site'
 
-export type ProductSlug = 'mint' | 'repave' | 'overpass' | 'toll' | 'dispatch'
+export type ProductSlug = 'mint' | 'repave' | 'overpass' | 'toll' | 'dispatch' | 'lantern'
 
 export type ProductMaturity = 'public-preview' | 'early-access' | 'in-development' | 'emerging'
 
@@ -268,7 +268,50 @@ export const products: Product[] = [
     nextStepLabel: 'Explore Dispatch',
     ctaHref: PRODUCT_URLS.dispatch,
     secondaryHref: CALENDLY_URL,
-    secondaryLabel: 'Talk to OpsDevCode',
+    secondaryLabel: 'Talk to the founder',
+  },
+  {
+    slug: 'lantern',
+    name: 'Lantern',
+    domain: 'Engineering intelligence',
+    job: 'Evidence. Brief. Refusal. Handoff.',
+    summary:
+      'Connect evidence across delivery, infrastructure, operations, reliability, security, and engineering economics.',
+    body: [
+      'Lantern is an independent engineering intelligence product. Intelligence beyond the code. It is designed to brief a decision from evidence the team already has. It is not a Repave module, not a Dispatch feature, not a coding assistant, and not a chatbot.',
+      'The public demonstration is a deterministic fixture. Actual model execution is unverified. Lantern does not take domain stores, does not apply change, and is not a platform dependency.',
+      'The dedicated site is not live. This company page is the introduction. Interest goes to the founder. Do not link a Lantern hostname until it answers with a valid certificate.',
+    ],
+    owns: [
+      'A public product identity separate from Repave and Dispatch',
+      'A fixture demonstration labeled as sample evidence',
+      'A research roadmap with demonstrated, active, planned, and long-term labels',
+      'Refusal when evidence is missing',
+      'A handoff of any proposed action back to the owning product',
+      'Independent adoption with no required companion product',
+    ],
+    doesNot: [
+      'Model execution, accuracy, or benchmark claims',
+      'Autonomous action or production availability',
+      'Domain stores for delivery, state, or spend',
+      'A mandatory platform dependency',
+    ],
+    maturity: 'emerging',
+    maturityLabel: 'Emerging',
+    maturityIndex: '05',
+    compareRole: 'Brief from evidence',
+    compareProblem: 'A decision that crosses delivery, infrastructure, operations, and cost.',
+    compareInput: 'Evidence a team already holds. The public lab uses authored fixtures.',
+    compareOutcome: 'A cited brief or a named evidence gap. Not an apply.',
+    compareAvailability:
+      'Emerging. Fixture demonstration only. Model execution is unverified. Not generally available.',
+    maturityNote:
+      'Emerging. The public lab is a deterministic fixture. Model execution is unverified. Not a coding assistant and not generally available.',
+    href: '/products/lantern',
+    publicUrl: '/products/lantern',
+    ctaLabel: 'Talk to the founder',
+    nextStepLabel: 'Talk to the founder',
+    ctaHref: CALENDLY_URL,
   },
 ]
 

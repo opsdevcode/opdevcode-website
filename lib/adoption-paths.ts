@@ -26,7 +26,7 @@ export const ADOPTION_PATHS = [
     name: 'Platform-led',
     kicker: 'OpsDevCode Platform · invited access',
     summary:
-      'Use several products together under Team or Growth. Composition is optional. This is not a bundle you must climb, and nothing here is generally available.',
+      'Use several products together when you choose to. Composition is optional. This is not a bundle you must climb, and nothing here is generally available.',
     href: '/architecture',
     cta: 'Read architecture',
     className: 'start-featured--platform',

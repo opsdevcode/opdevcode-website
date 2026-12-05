@@ -26,7 +26,14 @@ export const AVAILABILITY_STATES = [
 ] as const
 export type AvailabilityState = (typeof AVAILABILITY_STATES)[number]
 
-export const PUBLIC_FAMILY_SLUGS = ['mint', 'repave', 'overpass', 'toll', 'dispatch'] as const
+export const PUBLIC_FAMILY_SLUGS = [
+  'mint',
+  'repave',
+  'overpass',
+  'toll',
+  'dispatch',
+  'lantern',
+] as const
 export type PublicFamilySlug = (typeof PUBLIC_FAMILY_SLUGS)[number]
 
 export type AvailabilityLadderEntry = {
@@ -188,6 +195,24 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
     nextStepLabel: 'Explore Dispatch',
     nextStepHref: PRODUCT_URLS.dispatch,
   },
+  {
+    slug: 'lantern',
+    name: 'Lantern',
+    domain: 'Engineering intelligence',
+    availability: 'proof',
+    availabilityNote:
+      'Company introduction and a deterministic fixture. Model execution is unverified. The dedicated hostname is not live.',
+    publicNow: ['Company product page', 'Fixture demonstration described as sample evidence'],
+    notClaimed: [
+      'A live model or a benchmark',
+      'Autonomous execution',
+      'A dedicated public hostname',
+      'General availability',
+      'A coding assistant or chatbot',
+    ],
+    nextStepLabel: 'Talk to the founder',
+    nextStepHref: CALENDLY_URL,
+  },
 ] as const
 
 export type PublicMintSpecmintFact = {
@@ -255,10 +280,10 @@ export const PUBLIC_UPDATES: readonly PublicUpdate[] = [
   {
     id: 'five-families',
     sequence: '01',
-    title: 'Five independently adoptable product families',
+    title: 'Independently adoptable products',
     summary:
-      'Mint, Repave, Overpass, Toll, and Dispatch. Language-led, product-led, and platform-led are independent choices, not stages. Dispatch does not replace the others.',
-    families: ['mint', 'repave', 'overpass', 'toll', 'dispatch'],
+      'Repave, Overpass, Toll, Dispatch, Mint, and Lantern. Language-led, product-led, and platform-led are independent choices, not stages. No product is the required start. The update id keeps the earlier sequence key.',
+    families: ['mint', 'repave', 'overpass', 'toll', 'dispatch', 'lantern'],
     href: '/products',
     hrefLabel: 'Products',
   },

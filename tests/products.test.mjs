@@ -11,7 +11,7 @@ const netlify = readFileSync(join(root, 'netlify.toml'), 'utf8')
 
 describe('product portfolio', () => {
   it('exposes named products with distinct domains', () => {
-    for (const slug of ['mint', 'repave', 'overpass', 'toll', 'dispatch']) {
+    for (const slug of ['mint', 'repave', 'overpass', 'toll', 'dispatch', 'lantern']) {
       assert.match(productsSrc, new RegExp(`slug: '${slug}'`))
     }
     assert.match(productsSrc, /Governed automation language/)
@@ -34,7 +34,7 @@ describe('product portfolio', () => {
 
   it('gives every product the same editorial density as Repave', () => {
     const ownsBlocks = [...productsSrc.matchAll(/owns: \[([\s\S]*?)\],/g)]
-    assert.equal(ownsBlocks.length, 5)
+    assert.ok(ownsBlocks.length >= 6)
     for (const block of ownsBlocks) {
       const items = [...block[1].matchAll(/'/g)].length / 2
       assert.ok(items >= 6, `owns list too thin: ${block[1]}`)
@@ -101,7 +101,7 @@ describe('product portfolio', () => {
   })
 
   it('keeps the company thesis architectural', () => {
-    assert.match(siteSrc, /Engineering without the boundaries/)
+    assert.match(siteSrc, /Engineering without boundaries/)
     assert.match(siteSrc, /OpsDevCode is the company/)
     assert.match(siteSrc, /independently adoptable products/)
     assert.doesNotMatch(siteSrc, /Governed golden paths for platform engineering/)
@@ -151,14 +151,15 @@ describe('product portfolio', () => {
     assert.match(home, /SUPPORTING/)
     assert.doesNotMatch(home, /OUTCOME_LINE/)
     const platform = readFileSync(join(root, 'lib/platform.ts'), 'utf8')
-    assert.match(platform, /Engineering without the boundaries/)
-    assert.match(platform, /independent capabilities designed to work together/)
+    assert.match(platform, /Engineering without boundaries/)
+    assert.match(platform, /without replacing the technologies you already use/)
     assert.match(platform, /Define the outcome/)
     assert.match(platform, /Govern the change/)
     assert.match(platform, /Verify the result/)
-    assert.match(home, /Try a simulated lab/)
-    assert.match(home, /Talk to OpsDevCode/)
-    assert.match(home, /Five products/)
+    assert.match(home, /Explore products/)
+    assert.match(home, /Talk to the founder/)
+    assert.match(home, /Lantern/)
+    assert.doesNotMatch(home, /Five products/)
     assert.match(home, /Independently adoptable/)
     assert.match(home, /Different engineering problems/)
     assert.match(home, /Three ways in/)
@@ -216,7 +217,7 @@ describe('product portfolio', () => {
     const header = readFileSync(join(root, 'components/Header.tsx'), 'utf8')
     const sitemap = readFileSync(join(root, 'src/app/sitemap.ts'), 'utf8')
     assert.match(architecture, /modular platform/)
-    assert.match(architecture, /not a fifth product/)
+    assert.match(architecture, /not a fifth\s+product/)
     assert.match(architecture, /SpecMint/)
     assert.match(architecture, /Relay/)
     assert.match(architecture, /object-storage/)
@@ -335,14 +336,13 @@ describe('product portfolio', () => {
     assert.doesNotMatch(productsSrc, /realized savings/)
     assert.doesNotMatch(home, /attributes the spend/)
     assert.doesNotMatch(home, /reads the estate/)
-    assert.match(productsPage, /not yet a\s+standalone\s+four-product interaction surface/)
+    assert.match(productsPage, /not a coding assistant/)
     assert.match(productsPage, /Problem/)
     assert.match(productsPage, /Input/)
     assert.match(productsPage, /Outcome/)
     assert.match(productsPage, /Availability/)
     assert.match(productsPage, /Next step/)
-    assert.match(productsPage, /Team/)
-    assert.match(productsPage, /Growth/)
+    assert.doesNotMatch(productsPage, /Team and Growth/)
     assert.doesNotMatch(productsPage, /\$\d/)
     assert.match(productsSrc, /compareProblem/)
     assert.match(productsSrc, /nextStepLabel: 'Request early access'/)

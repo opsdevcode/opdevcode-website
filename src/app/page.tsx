@@ -6,7 +6,13 @@ import ProductCard from '@/components/ProductCard'
 import { BrandMark } from '@/components/BrandMark'
 import { products, type ProductSlug } from '@/lib/products'
 import { ADOPTION_PATHS } from '@/lib/adoption-paths'
-import { COMPANY_NAME, HEADLINE, PLATFORM_NAME, SUPPORTING } from '@/lib/platform'
+import {
+  COMPANY_NAME,
+  HEADLINE,
+  PLATFORM_NAME,
+  SUPPORTING,
+  SUPPORTING_HEADLINE,
+} from '@/lib/platform'
 import {
   CALENDLY_URL,
   COMPANY_BANNER_SRC,
@@ -109,6 +115,14 @@ const structuredData = {
       url: PRODUCT_URLS.dispatch,
       description: 'Governed intent and action.',
     },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Lantern',
+      applicationCategory: 'DeveloperApplication',
+      url: `${SITE_URL}/products/lantern`,
+      description:
+        'Engineering intelligence. Emerging. Fixture demonstration only. Model execution unverified.',
+    },
   ],
 }
 
@@ -118,6 +132,7 @@ const portfolioCopy: Record<ProductSlug, { title: string }> = {
   overpass: { title: 'Infrastructure state and relationships.' },
   toll: { title: 'Engineering economics.' },
   dispatch: { title: 'Governed intent and action.' },
+  lantern: { title: 'Engineering intelligence.' },
 }
 
 const whyProducts: { name: string; job: string }[] = [
@@ -126,6 +141,7 @@ const whyProducts: { name: string; job: string }[] = [
   { name: 'Overpass', job: 'Infrastructure state and relationships.' },
   { name: 'Toll', job: 'Engineering economics.' },
   { name: 'Dispatch', job: 'Intent and governed action.' },
+  { name: 'Lantern', job: 'Evidence across domains. Not a coding assistant.' },
 ]
 
 export default function HomePage() {
@@ -140,25 +156,21 @@ export default function HomePage() {
           <h1 id="home-thesis">{HEADLINE}</h1>
           <div className="home-hero-body">
             <div className="home-hero-copy">
+              <p className="home-support">{SUPPORTING_HEADLINE}</p>
               <p className="home-support">{SUPPORTING}</p>
-              <p className="home-support">
-                OpsDevCode is a technology-agnostic platform of independently adoptable products.
-                There is no mandatory first product, no required sequence, and no runtime Mint must
-                wait on.
-              </p>
               <p className="home-quiet" id="home-product-names">
-                Mint · Repave · Overpass · Toll · Dispatch
+                Repave · Overpass · Toll · Dispatch · Mint · Lantern
               </p>
               <div className="cta">
                 <Link className="btn primary" href="/products">
-                  Compare products →
+                  Explore products →
                 </Link>
               </div>
               <p className="cta-follow">
-                <Link href="/labs">Try a simulated lab</Link>
                 <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
-                  Talk to OpsDevCode
+                  Talk to the founder
                 </a>
+                <Link href="/labs">Try a simulated lab</Link>
               </p>
             </div>
             <div className="home-hero-identity" aria-hidden="true">
@@ -173,12 +185,12 @@ export default function HomePage() {
           aria-labelledby="portfolio-heading"
         >
           <h2 id="portfolio-heading" className="section-title">
-            Five products. Independently adoptable.
+            Independently adoptable.
           </h2>
           <p className="lede home-measure">
-            Mint is a language you can adopt alone. Repave, Overpass, Toll, and Dispatch each own a
-            different engineering job. None of them is a required first step. Together they are{' '}
-            {PLATFORM_NAME} — not the company name, and not a bundle you must climb.
+            Each product owns a different engineering job. None of them is a required first step.
+            Together they are {PLATFORM_NAME} — not the company name, and not a bundle you must
+            climb. There is no mandatory first product.
           </p>
           <div className="product-grid product-grid--portfolio">
             {products.map((product) => (
@@ -246,9 +258,9 @@ export default function HomePage() {
             Built as a product company for engineering systems.
           </h2>
           <p className="lede home-measure">
-            {COMPANY_NAME} is a founder-led software company. {PLATFORM_NAME} is
-            invited-organization access (Team and Growth), not a public catalog. Company, platform,
-            and product boundaries live on Architecture and Company.
+            {COMPANY_NAME} is a founder-led software company. {PLATFORM_NAME} is the set of
+            products. Commercial packaging is not published. Company, platform, and product
+            boundaries live on Architecture and Company.
           </p>
           <p className="home-measure">
             Services help teams adopt the products. They are not a consulting catalog. Convergence

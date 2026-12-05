@@ -20,8 +20,8 @@ export default function ArchitecturePage() {
         <h1 className="page-title">A modular platform. Authority stays with the products.</h1>
         <p className="lede">
           {PLATFORM_NAME} composes independently adoptable products. Decisions can share a shape.
-          Stores, gates, and remediations do not move into one service. This is not a fifth product,
-          not a Repave-first stack, and not a required sequence.
+          Stores, gates, and remediations do not move into one service. The platform is not a fifth
+          product, not a Repave-first stack, and not a required sequence.
         </p>
         <SystemMap variant="policy" />
         <h2>What the company is, and is not</h2>
@@ -30,8 +30,9 @@ export default function ArchitecturePage() {
           automation language — CLI, SDK, editor, and protocol. It compiles offline and does not
           require SpecMint or a domain runtime. SpecMint is a separate governed lifecycle runtime
           and is not a customer SKU. SpecMint core is public; the hosted service stays private.
-          Domain products remain Repave, Overpass, Toll, and Dispatch. Relay is delivery, not a
-          product.
+          Domain products remain Repave, Overpass, Toll, and Dispatch. Lantern is engineering
+          intelligence. It can read evidence those products hold and does not take their stores.
+          Relay is delivery, not a product.
         </p>
         <p>
           Relay is supporting conversational runtime consumed over a contract. It is not a public
