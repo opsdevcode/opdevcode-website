@@ -1,5 +1,10 @@
 # OpsDevCode visual system
 
+Company tagline: **Independence by design. Unity by choice.**
+Campaign theme, not the tagline: Engineering without boundaries.
+Product taglines stay with their products. Lantern remains “Intelligence beyond the code.”
+The decision record is [`founder-decisions.md`](founder-decisions.md).
+
 Canonical **visual thesis and family grammar**. Product semantics live in
 [`../portfolio/README.md`](../portfolio/README.md) (when present). This directory
 does not own marketing copy or infrastructure.

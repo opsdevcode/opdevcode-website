@@ -20,7 +20,7 @@ export const dynamic = 'force-static'
 export const metadata: Metadata = pageMeta({
   title: 'Direction',
   description:
-    'Public availability for Mint, Repave, Overpass, Toll, and Dispatch. Labeled from published surfaces, not a schedule. Unpublished work is not listed.',
+    'Public availability for Mint, Repave, Overpass, Toll, Dispatch, and Lantern. Labeled from published surfaces, not a schedule. Unpublished work is not listed.',
   path: DIRECTION_HREF,
 })
 
@@ -32,7 +32,8 @@ export default function DirectionPage() {
         <h1 className="page-title">What is public now</h1>
         <p className="lede">
           Availability for Mint, Repave, Overpass, Toll, and Dispatch. Labeled from published
-          surfaces. There is no mandatory first product and no required sequence. This page is not a
+          surfaces. There is no mandatory first product and no required sequence. Products ship on
+          their own cycle. A platform milestone is not a synchronized product release. This page is not a
           schedule. Unpublished work is not listed. Product pages still use maturity labels; this
           page uses the public availability ladder.
         </p>

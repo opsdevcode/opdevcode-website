@@ -1,6 +1,9 @@
 /** Public-safe company vs platform language. No live providers or customer results. */
 
-export const HEADLINE = 'Engineering without boundaries.'
+export const HEADLINE = 'Independence by design. Unity by choice.'
+/** Approved campaign theme. Not the company tagline. */
+export const CAMPAIGN_THEME = 'Engineering without boundaries.'
+export const RELEASE_PHILOSOPHY = 'Independent evolution. Collective advancement.'
 export const SUPPORTING_HEADLINE = 'Independent products. One connected platform.'
 export const SUPPORTING =
   'Build, govern, understand, and evolve your engineering ecosystem without replacing the technologies you already use. Adopt what you need today. Expand when you’re ready.'

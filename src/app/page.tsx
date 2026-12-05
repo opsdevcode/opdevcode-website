@@ -8,6 +8,7 @@ import { products, type ProductSlug } from '@/lib/products'
 import { ADOPTION_PATHS } from '@/lib/adoption-paths'
 import {
   COMPANY_NAME,
+  RELEASE_PHILOSOPHY,
   HEADLINE,
   PLATFORM_NAME,
   SUPPORTING,
@@ -259,8 +260,8 @@ export default function HomePage() {
           </h2>
           <p className="lede home-measure">
             {COMPANY_NAME} is a founder-led software company. {PLATFORM_NAME} is the set of
-            products. Commercial packaging is not published. Company, platform, and product
-            boundaries live on Architecture and Company.
+            products. {RELEASE_PHILOSOPHY} Commercial packaging is not published. Company,
+            platform, and product boundaries live on Architecture and Company.
           </p>
           <p className="home-measure">
             Services help teams adopt the products. They are not a consulting catalog. Convergence

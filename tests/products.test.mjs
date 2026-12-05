@@ -101,7 +101,7 @@ describe('product portfolio', () => {
   })
 
   it('keeps the company thesis architectural', () => {
-    assert.match(siteSrc, /Engineering without boundaries/)
+    assert.match(siteSrc, /Independence by design\. Unity by choice\./)
     assert.match(siteSrc, /OpsDevCode is the company/)
     assert.match(siteSrc, /independently adoptable products/)
     assert.doesNotMatch(siteSrc, /Governed golden paths for platform engineering/)
@@ -151,7 +151,9 @@ describe('product portfolio', () => {
     assert.match(home, /SUPPORTING/)
     assert.doesNotMatch(home, /OUTCOME_LINE/)
     const platform = readFileSync(join(root, 'lib/platform.ts'), 'utf8')
+    assert.match(platform, /Independence by design\. Unity by choice\./)
     assert.match(platform, /Engineering without boundaries/)
+    assert.match(platform, /Independent evolution\. Collective advancement\./)
     assert.match(platform, /without replacing the technologies you already use/)
     assert.match(platform, /Define the outcome/)
     assert.match(platform, /Govern the change/)

@@ -3,7 +3,13 @@ import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import SystemMap from '@/components/SystemMap'
 import ConvergePair from '@/components/ConvergePair'
-import { GOVERN_LINE, OUTCOME_LINE, PLATFORM_NAME, VERIFY_LINE } from '@/lib/platform'
+import {
+  GOVERN_LINE,
+  OUTCOME_LINE,
+  PLATFORM_NAME,
+  RELEASE_PHILOSOPHY,
+  VERIFY_LINE,
+} from '@/lib/platform'
 import { pageMeta } from '@/lib/seo'
 import { CALENDLY_URL } from '@/lib/site'
 
@@ -26,7 +32,7 @@ export default function ApproachPage() {
           {PLATFORM_NAME} keeps those three steps distinct. A human, an automation, or an agent can
           name an outcome. Domain products still own gates, stores, and evidence. Understanding a
           request does not authorize it. Lantern can brief from evidence. It does not become the
-          gate, the store, or a required step.
+          gate, the store, or a required step. {RELEASE_PHILOSOPHY}
         </p>
         <p className="approach-prose">
           Most engineering systems collapse those steps. A ticket becomes a script. A script becomes

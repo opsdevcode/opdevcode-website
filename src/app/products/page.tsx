@@ -33,6 +33,7 @@ export default function ProductsPage() {
           choices — not stages. Mint is a language you can adopt alone. Delivery, infrastructure
           state, and economics stay distinct. Dispatch asks across them and does not replace them.
           Lantern briefs from evidence. It is not a coding assistant and not a required product.
+          Products ship on their own cycle. Using more than one is a choice.
         </p>
         <p className="cta-row">
           <Link className="btn primary" href="/labs">

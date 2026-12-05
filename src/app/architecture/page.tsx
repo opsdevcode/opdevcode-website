@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import SystemMap from '@/components/SystemMap'
-import { PLATFORM_NAME } from '@/lib/platform'
+import { PLATFORM_NAME, RELEASE_PHILOSOPHY } from '@/lib/platform'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
@@ -21,7 +21,9 @@ export default function ArchitecturePage() {
         <p className="lede">
           {PLATFORM_NAME} composes independently adoptable products. Decisions can share a shape.
           Stores, gates, and remediations do not move into one service. The platform is not a fifth
-          product, not a Repave-first stack, and not a required sequence.
+          product, not a Repave-first stack, and not a required sequence. {RELEASE_PHILOSOPHY}{' '}
+          Unification is an explicit capability. It is not a required dependency, and no product
+          owns the platform.
         </p>
         <SystemMap variant="policy" />
         <h2>What the company is, and is not</h2>

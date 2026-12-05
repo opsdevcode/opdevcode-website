@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import { pageMeta } from '@/lib/seo'
+import { CAMPAIGN_THEME, HEADLINE, RELEASE_PHILOSOPHY } from '@/lib/platform'
 import {
   CALENDLY_URL,
   CONTACT_EMAIL,
@@ -13,7 +14,7 @@ import {
 export const metadata: Metadata = pageMeta({
   title: 'Company',
   description:
-    'OpsDevCode is the company behind OpsDevCode Platform: Mint is the governed automation language, with independently adoptable products for governed delivery, infrastructure state, economics, and intent.',
+    'Independence by design. Unity by choice. OpsDevCode is the company behind OpsDevCode Platform. Products stay independently adoptable.',
   path: '/about',
 })
 
@@ -23,10 +24,13 @@ export default function AboutPage() {
       <section className="section" id="about">
         <p className="rail-label">Company</p>
         <h1 className="page-title">OpsDevCode</h1>
-        <p className="lede">
+        <p className="lede">{HEADLINE}</p>
+        <p>
           OpsDevCode is the company. OpsDevCode Platform is the modular offering. Mint is the
-          governed automation language. Repave, Overpass, Toll, and Dispatch are independently
-          adoptable products. There is no mandatory first product.
+          governed automation language. Repave, Overpass, Toll, Dispatch, and Lantern are
+          independently adoptable products. Each one keeps its identity and its release cycle.
+          There is no mandatory first product. {RELEASE_PHILOSOPHY} {CAMPAIGN_THEME} is a campaign
+          theme, not the company tagline.
         </p>
         <div className="product-page-grid">
           <div>
@@ -91,7 +95,7 @@ export default function AboutPage() {
           <div className="faq-item">
             <dt>Where is public direction?</dt>
             <dd>
-              Labeled availability for the five product families is on{' '}
+              Labeled availability is on{' '}
               <Link href="/direction">Direction</Link>. Sequenced public facts are on{' '}
               <Link href="/updates">Updates</Link>. Unpublished work is not listed. Guided
               evaluation stays on <Link href="/evaluate">Evaluate</Link>.
