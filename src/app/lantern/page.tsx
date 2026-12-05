@@ -34,8 +34,10 @@ export default function LanternPage() {
           change authority. Lantern can be adopted on its own.
         </p>
         <p>
-          This page is a fixture demo. It is not a verified model run, and it is not a production
-          service. The intended host lantern.opsdevco.de is not in service.
+          This page is a fixture demo on the company site. It is not a verified model run. The
+          dedicated product site at{' '}
+          <a href="https://lantern.opsdevco.de/labs">lantern.opsdevco.de</a> publishes labeled labs
+          only.
         </p>
       </section>
 
