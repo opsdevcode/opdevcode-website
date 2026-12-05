@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/repave',
     '/services',
     '/privacy',
+    '/security',
     ...productSlugs.map((slug) => `/products/${slug}`),
     ...serviceSlugs.map((slug) => `/services/${slug}`),
   ]
