@@ -119,7 +119,7 @@ const structuredData = {
       '@type': 'SoftwareApplication',
       name: 'Lantern',
       applicationCategory: 'DeveloperApplication',
-      url: `${SITE_URL}/products/lantern`,
+      url: 'https://lantern.opsdevco.de',
       description:
         'Engineering intelligence. Emerging. Fixture demonstration only. Model execution unverified.',
     },

@@ -201,17 +201,17 @@ export const PUBLIC_DIRECTION_FAMILIES: readonly PublicDirectionFamily[] = [
     domain: 'Engineering intelligence',
     availability: 'proof',
     availabilityNote:
-      'Company introduction and a deterministic fixture. Model execution is unverified. The dedicated hostname is not live.',
+      'Dedicated site https://lantern.opsdevco.de. The lab is a deterministic fixture. Model execution is unverified.',
     publicNow: ['Company product page', 'Fixture demonstration described as sample evidence'],
     notClaimed: [
       'A live model or a benchmark',
       'Autonomous execution',
-      'A dedicated public hostname',
+      'A live model or autonomous execution',
       'General availability',
       'A coding assistant or chatbot',
     ],
-    nextStepLabel: 'Talk to the founder',
-    nextStepHref: CALENDLY_URL,
+    nextStepLabel: 'Open Lantern',
+    nextStepHref: 'https://lantern.opsdevco.de',
   },
 ] as const
 

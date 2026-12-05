@@ -280,7 +280,7 @@ export const products: Product[] = [
     body: [
       'Lantern is an independent engineering intelligence product. Intelligence beyond the code. It is designed to brief a decision from evidence the team already has. It is not a Repave module, not a Dispatch feature, not a coding assistant, and not a chatbot.',
       'The public demonstration is a deterministic fixture. Actual model execution is unverified. Lantern does not take domain stores, does not apply change, and is not a platform dependency.',
-      'The dedicated site is not live. This company page is the introduction. Interest goes to the founder. Do not link a Lantern hostname until it answers with a valid certificate.',
+      'The dedicated site is https://lantern.opsdevco.de. This company page introduces the product. The public lab is a fixture, not a model run.',
     ],
     owns: [
       'A public product identity separate from Repave and Dispatch',
@@ -308,10 +308,10 @@ export const products: Product[] = [
     maturityNote:
       'Emerging / Research Preview. The public lab is a deterministic fixture. Model execution is unverified. Not a coding assistant and not generally available.',
     href: '/products/lantern',
-    publicUrl: '/products/lantern',
-    ctaLabel: 'Talk to the founder',
-    nextStepLabel: 'Talk to the founder',
-    ctaHref: CALENDLY_URL,
+    publicUrl: 'https://lantern.opsdevco.de',
+    ctaLabel: 'Open Lantern',
+    nextStepLabel: 'Open Lantern',
+    ctaHref: 'https://lantern.opsdevco.de',
   },
 ]
 
