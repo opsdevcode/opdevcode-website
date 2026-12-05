@@ -20,19 +20,25 @@ const deploymentByProduct: Record<ProductSlug, { hosted: string; selfHosted: str
     selfHosted: 'Not applicable. Installed locally.',
   },
   repave: {
-    hosted: 'Waitlist and invitation.',
-    selfHosted: 'Documented. Helm chart, license file, and container images under a paid license.',
+    hosted: 'Public site. Early access is invitation-based.',
+    selfHosted: 'A Helm chart and container images are documented. License terms are not published here.',
   },
   overpass: {
-    hosted: 'Hosted custody by early-access partner.',
+    hosted: 'Public site. In development. A hosted data store is not documented on this page.',
     selfHosted: 'No self-hosted install documented yet.',
   },
   toll: {
-    hosted: 'Not generally available.',
+    hosted: 'Public site. In development. Not generally available.',
     selfHosted: 'No self-hosted install documented yet.',
   },
   dispatch: {
-    hosted: 'Public identity endpoint. The hosted assistant runs in Repave.',
+    hosted:
+      'Public site. Emerging. A hosted assistant, where offered, runs in Repave. That is specific to the assistant, not a requirement to adopt every product.',
+    selfHosted: 'No self-hosted install documented yet.',
+  },
+  lantern: {
+    hosted:
+      'Static site at lantern.opsdevco.de. The public lab is a fixture and does not run a model. OpsDevCode does not train models on customer interactions.',
     selfHosted: 'No self-hosted install documented yet.',
   },
 }
@@ -50,8 +56,9 @@ export default function SecurityPage() {
         <h1 className="page-title">Security and trust</h1>
         <p className="lede">
           What OpsDevCode runs, what you run yourself, the practices we can point to in our
-          repositories, and how to report a vulnerability privately. Where a control depends on the
-          product or the deployment, this page says so.
+          repositories, and how to report a vulnerability privately. Products stay independent.
+          Where a control depends on the product or the deployment, this page says so. OpsDevCode
+          does not train models on customer interactions.
         </p>
       </section>
 
@@ -61,10 +68,9 @@ export default function SecurityPage() {
           <div>
             <h2>Hosted deployments</h2>
             <p>
-              OpsDevCode operates the hosted infrastructure for products offered as hosted. That
-              includes the cloud infrastructure, DNS records, ingress, TLS certificates for product
-              endpoints, and the deployments that update them. Hosted product infrastructure runs in
-              AWS and is managed as code.
+              Where a product is offered as a hosted site, OpsDevCode operates that site’s DNS and
+              TLS. The company site and Lantern are static sites. Other products do not share one
+              runtime. A control on one product is not a control on another.
             </p>
             <p>
               Customers are responsible for the people and accounts they grant access to, the
@@ -75,10 +81,10 @@ export default function SecurityPage() {
           <div>
             <h2>Self-hosted deployments</h2>
             <p>
-              Where a product offers self-hosting, you run it in your own environment. For Repave,
-              that means a Helm chart in your Kubernetes cluster, with your Postgres database, your
-              OIDC identity provider, your secrets, your network policy, and your backups and
-              upgrades. OpsDevCode supplies the chart, the container images, and a license file.
+              Where a product documents self-hosting, you run it in your own environment. For Repave,
+              the documented install is a Helm chart and container images. You keep the database,
+              identity provider, secrets, network policy, backups, and upgrades. Customer data in a
+              self-hosted install stays in that environment.
             </p>
             <p>
               Access control, tenancy, network exposure, and logging are set by whoever operates a
@@ -232,7 +238,7 @@ export default function SecurityPage() {
           Questions about a specific control are welcome during evaluation. Email{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
-        <p className="note">Last reviewed December 3, 2026.</p>
+        <p className="note">Last reviewed December 5, 2026.</p>
       </section>
     </PageFrame>
   )
