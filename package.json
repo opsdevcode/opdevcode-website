@@ -19,17 +19,21 @@
     "test:a11y:detect": "node a11y/detect-ui-impact.mjs",
     "test:assets": "node --test tests/public-assets.test.mjs",
     "og:generate": "node scripts/screenshot-og.js",
-    "netlify:login": "netlify login",
-    "netlify:link": "netlify link",
-    "netlify:deploy": "netlify deploy --prod",
-    "netlify:status": "netlify status",
+    "netlify:login": "node -e \"console.error('Use the Netlify site linked to this repo. netlify-cli is not a project dependency.'); process.exit(1)\"",
+    "netlify:link": "node -e \"console.error('Use the Netlify site linked to this repo. netlify-cli is not a project dependency.'); process.exit(1)\"",
+    "netlify:deploy": "node -e \"console.error('Production deploys are the linked Netlify Git integration. netlify-cli is not a project dependency.'); process.exit(1)\"",
+    "netlify:status": "node -e \"console.error('Use the Netlify site linked to this repo. netlify-cli is not a project dependency.'); process.exit(1)\"",
     "domain:godaddy": "scripts/godaddy-dns.sh",
     "domain:add": "scripts/setup-domain.sh",
     "domain:netlify": "scripts/add-netlify-domain.sh"
   },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "postcss": "8.5.23"
+  },
   "dependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "next": "^15.5.27",
+    "next": "^15.5.29",
     "patch-package": "^8.0.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
@@ -42,9 +46,8 @@
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^15.5.27",
+    "eslint-config-next": "^15.5.29",
     "eslint-config-prettier": "^10.1.8",
-    "netlify-cli": "^17.38.1",
     "playwright": "^1.64.0",
     "prettier": "^3.9.10",
     "typescript": "^5.9.3"
