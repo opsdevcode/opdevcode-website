@@ -3,7 +3,6 @@ import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import MaturityMeta from '@/components/MaturityMeta'
 import { products } from '@/lib/products'
-import { ACCESS_PLANS } from '@/lib/platform'
 import { pageMeta } from '@/lib/seo'
 import ProductSiteLink from '@/components/ProductSiteLink'
 import { ProductMark } from '@/components/BrandMark'
@@ -12,7 +11,7 @@ import { CALENDLY_URL } from '@/lib/site'
 export const metadata: Metadata = pageMeta({
   title: 'Products',
   description:
-    'Mint is the public entry language. Repave, Overpass, Toll, and Dispatch are independently adoptable domain products in the OpsDevCode Platform.',
+    'Independently adoptable OpsDevCode products, including Lantern. No required first product. Commercial packaging is not published.',
   path: '/products',
 })
 
@@ -30,10 +29,11 @@ export default function ProductsPage() {
         <p className="rail-label">Portfolio</p>
         <h1 className="page-title">Independently adoptable products</h1>
         <p className="lede">
-          Pick the job in front of you. Mint is a public developer entry, not a required first
-          product. Delivery, infrastructure state, and economics stay distinct. Dispatch is how
-          people ask across them — it does not replace them, and it is not yet a standalone
-          four-product interaction surface.
+          Pick the job in front of you. Language-led, product-led, and platform-led are independent
+          choices — not stages. Mint is a language you can adopt alone. Delivery, infrastructure
+          state, and economics stay distinct. Dispatch asks across them and does not replace them.
+          Lantern briefs from evidence. It is not a coding assistant and not a required product.
+          Products ship on their own cycle. Using more than one is a choice.
         </p>
         <p className="cta-row">
           <Link className="btn primary" href="/labs">
@@ -124,22 +124,11 @@ export default function ProductsPage() {
           ))}
         </div>
         <div className="access-block">
-          <h2 className="section-title">Invited-organization access</h2>
-          <p>
-            Team and Growth are invited-organization plans. There is no public price list or
-            self-serve catalog.
-          </p>
-          <ul className="access-list">
-            {ACCESS_PLANS.map((plan) => (
-              <li key={plan.name}>
-                <strong>{plan.name}</strong>
-                <span>{plan.summary}</span>
-              </li>
-            ))}
-          </ul>
+          <h2 className="section-title">Talk to the founder</h2>
+          <p>Commercial packaging is not published. There is no public price list.</p>
           <p>
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
-              Talk to request access →
+              Talk to the founder →
             </a>
           </p>
         </div>
@@ -149,7 +138,8 @@ export default function ProductsPage() {
             GitHub
           </a>
           . They are not the portfolio. Private product repositories are not published here.{' '}
-          <Link href="/approach">How the products fit</Link>.
+          <Link href="/approach">How the products fit</Link>. Public availability is labeled on{' '}
+          <Link href="/direction">Direction</Link>.
         </p>
       </section>
     </PageFrame>

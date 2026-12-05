@@ -8,7 +8,7 @@ import {
   productSiteHref,
 } from '@/lib/site'
 
-export type ProductSlug = 'mint' | 'repave' | 'overpass' | 'toll' | 'dispatch'
+export type ProductSlug = 'mint' | 'repave' | 'overpass' | 'toll' | 'dispatch' | 'lantern'
 
 export type ProductMaturity = 'public-preview' | 'early-access' | 'in-development' | 'emerging'
 
@@ -40,7 +40,7 @@ export type Product = {
 }
 
 export const maturityCopy: Record<ProductMaturity, string> = {
-  'public-preview': 'Public preview',
+  'public-preview': 'Alpha / Developer Preview',
   'early-access': 'Early access',
   'in-development': 'In development',
   emerging: 'Emerging',
@@ -55,8 +55,8 @@ export const products: Product[] = [
     summary:
       'Express governed automation intent, compile it deterministically, and produce a plan domain products can own.',
     body: [
-      'Mint is the public platform-entry product: the language, CLI, SDK, editor, and protocol. It names intent and compiles it offline. It does not take lifecycle control from SpecMint or domain authority from Repave, Overpass, Toll, or Dispatch.',
-      'This is public preview / alpha. Install locally. There is no mint apply and no default live provider execution. Hosted SpecMint is not generally available and is not a customer SKU. Company briefing and captured lab live on /products/mint and /labs/mint. Language source is GitHub. This company site is sales and adoption only.',
+      'Mint is the governed automation language: CLI, SDK, editor, and protocol. It names intent and compiles it offline. It does not require SpecMint or a domain runtime, and it does not take lifecycle control from SpecMint or domain authority from Repave, Overpass, Toll, or Dispatch.',
+      'This is Alpha / Developer Preview. Install locally. There is no mint apply and no default live provider execution. Hosted SpecMint is not generally available and is not a customer SKU. Company briefing and captured lab live on /products/mint and /labs/mint. Language source is GitHub. This company site is sales and adoption only.',
       'Integrations realize capabilities for a target. Executors stay privileged and separate. Official records live in the static mint-registry Git repo, not a hosted service.',
     ],
     owns: [
@@ -76,15 +76,16 @@ export const products: Product[] = [
       'Live provider apply or mint apply',
     ],
     maturity: 'public-preview',
-    maturityLabel: 'Public preview',
+    maturityLabel: 'Alpha / Developer Preview',
     maturityIndex: '00',
     compareRole: 'Name intent',
     compareProblem: 'Automation intent lives in tickets and scripts, with no governed language.',
     compareInput: 'A Mint project, catalogs, and declared realizations.',
     compareOutcome: 'Canonical MintIR and an offline governed plan — not an apply.',
-    compareAvailability: 'Public preview / alpha. Local install. Not production-ready.',
+    compareAvailability:
+      'Alpha / Developer Preview. Local install. Compiles without SpecMint. Not generally available.',
     maturityNote:
-      'Public preview / alpha. The language CLI is installable. There is no mint apply and no default live provider execution. Compilation is deterministic and fail-closed. Not production-ready. Hosted SpecMint stays private.',
+      'Alpha / Developer Preview. The language CLI is installable and compiles offline without SpecMint or a domain runtime. There is no mint apply and no default live provider execution. Compilation is deterministic and fail-closed. Not production-ready. Hosted SpecMint stays private.',
     href: '/products/mint',
     publicUrl: '/products/mint',
     ctaLabel: 'Get started',
@@ -267,7 +268,50 @@ export const products: Product[] = [
     nextStepLabel: 'Explore Dispatch',
     ctaHref: PRODUCT_URLS.dispatch,
     secondaryHref: CALENDLY_URL,
-    secondaryLabel: 'Talk to OpsDevCode',
+    secondaryLabel: 'Talk to the founder',
+  },
+  {
+    slug: 'lantern',
+    name: 'Lantern',
+    domain: 'Engineering intelligence',
+    job: 'Evidence. Brief. Refusal. Handoff.',
+    summary:
+      'Connect evidence across delivery, infrastructure, operations, reliability, security, and engineering economics.',
+    body: [
+      'Lantern is an independent engineering intelligence product. Intelligence beyond the code. It is designed to brief a decision from evidence the team already has. It is not a Repave module, not a Dispatch feature, not a coding assistant, and not a chatbot.',
+      'The public demonstration is a deterministic fixture. Actual model execution is unverified. Lantern does not take domain stores, does not apply change, and is not a platform dependency.',
+      'The dedicated site is https://lantern.opsdevco.de. This company page introduces the product. The public lab is a fixture, not a model run.',
+    ],
+    owns: [
+      'A public product identity separate from Repave and Dispatch',
+      'A fixture demonstration labeled as sample evidence',
+      'A research roadmap with demonstrated, active, planned, and long-term labels',
+      'Refusal when evidence is missing',
+      'A handoff of any proposed action back to the owning product',
+      'Independent adoption with no required companion product',
+    ],
+    doesNot: [
+      'Model execution, accuracy, or benchmark claims',
+      'Autonomous action or production availability',
+      'Domain stores for delivery, state, or spend',
+      'A mandatory platform dependency',
+    ],
+    maturity: 'emerging',
+    maturityLabel: 'Emerging / Research Preview',
+    maturityIndex: '05',
+    compareRole: 'Brief from evidence',
+    compareProblem: 'A decision that crosses delivery, infrastructure, operations, and cost.',
+    compareInput: 'Evidence a team already holds. The public lab uses authored fixtures.',
+    compareOutcome: 'A cited brief or a named evidence gap. Not an apply.',
+    compareAvailability:
+      'Emerging / Research Preview. Fixture demonstration only. Model execution is unverified. Not generally available.',
+    maturityNote:
+      'Emerging / Research Preview. The public lab is a deterministic fixture. Model execution is unverified. Not a coding assistant and not generally available.',
+    href: '/products/lantern',
+    publicUrl: 'https://lantern.opsdevco.de',
+    ctaLabel: 'Open Lantern',
+    nextStepLabel: 'Open Lantern',
+    ctaHref: 'https://lantern.opsdevco.de',
   },
 ]
 

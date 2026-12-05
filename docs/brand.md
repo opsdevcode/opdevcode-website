@@ -1,5 +1,10 @@
 # OpsDevCode visual system
 
+Company tagline: **Independence by design. Unity by choice.**
+Campaign theme, not the tagline: Engineering without boundaries.
+Product taglines stay with their products. Lantern remains “Intelligence beyond the code.”
+The decision record is [`founder-decisions.md`](founder-decisions.md).
+
 Canonical **visual thesis and family grammar**. Product semantics live in
 [`../portfolio/README.md`](../portfolio/README.md) (when present). This directory
 does not own marketing copy or infrastructure.
@@ -11,7 +16,7 @@ does not own marketing copy or infrastructure.
 OpsDevCode is drawn as an engineering _section cut_ through a living system:
 open joints, planes, and witness marks. The four domain products are different
 **readings of the same cut** (delivery, state, economics, interaction)—not four
-mascots and not a mandatory pipeline. Mint is the public entry language, drawn
+mascots and not a mandatory pipeline. Mint is the governed automation language, drawn
 in the same 32-unit stroke grammar with a distinct ink-green accent. It does
 not own those domain readings.
 

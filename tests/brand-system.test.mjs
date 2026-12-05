@@ -118,7 +118,7 @@ describe('governed-section brand system', () => {
     assert.match(mark, /M6 13 V6 H13/)
     const og = readFileSync(join(root, 'public/brand/og-opsdevcode.svg'), 'utf8')
     assert.match(og, /OpsDevCode/)
-    assert.match(og, /Infrastructure for modern engineering organizations/)
+    assert.match(og, /Independence by design\. Unity by choice\./)
     assert.match(og, /SOFTWARE/)
     assert.match(og, /GOVERNED INTENT/)
     assert.doesNotMatch(og, /Governed golden paths for platform engineering/)

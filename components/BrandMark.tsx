@@ -27,6 +27,7 @@ const productTitles = {
   overpass: 'Overpass',
   toll: 'Toll',
   dispatch: 'Dispatch',
+  lantern: 'Lantern',
 } as const
 
 export function ProductMark({

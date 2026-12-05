@@ -106,6 +106,10 @@ jobs:
         if: steps.detect.outputs.decision == 'run'
         run: npm run build
 
+      - name: Public direction leakage scan
+        if: steps.detect.outputs.decision == 'run'
+        run: npm run test:leakage
+
       - name: Run axe accessibility suite
         if: steps.detect.outputs.decision == 'run'
         env:

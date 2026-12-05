@@ -1,12 +1,12 @@
 ---
-description: Guidelines for reviewing HTML in pull requests. Auto-activates when reviewing PRs that touch HTML or when the user mentions HTML review.
-globs: "**/*.html"
+description: Guidelines for reviewing HTML in pull requests. Auto-activates when reviewing PRs that touch HTML or App Router pages, or when the user mentions HTML review.
+globs: "**/*.html,src/app/**/*.tsx,components/**/*.tsx"
 alwaysApply: false
 ---
 
 # HTML PR Review
 
-Use this checklist when reviewing pull requests that modify HTML files.
+Use this checklist when reviewing pull requests that modify HTML files or Next.js App Router pages in this repository.
 
 ## Structure and Semantics
 

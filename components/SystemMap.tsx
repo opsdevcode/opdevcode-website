@@ -3,6 +3,13 @@ import { PRODUCT_URLS } from '@/lib/site'
 
 export type SystemMapVariant = 'hero' | 'family' | 'policy' | 'context'
 
+const mintLanguage = {
+  slug: 'mint' as const,
+  name: 'Mint',
+  domain: 'Language — compiles offline',
+  href: '/products/mint',
+}
+
 const domains = [
   { slug: 'repave' as const, name: 'Repave', domain: 'Software state', href: PRODUCT_URLS.repave },
   {
@@ -126,10 +133,11 @@ function HeroCut() {
 function FamilyDesktop() {
   return (
     <svg className="sysmap-section sysmap-field--desktop" viewBox="0 0 720 500" aria-hidden="true">
-      <title>Engineering system</title>
+      <title>Conceptual diagram of independent products</title>
       <desc>
-        Four independent domains. Neutral rules are context. Product-colored planes are authority.
-        Dispatch coordinates and does not own the other domains.
+        Conceptual diagram, not a runtime topology. Mint is a language that compiles offline. Domain
+        products remain independent authorities. Dispatch coordinates and does not own the other
+        domains.
       </desc>
       <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.35">
         <path d="M36 28 H684 V472 H36 Z" />
@@ -145,7 +153,17 @@ function FamilyDesktop() {
         className="sysmap-svg-note"
         x={360}
         y={76}
-        words={['four', 'authoritative', 'domains', '·', 'not', 'a', 'runtime', 'topology']}
+        words={[
+          'conceptual',
+          '·',
+          'independent',
+          'products',
+          '·',
+          'not',
+          'a',
+          'runtime',
+          'topology',
+        ]}
       />
 
       <text className="sysmap-svg-kicker" x="156" y="108" textAnchor="middle" fontSize={12}>
@@ -231,6 +249,13 @@ function FamilyDesktop() {
 function FamilyMobile() {
   return (
     <ol className="sysmap-stack sysmap-field--mobile">
+      <li className="sysmap-stack-item sysmap-stack-item--mint">
+        <p className="sysmap-kicker">{mintLanguage.domain}</p>
+        <a className="sysmap-anchor sysmap-anchor--mint" href={mintLanguage.href}>
+          <ProductMark slug={mintLanguage.slug} className="sysmap-mark" />
+          <span>{mintLanguage.name}</span>
+        </a>
+      </li>
       {domains.map((item) => (
         <li key={item.slug} className={`sysmap-stack-item sysmap-stack-item--${item.slug}`}>
           <p className="sysmap-kicker">{item.domain}</p>
@@ -453,13 +478,13 @@ function ContextMobile() {
 }
 
 const captions: Record<SystemMapVariant, string> = {
-  hero: 'A partial section cut through the OpsDevCode engineering system. Software state and governed intent meet an ink policy gate. The gate is a plane, not a product domain. The frame is incomplete because this is not the whole drawing.',
+  hero: 'Conceptual diagram. A partial section cut through the OpsDevCode engineering system. Software state and governed intent meet an ink policy gate. The gate is a plane, not a product domain. The frame is incomplete because this is not the whole drawing.',
   family:
-    'OpsDevCode is the parent view of four independent domains. Repave owns software state, Overpass owns infrastructure state, Toll owns economic state, and Dispatch owns governed intent. Neutral rules are context. Product-colored planes are authority. This is not a runtime hierarchy and Dispatch does not own the other domains.',
+    'Conceptual diagram. Mint is the language and compiles offline. Repave owns software state, Overpass owns infrastructure state, Toll owns economic state, and Dispatch owns governed intent. Neutral rules are context. Product-colored planes are authority. This is not a runtime hierarchy, not a required sequence, and Dispatch does not own the other domains.',
   policy:
-    'Policy is a cross-cutting decision boundary drawn in ink. Intent and context meet evaluation. Allowed work continues into a domain change; refused work stops. Policy is not a fifth product and does not receive a product accent.',
+    'Conceptual diagram. Policy is a cross-cutting decision boundary drawn in ink. Intent and context meet evaluation. Allowed work continues into a domain change; refused work stops. Policy is not a fifth product and does not receive a product accent.',
   context:
-    'A company-level question: what changed, what did it affect, and what did it cost. Repave, Overpass, and Toll remain independent authorities. Dispatch can coordinate the question. The connections are context, not a mandatory sequence.',
+    'Conceptual diagram. A company-level question: what changed, what did it affect, and what did it cost. Repave, Overpass, and Toll remain independent authorities. Dispatch can coordinate the question. The connections are context, not a mandatory sequence.',
 }
 
 export default function SystemMap({
@@ -474,6 +499,9 @@ export default function SystemMap({
 
   return (
     <figure className={`sysmap sysmap--${kind}${compact ? ' sysmap--compact' : ''}`}>
+      <p className="sysmap-conceptual">
+        Conceptual diagram — not a runtime topology or required sequence.
+      </p>
       <HiddenCaption>{captions[kind]}</HiddenCaption>
       {kind === 'hero' && (
         <>
@@ -486,6 +514,15 @@ export default function SystemMap({
           <FamilyDesktop />
           <FamilyMobile />
           <ul className="sysmap-legend">
+            <li>
+              <a className="sysmap-anchor sysmap-anchor--mint" href={mintLanguage.href}>
+                <ProductMark slug={mintLanguage.slug} className="sysmap-mark" />
+                <span>
+                  {mintLanguage.name}
+                  <small>{mintLanguage.domain}</small>
+                </span>
+              </a>
+            </li>
             {domains.map((item) => (
               <li key={item.slug}>
                 <a className={`sysmap-anchor sysmap-anchor--${item.slug}`} href={item.href}>

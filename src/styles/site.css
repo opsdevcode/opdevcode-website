@@ -1843,6 +1843,16 @@ footer {
   font-weight: 500;
   color: var(--color-text);
 }
+.start-paths {
+  display: grid;
+  gap: var(--space-24);
+  margin: var(--space-40) 0 0;
+}
+@media (min-width: 900px) {
+  .start-paths {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
 .start-featured {
   max-width: 40rem;
   margin: var(--space-40) 0 var(--space-32);
@@ -1851,8 +1861,17 @@ footer {
   border-top: 2px solid var(--color-repave);
   background: var(--color-bg);
 }
-.start-featured--mint {
+.start-paths .start-featured {
+  max-width: none;
+  margin: 0;
+}
+.start-featured--mint,
+.start-featured--language {
   border-top-color: var(--color-mint);
+}
+.start-featured--product,
+.start-featured--platform {
+  border-top-color: var(--color-text);
 }
 .start-featured h3 {
   font-family: var(--font-display);

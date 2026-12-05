@@ -97,6 +97,11 @@ export default async function ProductPage({ params }: Props) {
             ))}
           </div>
           <div>
+            <h2>Verified capability</h2>
+            <p>{product.compareOutcome}</p>
+            <p className="product-maturity-note">{product.compareAvailability}</p>
+          </div>
+          <div>
             <h2>Current state</h2>
             <p className="product-maturity-note">{product.maturityNote}</p>
           </div>

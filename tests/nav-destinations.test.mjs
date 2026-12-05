@@ -11,9 +11,9 @@ function read(rel) {
 }
 
 describe('navigation destinations', () => {
-  it('sends the home product CTA to /labs, not a same-page hash', () => {
+  it('sends the home product CTA to /products, not a same-page hash', () => {
     const home = read('src/app/page.tsx')
-    assert.match(home, /<Link className="btn primary" href="\/labs">/)
+    assert.match(home, /<Link className="btn primary" href="\/products">/)
     assert.match(home, /Try a simulated lab/)
     assert.match(home, /href="\/products"/)
     assert.doesNotMatch(home, /href="#products"/)
@@ -27,6 +27,7 @@ describe('navigation destinations', () => {
     assert.match(header, /href: '\/evaluate'/)
     assert.match(header, /href: '\/approach'/)
     assert.match(header, /href: '\/architecture'/)
+    assert.match(header, /href: '\/direction'/)
     assert.match(header, /href: '\/about'/)
     assert.match(header, /href: CALENDLY_URL/)
     assert.doesNotMatch(header, /href: '#/)
@@ -43,6 +44,8 @@ describe('navigation destinations', () => {
       'src/app/products/mint/developers/page.tsx',
       'src/app/products/mint/integration-authors/page.tsx',
       'src/app/architecture/page.tsx',
+      'src/app/direction/page.tsx',
+      'src/app/updates/page.tsx',
       'src/app/labs/page.tsx',
       'src/app/evaluate/page.tsx',
       'src/app/approach/page.tsx',

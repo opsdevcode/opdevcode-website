@@ -29,6 +29,5 @@
 
 ## references
 
-- Link to any supporting github issues or helpful documentation to add some context (e.g. stackoverflow).
-- Use `closes #123`, if this PR closes a GitHub issue `#123`
-- Use `closes JIRA-123`, if this PR closes a Jira Issue `JIRA-123` where `JIRA` is the project abbreviation.
+- Link to any supporting GitHub issues or helpful documentation.
+- Use `closes #123` if this PR closes a GitHub issue `#123`.

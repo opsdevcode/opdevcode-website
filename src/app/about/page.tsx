@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import { pageMeta } from '@/lib/seo'
+import { CAMPAIGN_THEME, HEADLINE, RELEASE_PHILOSOPHY } from '@/lib/platform'
 import {
   CALENDLY_URL,
   CONTACT_EMAIL,
@@ -12,7 +14,7 @@ import {
 export const metadata: Metadata = pageMeta({
   title: 'Company',
   description:
-    'OpsDevCode is the company behind OpsDevCode Platform: Mint is the public entry language, with independently adoptable products for governed delivery, infrastructure state, economics, and intent.',
+    'Independence by design. Unity by choice. OpsDevCode is the company behind OpsDevCode Platform. Products stay independently adoptable.',
   path: '/about',
 })
 
@@ -22,10 +24,13 @@ export default function AboutPage() {
       <section className="section" id="about">
         <p className="rail-label">Company</p>
         <h1 className="page-title">OpsDevCode</h1>
-        <p className="lede">
-          OpsDevCode is the company. OpsDevCode Platform is the modular offering. Mint is the public
-          entry product. The domain products — Repave, Overpass, Toll, and Dispatch — can be adopted
-          independently.
+        <p className="lede">{HEADLINE}</p>
+        <p>
+          OpsDevCode is the company. OpsDevCode Platform is the modular offering. Mint is the
+          governed automation language. Repave, Overpass, Toll, Dispatch, and Lantern are
+          independently adoptable products. Each one keeps its identity and its release cycle.
+          There is no mandatory first product. {RELEASE_PHILOSOPHY} {CAMPAIGN_THEME} is a campaign
+          theme, not the company tagline.
         </p>
         <div className="product-page-grid">
           <div>
@@ -88,12 +93,22 @@ export default function AboutPage() {
             </dd>
           </div>
           <div className="faq-item">
+            <dt>Where is public direction?</dt>
+            <dd>
+              Labeled availability is on{' '}
+              <Link href="/direction">Direction</Link>. Sequenced public facts are on{' '}
+              <Link href="/updates">Updates</Link>. Unpublished work is not listed. Guided
+              evaluation stays on <Link href="/evaluate">Evaluate</Link>.
+            </dd>
+          </div>
+          <div className="faq-item">
             <dt>What are Mint and SpecMint?</dt>
             <dd>
-              Mint is the public entry product: the language, CLI, SDK, editor, and protocol.
-              SpecMint is the governed lifecycle runtime behind Mint, not a customer SKU. SpecMint
-              core is public; the hosted service stays private. Domain products remain Repave,
-              Overpass, Toll, and Dispatch. Relay is delivery, not a product.
+              Mint is the governed automation language: CLI, SDK, editor, and protocol. It compiles
+              offline and does not require SpecMint or a domain runtime. SpecMint is a separate
+              governed lifecycle runtime, not a customer SKU. SpecMint core is public; the hosted
+              service stays private. Domain products remain Repave, Overpass, Toll, and Dispatch.
+              Relay is delivery, not a product.
             </dd>
           </div>
           <div className="faq-item">
@@ -120,8 +135,9 @@ export default function AboutPage() {
           <div className="faq-item">
             <dt>Is Mint a fifth OpsDevCode product?</dt>
             <dd>
-              Yes. Mint is the public entry product. It does not own the Repave, Overpass, Toll, or
-              Dispatch domains. SpecMint is the runtime behind Mint, not a customer SKU.{' '}
+              Yes. Mint is the governed automation language. It does not own the Repave, Overpass,
+              Toll, or Dispatch domains, and it does not require SpecMint to compile. SpecMint is a
+              separate runtime, not a customer SKU.{' '}
               <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
                 github.com/opsdevcode/specmint-language
               </a>

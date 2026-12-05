@@ -22,7 +22,7 @@ export const dynamic = 'force-static'
 export const metadata: Metadata = pageMeta({
   title: 'Get started with Mint',
   description:
-    'Install Mint locally, confirm the CLI, and pin a GitHub Release on pull request. Public preview. No mint apply.',
+    'Install Mint locally, confirm the CLI, and pin a GitHub Release on pull request. Alpha / Developer Preview. No mint apply.',
   path: MINT_GET_STARTED_HREF,
 })
 
@@ -33,8 +33,8 @@ export default function MintGetStartedPage() {
         <p className="rail-label">Mint</p>
         <h1 className="page-title">Get started</h1>
         <p className="lede">
-          Public preview / alpha. Not production-ready. There is no <code>mint apply</code> and no
-          default live provider execution.
+          Alpha / Developer Preview. Not production-ready. There is no <code>mint apply</code> and
+          no default live provider execution.
         </p>
         <MintJourneyNav />
         <p className="cta-row">

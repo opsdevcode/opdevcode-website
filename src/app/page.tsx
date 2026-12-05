@@ -5,7 +5,15 @@ import Reveal from '@/components/Reveal'
 import ProductCard from '@/components/ProductCard'
 import { BrandMark } from '@/components/BrandMark'
 import { products, type ProductSlug } from '@/lib/products'
-import { COMPANY_NAME, GOVERN_LINE, OUTCOME_LINE, PLATFORM_NAME, VERIFY_LINE } from '@/lib/platform'
+import { ADOPTION_PATHS } from '@/lib/adoption-paths'
+import {
+  COMPANY_NAME,
+  RELEASE_PHILOSOPHY,
+  HEADLINE,
+  PLATFORM_NAME,
+  SUPPORTING,
+  SUPPORTING_HEADLINE,
+} from '@/lib/platform'
 import {
   CALENDLY_URL,
   COMPANY_BANNER_SRC,
@@ -87,6 +95,35 @@ const structuredData = {
       url: REPAVE_URL,
       description: 'Governed software state.',
     },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Overpass',
+      applicationCategory: 'DeveloperApplication',
+      url: PRODUCT_URLS.overpass,
+      description: 'Infrastructure state and relationships.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Toll',
+      applicationCategory: 'DeveloperApplication',
+      url: PRODUCT_URLS.toll,
+      description: 'Engineering economics.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Dispatch',
+      applicationCategory: 'DeveloperApplication',
+      url: PRODUCT_URLS.dispatch,
+      description: 'Governed intent and action.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Lantern',
+      applicationCategory: 'DeveloperApplication',
+      url: 'https://lantern.opsdevco.de',
+      description:
+        'Engineering intelligence. Emerging. Fixture demonstration only. Model execution unverified.',
+    },
   ],
 }
 
@@ -96,6 +133,7 @@ const portfolioCopy: Record<ProductSlug, { title: string }> = {
   overpass: { title: 'Infrastructure state and relationships.' },
   toll: { title: 'Engineering economics.' },
   dispatch: { title: 'Governed intent and action.' },
+  lantern: { title: 'Engineering intelligence.' },
 }
 
 const whyProducts: { name: string; job: string }[] = [
@@ -104,33 +142,10 @@ const whyProducts: { name: string; job: string }[] = [
   { name: 'Overpass', job: 'Infrastructure state and relationships.' },
   { name: 'Toll', job: 'Engineering economics.' },
   { name: 'Dispatch', job: 'Intent and governed action.' },
-]
-
-const startOther: {
-  slug: Exclude<ProductSlug, 'mint' | 'repave'>
-  name: string
-  blurb: string
-}[] = [
-  {
-    slug: 'overpass',
-    name: 'Overpass',
-    blurb: 'When stored infrastructure state is the problem in front of you.',
-  },
-  {
-    slug: 'toll',
-    name: 'Toll',
-    blurb: 'When cost needs engineering ownership, not a billing warehouse.',
-  },
-  {
-    slug: 'dispatch',
-    name: 'Dispatch',
-    blurb: 'When people need a governed way to ask without moving authority.',
-  },
+  { name: 'Lantern', job: 'Evidence across domains. Not a coding assistant.' },
 ]
 
 export default function HomePage() {
-  const repave = products.find((product) => product.slug === 'repave')
-
   return (
     <>
       <script
@@ -139,37 +154,24 @@ export default function HomePage() {
       />
       <PageFrame home>
         <section className="home-hero" aria-labelledby="home-thesis">
-          <h1 id="home-thesis">
-            {OUTCOME_LINE}
-            <br />
-            {GOVERN_LINE}
-            <br />
-            {VERIFY_LINE}
-          </h1>
+          <h1 id="home-thesis">{HEADLINE}</h1>
           <div className="home-hero-body">
             <div className="home-hero-copy">
-              <p className="home-support">
-                Engineering change still travels as tickets, tribal knowledge, and ungoverned
-                scripts. Name the outcome, put the change behind a gate, and keep evidence of what
-                actually happened.
-              </p>
-              <p className="home-support">
-                Example: compile a local sandbox-marker plan offline. You get a repeatable plan. You
-                do not apply to AWS, Azure, or GCP.
-              </p>
+              <p className="home-support">{SUPPORTING_HEADLINE}</p>
+              <p className="home-support">{SUPPORTING}</p>
               <p className="home-quiet" id="home-product-names">
-                Mint · Repave · Overpass · Toll · Dispatch
+                Repave · Overpass · Toll · Dispatch · Mint · Lantern
               </p>
               <div className="cta">
-                <Link className="btn primary" href="/labs">
-                  Try a simulated lab →
+                <Link className="btn primary" href="/products">
+                  Explore products →
                 </Link>
               </div>
               <p className="cta-follow">
-                <Link href="/products">Compare products</Link>
                 <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
-                  Talk to OpsDevCode
+                  Talk to the founder
                 </a>
+                <Link href="/labs">Try a simulated lab</Link>
               </p>
             </div>
             <div className="home-hero-identity" aria-hidden="true">
@@ -184,12 +186,12 @@ export default function HomePage() {
           aria-labelledby="portfolio-heading"
         >
           <h2 id="portfolio-heading" className="section-title">
-            Five products. Independently adoptable.
+            Independently adoptable.
           </h2>
           <p className="lede home-measure">
-            Mint is a public developer entry: write intent, compile it, and get a plan. Repave,
-            Overpass, Toll, and Dispatch each own a different engineering job. None of them is a
-            required first step. Together they are {PLATFORM_NAME} — not the company name.
+            Each product owns a different engineering job. None of them is a required first step.
+            Together they are {PLATFORM_NAME} — not the company name, and not a bundle you must
+            climb. There is no mandatory first product.
           </p>
           <div className="product-grid product-grid--portfolio">
             {products.map((product) => (
@@ -234,49 +236,22 @@ export default function HomePage() {
 
         <section className="section home-start" aria-labelledby="start-heading">
           <h2 id="start-heading" className="section-title">
-            Start with the problem you need to solve.
+            Three ways in. Not a sequence.
           </h2>
           <p className="lede home-measure">
-            Evaluate what is in front of you. Mint is optional. Repave is optional. Neither is a
-            mandatory on-ramp for every customer.
+            Language-led, product-led, and platform-led are independent choices. They are not stages
+            and not a Repave-first path.
           </p>
-          <article className="start-featured start-featured--mint">
-            <p className="start-featured-meta">Public preview · developer entry</p>
-            <h3>Mint</h3>
-            <p>
-              Install locally, compile intent, and produce an offline plan. No hosted Mint SKU. No{' '}
-              <code>mint apply</code>.
-            </p>
-            <Link href="/products/mint">Start with Mint →</Link>
-          </article>
-          {repave ? (
-            <article className="start-featured">
-              <p className="start-featured-meta">{repave.maturityLabel} · hosted evaluation</p>
-              <h3>Repave</h3>
-              <p>
-                For teams dealing with repository lifecycle, standards, drift, and governed change.
-                Most complete hosted evaluation today — not required to try Mint or the labs.
-              </p>
-              <a href={PRODUCT_URLS.repave} target="_blank" rel="noopener noreferrer">
-                Explore Repave →
-              </a>
-            </article>
-          ) : null}
-          <ul className="start-list">
-            {startOther.map((item) => {
-              const product = products.find((entry) => entry.slug === item.slug)
-              return (
-                <li key={item.slug}>
-                  <strong>{item.name}</strong>
-                  <p>{item.blurb}</p>
-                  {product ? <p className="start-maturity">{product.maturityLabel}</p> : null}
-                  <a href={PRODUCT_URLS[item.slug]} target="_blank" rel="noopener noreferrer">
-                    Explore {item.name} →
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+          <div className="start-paths">
+            {ADOPTION_PATHS.map((path) => (
+              <article key={path.id} className={`start-featured ${path.className}`}>
+                <p className="start-featured-meta">{path.kicker}</p>
+                <h3>{path.name}</h3>
+                <p>{path.summary}</p>
+                <Link href={path.href}>{path.cta} →</Link>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="section home-company" aria-labelledby="company-heading">
@@ -284,9 +259,9 @@ export default function HomePage() {
             Built as a product company for engineering systems.
           </h2>
           <p className="lede home-measure">
-            {COMPANY_NAME} is a founder-led software company. {PLATFORM_NAME} is
-            invited-organization access (Team and Growth), not a public catalog. Company, platform,
-            and product boundaries live on Architecture and Company.
+            {COMPANY_NAME} is a founder-led software company. {PLATFORM_NAME} is the set of
+            products. {RELEASE_PHILOSOPHY} Commercial packaging is not published. Company,
+            platform, and product boundaries live on Architecture and Company.
           </p>
           <p className="home-measure">
             Services help teams adopt the products. They are not a consulting catalog. Convergence
