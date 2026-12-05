@@ -97,6 +97,16 @@
   to = "/services/iac"
   status = 301
 
+# Former research path. Keep deep links working on the company host.
+[[redirects]]
+  from = "/jules"
+  to = "/lantern"
+  status = 301
+[[redirects]]
+  from = "/jules/*"
+  to = "/lantern/:splat"
+  status = 301
+
 # Security & transport
 [[headers]]
   for = "/*"

@@ -38,16 +38,17 @@ backup for the same hosts.
 
 ## Current registry
 
-| Host                        | Role                  | Serving                                                      |
-| --------------------------- | --------------------- | ------------------------------------------------------------ |
-| `opsdevco.de`               | Company               | Netlify                                                      |
-| `www.opsdevco.de`           | Company               | CNAME → apex (Netlify 301 to apex)                           |
-| `opsdevco.de/products/mint` | Mint sales / adoption | Netlify company funnel                                       |
-| `mint.opsdevco.de`          | Mint language site    | EKS ingress (specmint-language static image); Pages fallback |
-| `repave.opsdevco.de`        | Repave                | EKS / child Route53 zone                                     |
-| `overpass.opsdevco.de`      | Overpass              | EKS (parent Route53 alias → NLB)                             |
-| `toll.opsdevco.de`          | Toll                  | EKS (parent Route53 alias → NLB)                             |
-| `dispatch.opsdevco.de`      | Dispatch              | EKS (parent Route53 alias → NLB)                             |
+| Host                        | Role                  | Serving                                                        |
+| --------------------------- | --------------------- | -------------------------------------------------------------- |
+| `opsdevco.de`               | Company               | Netlify                                                        |
+| `www.opsdevco.de`           | Company               | CNAME → apex (Netlify 301 to apex)                             |
+| `opsdevco.de/products/mint` | Mint sales / adoption | Netlify company funnel                                         |
+| `mint.opsdevco.de`          | Mint language site    | EKS ingress (specmint-language static image); Pages fallback   |
+| `repave.opsdevco.de`        | Repave                | EKS / child Route53 zone                                       |
+| `overpass.opsdevco.de`      | Overpass              | EKS (parent Route53 alias → NLB)                               |
+| `toll.opsdevco.de`          | Toll                  | EKS (parent Route53 alias → NLB)                               |
+| `dispatch.opsdevco.de`      | Dispatch              | EKS (parent Route53 alias → NLB)                               |
+| `lantern.opsdevco.de`       | Lantern (intended)    | Not serving. Company page is `/lantern`. Do not link the host. |
 
 The application registry is `PRODUCT_URLS` in `lib/site.ts`. Intended hosts
 remain `<product>.opsdevco.de`. **Visitor links on this site only go to hosts

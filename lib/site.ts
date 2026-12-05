@@ -12,6 +12,13 @@ export const PRODUCT_URLS = {
 } as const
 
 /** Dedicated product hosts that currently answer GET. Dead hosts must not be linked from the company site. */
+/**
+ * Intended Lantern host. Not in PRODUCT_URLS: DNS and TLS are not activated,
+ * and this site must not link a host that does not answer GET.
+ * Public page until then: https://opsdevco.de/lantern
+ */
+export const LANTERN_HOST = 'https://lantern.opsdevco.de'
+
 export const PRODUCT_HOST_LIVE: Record<keyof typeof PRODUCT_URLS, boolean> = {
   repave: true,
   overpass: true,
