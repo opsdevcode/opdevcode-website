@@ -1,5 +1,11 @@
 # OpsDevCode visual system
 
+Version **1.0.0**. Portable tokens: [`tokens.json`](tokens.json). CSS source of truth: `src/styles/design-tokens.css`. Copy the hexes. Do not import either file at runtime, and do not couple product deploys to this repository.
+
+Paper `#F3EFE6`. Elevated `#F7F4ED`. Ink `#1A1F1C`. Rule `#C9C2B3`. Radius `2px`. Type: IBM Plex Serif for titles, IBM Plex Sans for body, IBM Plex Mono for labels. Buttons are ink fill or ink outline, 2px radius, no shadow. Cards sit on paper with a 1px rule. Navigation is a 56px paper header. Footers repeat the company mark, product links, and the tagline. Diagrams use the same stroke grammar as the marks. Layout measure is 76rem. Check desktop and 390px. Small text on paper needs 4.5:1. Repave `#C4841A` and a borderline Overpass mark stay on strokes. Their text colors are in `textOnPaper`. Lantern `#7A5324` passes and is the product accent.
+
+Upgrade: bump `version` in `tokens.json` when a hex changes. Products vendor the file and keep their own release. A product does not wait on the others.
+
 Company tagline: **Independence by design. Unity by choice.**
 Campaign theme, not the tagline: Engineering without boundaries.
 Product taglines stay with their products. Lantern remains “Intelligence beyond the code.”

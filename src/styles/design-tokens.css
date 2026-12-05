@@ -43,6 +43,8 @@
   --color-overpass: #1a7a72;
   --color-toll: #2b5f9e;
   --color-dispatch: #5b4a8a;
+  /* #7a5324 on #f3efe6 is about 5.9:1. Safe for small text. */
+  --color-lantern: #7a5324;
 
   --color-bg-band: color-mix(in srgb, var(--color-bg-muted) 55%, var(--color-bg));
   --color-divider-hairline: color-mix(in srgb, var(--color-border) 50%, transparent);
