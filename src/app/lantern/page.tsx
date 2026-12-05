@@ -18,24 +18,6 @@ const retirementEvidence = [
   ['Toll', 'The service still has attributed cloud spend.'],
 ] as const
 
-const roadmap = [
-  {
-    title: 'Get repository decisions right',
-    detail:
-      'Start with Repave and baseline upgrades. Test whether Lantern can distinguish catalog approval, repository assignment, policy obligations, and observed state. The evaluation checks the recommendation, its citations, and whether it identifies missing evidence.',
-  },
-  {
-    title: 'Follow the impact of a change',
-    detail:
-      'Use Overpass as the source of infrastructure relationships and Toll for spend attribution. Explore service retirement and migration decisions. Compare the same questions with Repave alone and with more evidence, including cases where the evidence is stale or incomplete.',
-  },
-  {
-    title: 'Hand the next step to the owner',
-    detail:
-      'Dispatch remains the place for governed action. People review the evidence and hand a proposed action back to the product that owns the change. Lantern does not evaluate policy or apply the change. Where a team uses Mint, compiled policy artifacts can clarify what a change is required to satisfy.',
-  },
-] as const
-
 export default function LanternPage() {
   return (
     <PageFrame>
@@ -52,8 +34,10 @@ export default function LanternPage() {
           change authority. Lantern can be adopted on its own.
         </p>
         <p>
-          This page is a fixture demo. It is not a verified model run, and it is not a production
-          service. The intended host lantern.opsdevco.de is not in service.
+          This page is a fixture demo on the company site. It is not a verified model run. The
+          dedicated product site at{' '}
+          <a href="https://lantern.opsdevco.de/labs">lantern.opsdevco.de</a> publishes labeled labs
+          only.
         </p>
       </section>
 
@@ -108,29 +92,26 @@ export default function LanternPage() {
         </details>
       </section>
 
-      <section className="section" aria-labelledby="lantern-roadmap">
-        <h2 id="lantern-roadmap" className="section-title">
-          Research roadmap
+      <section className="section" aria-labelledby="lantern-next">
+        <h2 id="lantern-next" className="section-title">
+          Early access
         </h2>
-        <p>
-          The first experiment focuses on repository baseline decisions. The roadmap describes what
-          we want to test as the products evolve.
-        </p>
-        <ol className="access-list">
-          {roadmap.map((stage) => (
-            <li key={stage.title}>
-              <strong>{stage.title}</strong>
-              <span>{stage.detail}</span>
-            </li>
-          ))}
-        </ol>
         <p>
           Each OpsDevCode product can be adopted on its own. Lantern works from the evidence a team
           already has. It does not replace the product that owns the policy or the change.
         </p>
+        <p>
+          The public product site publishes fixture demonstrations and research notes. It does not
+          publish a product roadmap or performance claims.
+        </p>
         <p className="cta-row">
           <a className="btn primary" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
             Bring us a platform decision
+          </a>
+        </p>
+        <p className="cta-follow">
+          <a href="https://lantern.opsdevco.de/labs" target="_blank" rel="noopener noreferrer">
+            Open the Lantern fixture lab
           </a>
         </p>
         <p className="cta-follow">

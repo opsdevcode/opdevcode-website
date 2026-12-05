@@ -19,6 +19,7 @@ test('public Lantern page keeps the old path as a redirect', () => {
   assert.match(page, /Lantern by OpsDevCode/)
   assert.match(page, /path: '\/lantern'/)
   assert.doesNotMatch(page, /JULES|Jules|\/jules/)
+  assert.doesNotMatch(page, /Research roadmap|research roadmap/i)
   assert.match(netlify, /from = "\/jules"\s+to = "\/lantern"\s+status = 301/)
   assert.match(netlify, /from = "\/jules\/\*"\s+to = "\/lantern\/:splat"\s+status = 301/)
   assert.match(sitemap, /'\/lantern'/)
