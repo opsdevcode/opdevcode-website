@@ -1,13 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import PageFrame from '@/components/PageFrame'
 import Reveal from '@/components/Reveal'
 import ProductCard from '@/components/ProductCard'
-
-const PlatformWorkbench = dynamic(() => import('@/components/home/PlatformWorkbench'), {
-  ssr: false,
-})
+import PlatformWorkbench from '@/components/home/PlatformWorkbench'
 import { products, type ProductSlug } from '@/lib/products'
 import { ADOPTION_PATHS } from '@/lib/adoption-paths'
 import {

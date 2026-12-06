@@ -1609,6 +1609,124 @@ code.inline {
   font-family: var(--font-mono);
   font-size: 0.92em;
 }
+.mint-hero-dual {
+  margin: 0 calc(-1 * var(--space-20)) var(--space-32);
+  max-width: none;
+}
+@media (min-width: 960px) {
+  .mint-hero-dual {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    width: 100vw;
+  }
+}
+.mint-hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .mint-hero-split {
+    grid-template-columns: minmax(0, min(46vw, 38rem)) minmax(0, 1fr);
+    min-height: min(70vh, 640px);
+  }
+}
+.mint-hero-copy-panel {
+  min-width: 0;
+  background: var(--color-bg);
+  padding: var(--space-32) var(--space-20);
+  border-bottom: 1px solid var(--color-border);
+}
+@media (min-width: 960px) {
+  .mint-hero-copy-panel {
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+    padding: clamp(2rem, 4vw, 3rem);
+  }
+}
+.product-page-head--mint-hero {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.mint-hero-bench-panel {
+  min-width: 0;
+  background: #121614;
+  padding: var(--space-20);
+}
+.mint-spec-workbench__rail {
+  list-style: none;
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  display: grid;
+  gap: var(--space-8);
+}
+@media (min-width: 640px) {
+  .mint-spec-workbench__rail {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.mint-spec-workbench__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: var(--space-8) var(--space-10);
+  border: 1px solid #3a423c;
+  background: #1a1f1c;
+  color: #e8e4db;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mint-spec-workbench__stage.is-active {
+  border-color: #c4841a;
+  background: #242a26;
+}
+.mint-spec-workbench__stage-index {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #9aa095;
+}
+.mint-spec-workbench__stage-label {
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.mint-spec-workbench__stage-summary {
+  font-size: 0.72rem;
+  color: #9aa095;
+}
+.mint-workbench-code {
+  margin: var(--space-8) 0;
+  padding: var(--space-12);
+  max-height: 14rem;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #e8e4db;
+  background: #121614;
+  border: 1px solid #3a423c;
+}
+.mint-workbench-code:focus-visible {
+  outline: 2px solid #c4841a;
+  outline-offset: 2px;
+}
+.mint-spec-workbench__detail {
+  margin-top: 0;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid #3a423c;
+  background: #1a1f1c;
+}
+.mint-spec-workbench__hint {
+  margin: var(--space-12) 0 0;
+  font-size: 0.82rem;
+  color: #9aa095;
+}
+.mint-spec-workbench__hint a {
+  color: #f0c878;
+}
 
 footer {
   display: block;
