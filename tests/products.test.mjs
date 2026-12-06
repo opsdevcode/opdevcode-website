@@ -154,7 +154,7 @@ describe('product portfolio', () => {
     assert.match(platform, /Independence by design\. Unity by choice\./)
     assert.match(platform, /Engineering without boundaries/)
     assert.match(platform, /Independent evolution\. Collective advancement\./)
-    assert.match(platform, /without replacing the technologies you already use/)
+    assert.match(platform, /without replacing what already works/)
     assert.match(platform, /Define the outcome/)
     assert.match(platform, /Govern the change/)
     assert.match(platform, /Verify the result/)

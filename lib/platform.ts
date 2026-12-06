@@ -6,7 +6,7 @@ export const CAMPAIGN_THEME = 'Engineering without boundaries.'
 export const RELEASE_PHILOSOPHY = 'Independent evolution. Collective advancement.'
 export const SUPPORTING_HEADLINE = 'Independent products. One connected platform.'
 export const SUPPORTING =
-  'Build, govern, understand, and evolve your engineering ecosystem without replacing the technologies you already use. Adopt what you need today. Expand when you’re ready.'
+  'Build, govern, understand and evolve your engineering ecosystem without replacing what already works. Adopt what you need. Connect when it helps.'
 
 export const OUTCOME_LINE = 'Define the outcome.'
 export const GOVERN_LINE = 'Govern the change.'
