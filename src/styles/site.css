@@ -1623,6 +1623,12 @@ code.inline {
   line-height: 1.45;
 }
 
+.product-page--mint .mint-compile-figure figcaption a {
+  color: var(--color-mint);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
 @media (max-width: 800px) {
   .product-page--mint .mint-flow-steps {
     grid-template-columns: 1fr;
