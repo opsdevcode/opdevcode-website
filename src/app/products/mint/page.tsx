@@ -95,6 +95,29 @@ mint version`}</code>
           lifecycle runtime — not a customer SKU. SpecMint core is public; the hosted service stays
           private and is not generally available.
         </blockquote>
+        <figure className="mint-compile-figure" aria-labelledby="mint-flow-title">
+          <p className="figure-kicker" id="mint-flow-title">
+            Specification to governed plan
+          </p>
+          <ol className="mint-flow-steps">
+            <li>
+              <strong>Unit</strong>
+              <span>Intent file names the outcome (for example a sandbox marker).</span>
+            </li>
+            <li>
+              <strong>Compile</strong>
+              <span>Offline compiler resolves realizations and required capabilities.</span>
+            </li>
+            <li>
+              <strong>Plan</strong>
+              <span>Reviewable plan artifact — no apply step and no default live execution.</span>
+            </li>
+          </ol>
+          <figcaption>
+            Illustrative loop from the public local-marker example. Captured output lives on the{' '}
+            <Link href="/labs/mint">Mint lab</Link>; language source on GitHub.
+          </figcaption>
+        </figure>
         <h2>Choose a path</h2>
         <ul className="mint-path-list">
           {MINT_AUDIENCES.map((item) => (
