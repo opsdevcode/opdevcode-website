@@ -3,7 +3,7 @@ import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import Reveal from '@/components/Reveal'
 import ProductCard from '@/components/ProductCard'
-import { BrandMark } from '@/components/BrandMark'
+import PlatformWorkbench from '@/components/home/PlatformWorkbench'
 import { products, type ProductSlug } from '@/lib/products'
 import { ADOPTION_PATHS } from '@/lib/adoption-paths'
 import {
@@ -153,15 +153,14 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <PageFrame home>
-        <section className="home-hero" aria-labelledby="home-thesis">
-          <h1 id="home-thesis">{HEADLINE}</h1>
-          <div className="home-hero-body">
-            <div className="home-hero-copy">
-              <p className="home-support">{SUPPORTING_HEADLINE}</p>
+        <section className="home-hero-dual" aria-labelledby="home-thesis">
+          <div className="home-hero-split">
+            <div className="home-hero-copy-panel">
+              <h1 id="home-thesis" className="home-hero-headline">
+                {HEADLINE}
+              </h1>
+              <p className="home-support home-support--headline">{SUPPORTING_HEADLINE}</p>
               <p className="home-support">{SUPPORTING}</p>
-              <p className="home-quiet" id="home-product-names">
-                Repave · Overpass · Toll · Dispatch · Mint · Lantern
-              </p>
               <div className="cta">
                 <Link className="btn primary" href="/products">
                   Explore products →
@@ -171,11 +170,12 @@ export default function HomePage() {
                 <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
                   Talk to the founder
                 </a>
+                <Link href="/architecture">How the platform fits</Link>
                 <Link href="/labs">Try a simulated lab</Link>
               </p>
             </div>
-            <div className="home-hero-identity" aria-hidden="true">
-              <BrandMark className="home-hero-aperture" />
+            <div className="home-hero-bench-panel">
+              <PlatformWorkbench />
             </div>
           </div>
         </section>
@@ -186,12 +186,12 @@ export default function HomePage() {
           aria-labelledby="portfolio-heading"
         >
           <h2 id="portfolio-heading" className="section-title">
-            Independently adoptable.
+            Engineering jobs, not a suite you must climb.
           </h2>
           <p className="lede home-measure">
-            Each product owns a different engineering job. None of them is a required first step.
-            Together they are {PLATFORM_NAME} — not the company name, and not a bundle you must
-            climb. There is no mandatory first product.
+            Each product owns a domain with its own public host and maturity. Together they form{' '}
+            {PLATFORM_NAME} — optional unity, not mandatory packaging. There is no required adoption
+            order.
           </p>
           <div className="product-grid product-grid--portfolio">
             {products.map((product) => (
@@ -254,14 +254,16 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section home-company" aria-labelledby="company-heading">
+        <section
+          className="section home-company home-company--philosophy"
+          aria-labelledby="company-heading"
+        >
           <h2 id="company-heading" className="section-title">
-            Built as a product company for engineering systems.
+            Unity by choice — not mandatory packaging.
           </h2>
           <p className="lede home-measure">
-            {COMPANY_NAME} is a founder-led software company. {PLATFORM_NAME} is the set of
-            products. {RELEASE_PHILOSOPHY} Commercial packaging is not published. Company,
-            platform, and product boundaries live on Architecture and Company.
+            {COMPANY_NAME} is a founder-led product company. {PLATFORM_NAME} describes how
+            independently adoptable products may connect when you choose. {RELEASE_PHILOSOPHY}
           </p>
           <p className="home-measure">
             Services help teams adopt the products. They are not a consulting catalog. Convergence

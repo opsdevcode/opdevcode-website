@@ -43,6 +43,17 @@
   --color-overpass: #1a7a72;
   --color-toll: #2b5f9e;
   --color-dispatch: #5b4a8a;
+  --color-lantern: #b85c38;
+
+  /* Dual-surface ink (technical storytelling — workbenches, code, tables) */
+  --ink-deep: #121614;
+  --ink-surface: #1a1f1c;
+  --ink-elevated: #242a26;
+  --ink-rule: #3a423c;
+  --ink-text: #e8e4db;
+  --ink-muted: #9aa095;
+  --ink-accent-line: #c4841a;
+  --frame-narrow: min(100% - 1.25rem, 76rem);
 
   --color-bg-band: color-mix(in srgb, var(--color-bg-muted) 55%, var(--color-bg));
   --color-divider-hairline: color-mix(in srgb, var(--color-border) 50%, transparent);

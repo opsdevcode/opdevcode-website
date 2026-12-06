@@ -5,6 +5,7 @@ import PageFrame from '@/components/PageFrame'
 import ProductSignature from '@/components/ProductSignature'
 import MaturityMeta from '@/components/MaturityMeta'
 import MintJourneyNav from '@/components/MintJourneyNav'
+import MintSpecificationWorkbench from '@/components/products/MintSpecificationWorkbench'
 import { pageMeta } from '@/lib/seo'
 import { getProduct } from '@/lib/products'
 import { MINT_AUDIENCES, MINT_GET_STARTED_HREF } from '@/lib/mint-journey'
@@ -42,52 +43,61 @@ export default function MintProductPage() {
   return (
     <PageFrame>
       <section className="section product-page product-page--mint">
-        <header className="product-page-head">
-          <div>
-            <MaturityMeta index={product.maturityIndex} label={product.maturityLabel} />
-            <h1 className="page-title">{product.name}</h1>
-            <p className="product-job">{product.domain}</p>
-            <dl className="buyer-strip">
+        <div className="mint-hero-dual" aria-labelledby="mint-page-title">
+          <div className="mint-hero-split">
+            <header className="mint-hero-copy-panel product-page-head product-page-head--mint-hero">
               <div>
-                <dt>Problem</dt>
-                <dd>{product.compareProblem}</dd>
-              </div>
-              <div>
-                <dt>Input</dt>
-                <dd>{product.compareInput}</dd>
-              </div>
-              <div>
-                <dt>Outcome</dt>
-                <dd>{product.compareOutcome}</dd>
-              </div>
-              <div>
-                <dt>Availability</dt>
-                <dd>{product.compareAvailability}</dd>
-              </div>
-            </dl>
-            <pre className="mint-install">
-              <code>{`pipx install specmint
+                <MaturityMeta index={product.maturityIndex} label={product.maturityLabel} />
+                <h1 id="mint-page-title" className="page-title">
+                  {product.name}
+                </h1>
+                <p className="product-job">{product.domain}</p>
+                <dl className="buyer-strip">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>{product.compareProblem}</dd>
+                  </div>
+                  <div>
+                    <dt>Input</dt>
+                    <dd>{product.compareInput}</dd>
+                  </div>
+                  <div>
+                    <dt>Outcome</dt>
+                    <dd>{product.compareOutcome}</dd>
+                  </div>
+                  <div>
+                    <dt>Availability</dt>
+                    <dd>{product.compareAvailability}</dd>
+                  </div>
+                </dl>
+                <pre className="mint-install">
+                  <code>{`pipx install specmint
 # or: uv tool install specmint
 mint version`}</code>
-            </pre>
-            <p className="note">
-              The PyPI project name is <code>specmint</code>. That installs the Mint language CLI,
-              not the SpecMint runtime.
-            </p>
+                </pre>
+                <p className="note">
+                  The PyPI project name is <code>specmint</code>. That installs the Mint language
+                  CLI, not the SpecMint runtime.
+                </p>
+              </div>
+              <ProductSignature slug={product.slug} />
+              <p className="cta-row">
+                <Link className="btn primary" href={MINT_GET_STARTED_HREF}>
+                  Get started
+                </Link>
+              </p>
+              <p className="cta-follow">
+                <Link href="/labs/mint">Mint lab</Link>
+                <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
+                  View source
+                </a>
+              </p>
+            </header>
+            <div className="mint-hero-bench-panel">
+              <MintSpecificationWorkbench />
+            </div>
           </div>
-          <ProductSignature slug={product.slug} />
-          <p className="cta-row">
-            <Link className="btn primary" href={MINT_GET_STARTED_HREF}>
-              Get started
-            </Link>
-          </p>
-          <p className="cta-follow">
-            <Link href="/labs/mint">Mint lab</Link>
-            <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
-              View source
-            </a>
-          </p>
-        </header>
+        </div>
         <MintJourneyNav />
         <blockquote className="product-quote">
           Mint is the governed automation language: CLI, SDK, editor, and protocol. It compiles
