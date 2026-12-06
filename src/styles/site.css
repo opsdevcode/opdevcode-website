@@ -1726,6 +1726,8 @@ code.inline {
 }
 .mint-spec-workbench__hint a {
   color: #f0c878;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 footer {

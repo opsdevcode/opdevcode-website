@@ -62,8 +62,7 @@ export default function PlatformWorkbench() {
       <svg
         className="platform-workbench__svg platform-workbench__svg--desktop"
         viewBox="0 0 640 380"
-        role="img"
-        aria-hidden={false}
+        role="group"
         aria-labelledby={titleId}
       >
         <rect width="640" height="380" fill="#121614" />
@@ -112,7 +111,7 @@ export default function PlatformWorkbench() {
           ILLUSTRATIVE DEMO · NOT LIVE DATA
         </text>
       </svg>
-      <div className="platform-workbench__mobile-nodes" role="list">
+      <div className="platform-workbench__mobile-nodes">
         {PLATFORM_BENCH_SLUGS.map((slug) => (
           <MobileNode key={slug} slug={slug} selected={selected === slug} onSelect={onSelect} />
         ))}
@@ -159,7 +158,6 @@ function MobileNode({
   return (
     <button
       type="button"
-      role="listitem"
       className={`platform-workbench__mobile-node${selected ? ' is-selected' : ''}`}
       style={{ borderColor: p.accent }}
       onClick={() => onSelect(slug)}
