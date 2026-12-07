@@ -1,0 +1,68 @@
+{
+  "schema": "opsdevcode.integration-portfolio/v0",
+  "version": "v0",
+  "mintRegistryPin": {
+    "repository": "opsdevcode/mint-registry",
+    "tag": "v0.3.0-alpha.0"
+  },
+  "mintIncludeIdentities": [
+    "local.sandbox.ensure_marker",
+    "repo.github.plan"
+  ],
+  "mintOverlays": {
+    "local.sandbox.ensure_marker": {
+      "products": ["mint"],
+      "categories": ["local-development", "conformance"],
+      "technologies": ["mint", "python"]
+    },
+    "repo.github.plan": {
+      "products": ["mint"],
+      "categories": ["source-control", "iac-governance"],
+      "technologies": ["github", "mint", "python"]
+    }
+  },
+  "entries": [
+    {
+      "id": "repave-overpass-sandbox-compose",
+      "kind": "composition",
+      "name": "Repave generate preview with Overpass inventory",
+      "summary": "Composable HTTP workflows: portal-style Repave generate preview (dry-run forced) and Overpass stored-state inventory lookup. Reproduced in the integrations runtime sandbox; products remain independently deployable.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": ["repave", "overpass"],
+      "categories": ["platform-composition", "iac", "inventory"],
+      "technologies": ["http", "terraform", "rest"],
+      "capabilities": [
+        "repository.generate",
+        "infrastructure.inventory"
+      ],
+      "docs": [
+        {
+          "label": "Architecture — independent products",
+          "url": "https://opsdevco.de/architecture"
+        },
+        {
+          "label": "Repave product briefing",
+          "url": "https://opsdevco.de/products/repave"
+        },
+        {
+          "label": "Overpass product briefing",
+          "url": "https://opsdevco.de/products/overpass"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    }
+  ]
+}

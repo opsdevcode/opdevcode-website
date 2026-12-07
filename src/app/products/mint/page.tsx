@@ -8,7 +8,7 @@ import MintJourneyNav from '@/components/MintJourneyNav'
 import MintSpecificationWorkbench from '@/components/products/MintSpecificationWorkbench'
 import { pageMeta } from '@/lib/seo'
 import { getProduct } from '@/lib/products'
-import { MINT_AUDIENCES, MINT_GET_STARTED_HREF } from '@/lib/mint-journey'
+import { MINT_AUDIENCES, MINT_GET_STARTED_HREF, MINT_INTEGRATIONS_HREF } from '@/lib/mint-journey'
 import { MINT_GITHUB_TAG, MINT_LAB_GITHUB_TAG, MINT_REGISTRY_TAG } from '@/lib/mint-release'
 import {
   CALENDLY_URL,
@@ -204,7 +204,10 @@ mint version`}</code>
           <div>
             <h2>Directory versus cached catalog</h2>
             <p>
-              Discover integrations from local <code>mint.catalog-records/v0</code> data:{' '}
+              Browse verified listings on{' '}
+              <Link href={MINT_INTEGRATIONS_HREF}>opsdevco.de/integrations</Link> (generated from
+              pinned mint-registry records and portfolio metadata). CLI discovery still uses local{' '}
+              <code>mint.catalog-records/v0</code> data:{' '}
               <code>search</code>, <code>inspect</code>, <code>add</code>, <code>remove</code>,{' '}
               <code>verify</code>, <code>status</code>, and <code>update</code>. Those commands bind
               digest pins in <code>mint.lock</code>. They do not pip-install, execute, or open a

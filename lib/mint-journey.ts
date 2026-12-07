@@ -4,8 +4,8 @@ export const MINT_PLATFORM_TEAMS_HREF = '/products/mint/platform-teams'
 export const MINT_DEVELOPERS_HREF = '/products/mint/developers'
 export const MINT_INTEGRATION_AUTHORS_HREF = '/products/mint/integration-authors'
 
-/** Registry catalog listing is owned by mint-registry / #136. Do not recreate here. */
-export const MINT_INTEGRATIONS_HREF = '/products/mint/integrations'
+/** Public directory is opsdevco.de/integrations; records stay in mint-registry. */
+export const MINT_INTEGRATIONS_HREF = '/integrations'
 
 export const MINT_JOURNEY_NAV = [
   { href: MINT_HUB_HREF, label: 'Mint' },

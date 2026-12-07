@@ -1,0 +1,195 @@
+{
+  "schema": "opsdevcode.integration-catalog/v0",
+  "version": "v0",
+  "mintRegistryPin": {
+    "repository": "opsdevcode/mint-registry",
+    "tag": "v0.3.0-alpha.0"
+  },
+  "generatedFrom": {
+    "portfolioSchema": "opsdevcode.integration-portfolio/v0",
+    "recordsSchema": "mint.catalog-records/v0"
+  },
+  "entries": [
+    {
+      "id": "local-sandbox-ensure-marker",
+      "mintIdentity": "local.sandbox.ensure_marker",
+      "kind": "mint",
+      "name": "ensure_marker (local.sandbox.ensure_marker)",
+      "summary": "GitHub Release wheel for local.sandbox.ensure_marker. Canonical distribution is the prerelease, not PyPI.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "preview",
+      "verification": "conformance-tested",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "local-development",
+        "conformance"
+      ],
+      "technologies": [
+        "mint",
+        "python"
+      ],
+      "capabilities": [
+        "local.sandbox.ensure_marker"
+      ],
+      "executionSupport": "fake",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "targetKinds": [
+        "local.sandbox",
+        "sandbox"
+      ],
+      "version": "0.1.0",
+      "docs": [
+        {
+          "label": "GitHub Release wheel",
+          "url": "https://github.com/opsdevcode/mint-integration-local/releases/tag/v0.2.1-alpha.1"
+        },
+        {
+          "label": "Integration Protocol v0 (language reference)",
+          "url": "https://github.com/opsdevcode/specmint-language/blob/main/specification/mint/v0/integration-protocol.md"
+        }
+      ],
+      "install": [
+        {
+          "label": "Pin via mint integrations update --registry",
+          "url": "https://opsdevco.de/products/mint/integration-authors"
+        },
+        {
+          "label": "Source repository (opsdevcode/mint-integration-local)",
+          "url": "https://github.com/opsdevcode/mint-integration-local"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "repave-overpass-sandbox-compose",
+      "kind": "composition",
+      "name": "Repave generate preview with Overpass inventory",
+      "summary": "Composable HTTP workflows: portal-style Repave generate preview (dry-run forced) and Overpass stored-state inventory lookup. Reproduced in the integrations runtime sandbox; products remain independently deployable.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "repave",
+        "overpass"
+      ],
+      "categories": [
+        "platform-composition",
+        "iac",
+        "inventory"
+      ],
+      "technologies": [
+        "http",
+        "terraform",
+        "rest"
+      ],
+      "capabilities": [
+        "repository.generate",
+        "infrastructure.inventory"
+      ],
+      "docs": [
+        {
+          "label": "Architecture \u2014 independent products",
+          "url": "https://opsdevco.de/architecture"
+        },
+        {
+          "label": "Repave product briefing",
+          "url": "https://opsdevco.de/products/repave"
+        },
+        {
+          "label": "Overpass product briefing",
+          "url": "https://opsdevco.de/products/overpass"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "repo-github-plan",
+      "mintIdentity": "repo.github.plan",
+      "kind": "mint",
+      "name": "plan (repo.github.plan)",
+      "summary": "Plan-only GitHub repository settings from a supplied snapshot. Canonical distribution is the GitHub prerelease, not PyPI. Execute is refused.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "preview",
+      "verification": "conformance-tested",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "source-control",
+        "iac-governance"
+      ],
+      "technologies": [
+        "github",
+        "mint",
+        "python"
+      ],
+      "capabilities": [
+        "repo.settings"
+      ],
+      "executionSupport": "fake",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "targetKinds": [
+        "repo.github"
+      ],
+      "version": "0.1.0",
+      "docs": [
+        {
+          "label": "GitHub Release wheel",
+          "url": "https://github.com/opsdevcode/mint-integration-github/releases/tag/v0.3.0-alpha.1"
+        },
+        {
+          "label": "Integration Protocol v0 (language reference)",
+          "url": "https://github.com/opsdevcode/specmint-language/blob/main/specification/mint/v0/integration-protocol.md"
+        }
+      ],
+      "install": [
+        {
+          "label": "Pin via mint integrations update --registry",
+          "url": "https://opsdevco.de/products/mint/integration-authors"
+        },
+        {
+          "label": "Source repository (opsdevcode/mint-integration-github)",
+          "url": "https://github.com/opsdevcode/mint-integration-github"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    }
+  ]
+}

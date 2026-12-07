@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { serviceSlugs } from '@/lib/services-detail'
 import { products, productSlugs } from '@/lib/products'
+import { INTEGRATION_ENTRIES } from '@/lib/integration-catalog'
 import { SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-static'
@@ -24,6 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/evaluate/thanks',
     '/evaluate/feedback',
     '/products',
+    '/integrations',
+    '/integrations/develop',
+    ...INTEGRATION_ENTRIES.map((entry) => `/integrations/${entry.id}`),
     '/products/mint/platform-teams',
     '/products/mint/developers',
     '/products/mint/integration-authors',

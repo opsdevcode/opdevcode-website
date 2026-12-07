@@ -8,6 +8,7 @@ import { CALENDLY_URL } from '@/lib/site'
 
 const navItems = [
   { href: '/products', label: 'Products', match: '/products' },
+  { href: '/integrations', label: 'Integrations', match: '/integrations' },
   { href: '/labs', label: 'Labs', match: '/labs' },
   { href: '/evaluate', label: 'Evaluate', match: '/evaluate' },
   { href: '/approach', label: 'Approach', match: '/approach' },

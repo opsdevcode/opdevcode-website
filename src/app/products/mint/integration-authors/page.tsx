@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageFrame from '@/components/PageFrame'
 import MintJourneyNav from '@/components/MintJourneyNav'
+import { INTEGRATIONS_HREF } from '@/lib/integration-catalog'
 import { MINT_GET_STARTED_HREF, MINT_INTEGRATION_AUTHORS_HREF } from '@/lib/mint-journey'
 import { MINT_REGISTRY_TAG } from '@/lib/mint-release'
 import { pageMeta } from '@/lib/seo'
@@ -68,8 +69,9 @@ export default function MintIntegrationAuthorsPage() {
           </a>{' '}
           snapshot. Cache that tag with <code>mint integrations update --registry</code>. Offline{' '}
           <code>search</code> against an already-cached catalog is not a registry refresh. There is
-          no hosted registry service. The company integrations listing, when generated, stays owned
-          by mint-registry — this journey does not recreate it.
+          no hosted registry service. The public directory lives at{' '}
+          <Link href={INTEGRATIONS_HREF}>opsdevco.de/integrations</Link>, generated from mint-registry
+          records plus OpsDevCode portfolio metadata — this journey does not duplicate registry JSON.
         </p>
         <p>
           No Kubernetes snapshot integration. No live AWS, Azure, GCP, GitHub, or SaaS mutation from

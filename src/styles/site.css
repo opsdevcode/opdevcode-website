@@ -2503,3 +2503,100 @@ footer {
     padding-top: var(--space-24);
   }
 }
+
+/* Integration catalog (opsdevco.de/integrations) */
+.integration-catalog__filters {
+  display: grid;
+  gap: var(--space-16);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin: var(--space-32) 0 var(--space-16);
+}
+.integration-catalog__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: var(--text-sm);
+}
+.integration-catalog__field input,
+.integration-catalog__field select {
+  font: inherit;
+  padding: var(--space-10) var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.integration-catalog__count {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.integration-catalog__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-20);
+}
+.integration-catalog__card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-24);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-rest);
+}
+.integration-catalog__card h2 {
+  font-size: var(--text-lg);
+  margin: 0 0 var(--space-8);
+}
+.integration-catalog__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-12);
+}
+.integration-badge {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+.integration-badge--official {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.integration-catalog__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: var(--space-16) 0 0;
+}
+.integration-tag {
+  font-size: var(--text-sm);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-bg-muted);
+}
+.integration-tag--tech {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.integration-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+.integration-detail__facts {
+  display: grid;
+  gap: var(--space-12);
+  margin: var(--space-24) 0;
+}
+.integration-detail__facts dt {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.integration-detail__facts dd {
+  margin: var(--space-4) 0 0;
+}
