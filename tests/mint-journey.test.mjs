@@ -35,6 +35,8 @@ describe('mint sales and adoption journey', () => {
     assert.match(sitemap, /\/products\/mint\/integration-authors/)
     assert.match(sitemap, /\/products\/mint\/get-started/)
     assert.doesNotMatch(sitemap, /\/products\/mint\/integrations/)
+    assert.match(sitemap, /\/integrations/)
+    assert.match(journey, /MINT_INTEGRATIONS_HREF = '\/integrations'/)
   })
 
   it('keeps get-started honest about apply, providers, and capture provenance', () => {
@@ -50,7 +52,7 @@ describe('mint sales and adoption journey', () => {
     assert.match(release, /MINT_ACTION_TAG = 'v0\.2\.0-alpha\.0'/)
     assert.match(release, /MINT_LAB_PYPI_VERSION = '0\.8\.0a2'/)
     assert.match(authors, /No live AWS, Azure, GCP/)
-    assert.match(authors, /does not recreate/)
+    assert.match(authors, /does not duplicate registry/)
     assert.match(start, /\/labs\/mint/)
     assert.doesNotMatch(start, /mint\.opsdevco\.de/)
   })
