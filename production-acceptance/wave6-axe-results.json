@@ -1,0 +1,80 @@
+{
+  "schema": "opsdevcode.production-axe-routes/v1",
+  "scanned": 12,
+  "violationRules": 0,
+  "results": [
+    {
+      "route": "company-home",
+      "url": "https://opsdevco.de/",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "company-mint",
+      "url": "https://opsdevco.de/products/mint",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "company-architecture",
+      "url": "https://opsdevco.de/architecture",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "company-integrations",
+      "url": "https://opsdevco.de/integrations",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "company-integrations-develop",
+      "url": "https://opsdevco.de/integrations/develop",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "company-integration-detail-local-sandbox",
+      "url": "https://opsdevco.de/integrations/local-sandbox-ensure-marker",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "lantern-home",
+      "url": "https://lantern.opsdevco.de/",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "lantern-technology",
+      "url": "https://lantern.opsdevco.de/technology",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "repave-home",
+      "url": "https://repave.opsdevco.de/",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "overpass-home",
+      "url": "https://overpass.opsdevco.de/",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "toll-home",
+      "url": "https://toll.opsdevco.de/",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "route": "dispatch-home",
+      "url": "https://dispatch.opsdevco.de/",
+      "violations": 0,
+      "ids": []
+    }
+  ],
+  "note": "production desktop axe scan; integrations hub, develop, and catalog detail included"
+}

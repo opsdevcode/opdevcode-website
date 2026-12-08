@@ -3,12 +3,10 @@
   "version": "v0",
   "mintRegistryPin": {
     "repository": "opsdevcode/mint-registry",
-    "tag": "v0.4.0-alpha.0"
+    "tag": "v0.3.0-alpha.0"
   },
   "mintIncludeIdentities": [
-    "infra.terraform.plan",
     "local.sandbox.ensure_marker",
-    "observability.otel.query",
     "repo.github.plan"
   ],
   "mintOverlays": {
@@ -35,37 +33,8 @@
       ],
       "technologies": [
         "github",
-        "gitlab",
         "mint",
         "python"
-      ]
-    },
-    "observability.otel.query": {
-      "products": [
-        "mint"
-      ],
-      "categories": [
-        "observability"
-      ],
-      "technologies": [
-        "opentelemetry",
-        "prometheus",
-        "http"
-      ]
-    },
-    "infra.terraform.plan": {
-      "products": [
-        "mint",
-        "repave"
-      ],
-      "categories": [
-        "iac-governance",
-        "iac"
-      ],
-      "technologies": [
-        "terraform",
-        "gitlab",
-        "http"
       ]
     }
   },
@@ -139,7 +108,7 @@
       "id": "overpass-toll-inventory-spend-compose",
       "kind": "composition",
       "name": "Overpass inventory with Toll spend attribution",
-      "summary": "Correlate Overpass canonical_address and resource_id lines with Toll focus-normalized economics.spend.attribute for the same sandbox tenant. Optional Dispatch routing evidence (INTEGRATIONS_COMPOSE_DISPATCH) adds authorizationBoundaries and routingEvidenceDigest. Products remain independently deployable.",
+      "summary": "Wave 5 cross-product composition: Overpass inventory plus graph and impact digests, Toll spend.attribute and spend.compare, optional Dispatch routing and execution.plan fixtures. INTEGRATIONS_COMPOSE_MODE=sandbox uses in-repo simulated HTTP; live mode uses OVERPASS_BASE_URL, TOLL_BASE_URL, and DISPATCH_BASE_URL. Product revision pins travel via OVERPASS_PRODUCT_REVISION, TOLL_PRODUCT_REVISION, and DISPATCH_PRODUCT_REVISION.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
@@ -159,15 +128,18 @@
         "finops"
       ],
       "technologies": [
-        "focus",
         "http",
-        "opencost",
-        "rest"
+        "rest",
+        "focus"
       ],
       "capabilities": [
         "capability.discovery",
+        "execution.plan",
+        "infrastructure.graph",
+        "infrastructure.impact",
         "infrastructure.inventory",
-        "economics.spend.attribute"
+        "economics.spend.attribute",
+        "economics.spend.compare"
       ],
       "evidence": [
         {
@@ -199,6 +171,21 @@
           "kind": "script",
           "label": "Composition driver",
           "ref": "sandbox/compose_overpass_toll.py"
+        },
+        {
+          "kind": "command",
+          "label": "Wave 5 graph, spend compare, and execution plan digests",
+          "ref": "make sandbox-compose-wave5"
+        },
+        {
+          "kind": "artifact",
+          "label": "Toll spend.compare fixture for vpc-sandbox",
+          "ref": "sandbox/fixtures/toll-spend-compare-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Dispatch execution.plan fixture",
+          "ref": "sandbox/fixtures/dispatch-execution-plan-sandbox.v0.json"
         }
       ],
       "docs": [
@@ -279,6 +266,119 @@
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
     },
     {
+      "id": "economics-opencost-allocation-sandbox",
+      "kind": "composition",
+      "name": "OpenCost allocation to Toll FOCUS lines",
+      "summary": "Normalize OpenCost /allocation JSON into opsdevcode.opencost-allocation-normalized/v0 with Toll FOCUS-shaped focusLines via OpenCostAllocationAdapter. Sandbox uses offline fixtures; live mode queries OPENCOST_BASE_URL when INTEGRATIONS_OPENCOST_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "toll"
+      ],
+      "categories": [
+        "finops",
+        "platform-composition"
+      ],
+      "technologies": [
+        "opencost",
+        "kubernetes",
+        "http"
+      ],
+      "capabilities": [
+        "economics.cost.allocation"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run OpenCost adapter sandbox demo",
+          "ref": "make opencost-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "OpenCost allocation sandbox fixture",
+          "ref": "sandbox/fixtures/opencost-allocation-sandbox.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_opencost_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/economics-opencost-allocation.v0.yaml"
+        },
+        {
+          "label": "Toll product briefing",
+          "url": "https://opsdevco.de/products/toll"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "observability-prometheus-metrics-sandbox",
+      "kind": "composition",
+      "name": "Prometheus PromQL metrics snapshot",
+      "summary": "Normalize mint.observability-prometheus-snapshot/v0 from offline PromQL fixtures via ObservabilityPrometheusAdapter. Sandbox uses embedded vector data; live mode queries PROMETHEUS_URL when INTEGRATIONS_PROMETHEUS_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": ["mint"],
+      "categories": ["observability", "platform-composition"],
+      "technologies": ["prometheus", "http"],
+      "capabilities": [
+        "observability.metrics.query"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Prometheus adapter sandbox demo",
+          "ref": "make prometheus-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline PromQL fixture",
+          "ref": "sandbox/fixtures/prometheus-promql-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_prometheus_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-prometheus.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
       "id": "gitlab-ci-pipeline-sandbox",
       "kind": "composition",
       "name": "GitLab CI pipeline and offline plan stub",
@@ -345,10 +445,10 @@
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
     },
     {
-      "id": "observability-prometheus-metrics-sandbox",
+      "id": "azure-devops-pipeline-sandbox",
       "kind": "composition",
-      "name": "Prometheus PromQL metrics snapshot",
-      "summary": "Normalize mint.observability-prometheus-snapshot/v0 from offline PromQL fixtures via ObservabilityPrometheusAdapter. Sandbox uses embedded vector data; live mode queries PROMETHEUS_URL when INTEGRATIONS_PROMETHEUS_MODE=live.",
+      "name": "Azure DevOps pipeline and offline plan stub",
+      "summary": "Parse azure-pipelines.yml or build definition JSON from mint.azure-devops-snapshot/v0 fixtures, plan lint/test stage alignment, and trigger the in-repo Azure DevOps API sandbox. Live mode uses AZURE_DEVOPS_TOKEN against dev.azure.com.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
@@ -361,37 +461,45 @@
         "mint"
       ],
       "categories": [
-        "observability",
+        "source-control",
+        "ci-cd",
         "platform-composition"
       ],
       "technologies": [
-        "prometheus",
+        "azure-devops",
+        "azure-pipelines",
         "http"
       ],
       "capabilities": [
-        "observability.metrics.query"
+        "repo.pipeline.trigger",
+        "repo.azure.plan"
       ],
       "evidence": [
         {
           "kind": "command",
-          "label": "Run Prometheus adapter sandbox demo",
-          "ref": "make prometheus-adapter-demo"
+          "label": "Run Azure DevOps adapter sandbox demo",
+          "ref": "make azure-devops-adapter-demo"
         },
         {
           "kind": "artifact",
-          "label": "Offline PromQL fixture",
-          "ref": "sandbox/fixtures/prometheus-promql-fixture.v0.json"
+          "label": "Offline azure-pipelines snapshot fixture",
+          "ref": "sandbox/fixtures/azure-devops-snapshot.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Azure DevOps pipeline run API response shape fixture",
+          "ref": "sandbox/fixtures/azure-devops-run-response.v0.json"
         },
         {
           "kind": "script",
           "label": "Adapter demo driver",
-          "ref": "sandbox/run_prometheus_adapter.py"
+          "ref": "sandbox/run_azure_devops_adapter.py"
         }
       ],
       "docs": [
         {
           "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-prometheus.v0.yaml"
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/azure-devops-pipeline.v0.yaml"
         }
       ],
       "install": [
@@ -403,10 +511,10 @@
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
     },
     {
-      "id": "economics-opencost-allocation-sandbox",
+      "id": "infra-pulumi-stack-export-sandbox",
       "kind": "composition",
-      "name": "OpenCost allocation to Toll FOCUS lines",
-      "summary": "Normalize OpenCost /allocation JSON into opsdevcode.opencost-allocation-normalized/v0 with Toll FOCUS-shaped focusLines via OpenCostAllocationAdapter. Sandbox uses offline fixtures; live mode queries OPENCOST_BASE_URL when INTEGRATIONS_OPENCOST_MODE=live.",
+      "name": "Pulumi stack export inventory snapshot",
+      "summary": "Normalize mint.pulumi-inventory-snapshot/v0 (inventory.v1-shaped) from offline Pulumi stack export fixtures via PulumiStackAdapter. Sandbox is the default; live mode reads PULUMI_STACK_EXPORT_PATH when INTEGRATIONS_PULUMI_MODE=live.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
@@ -416,45 +524,46 @@
       "verification": "sandbox-reproduced",
       "visibility": "public",
       "products": [
-        "toll"
+        "overpass",
+        "mint"
       ],
       "categories": [
-        "finops",
+        "iac",
+        "inventory",
         "platform-composition"
       ],
       "technologies": [
-        "opencost",
-        "kubernetes",
-        "http"
+        "pulumi",
+        "aws"
       ],
       "capabilities": [
-        "economics.cost.allocation"
+        "infrastructure.inventory"
       ],
       "evidence": [
         {
           "kind": "command",
-          "label": "Run OpenCost adapter sandbox demo",
-          "ref": "make opencost-adapter-demo"
+          "label": "Run Pulumi stack adapter sandbox demo",
+          "ref": "make pulumi-adapter-demo"
         },
         {
           "kind": "artifact",
-          "label": "OpenCost allocation sandbox fixture",
-          "ref": "sandbox/fixtures/opencost-allocation-sandbox.v0.json"
+          "label": "Offline Pulumi stack export fixture",
+          "ref": "sandbox/fixtures/pulumi-stack-export-fixture.v0.json"
         },
         {
           "kind": "script",
           "label": "Adapter demo driver",
-          "ref": "sandbox/run_opencost_adapter.py"
+          "ref": "sandbox/run_pulumi_adapter.py"
         }
       ],
       "docs": [
         {
           "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/economics-opencost-allocation.v0.yaml"
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/infra-pulumi-stack-export.v0.yaml"
         },
         {
-          "label": "Toll product briefing",
-          "url": "https://opsdevco.de/products/toll"
+          "label": "Overpass product briefing",
+          "url": "https://opsdevco.de/products/overpass"
         }
       ],
       "install": [

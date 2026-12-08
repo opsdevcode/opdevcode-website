@@ -3,15 +3,82 @@
   "version": "v0",
   "mintRegistryPin": {
     "repository": "opsdevcode/mint-registry",
-    "tag": "v0.4.0-alpha.0"
+    "tag": "v0.3.0-alpha.0"
   },
   "generatedFrom": {
     "portfolioSchema": "opsdevcode.integration-portfolio/v0",
     "portfolioFixture": "catalog/fixtures/integration-portfolio.v0.json",
     "recordsSchema": "mint.catalog-records/v0",
-    "recordsFixture": "catalog/fixtures/mint-registry-records-v0.4.0-alpha.0.json"
+    "recordsFixture": "catalog/fixtures/mint-registry-records-v0.3.0-alpha.0.json"
   },
   "entries": [
+    {
+      "id": "azure-devops-pipeline-sandbox",
+      "kind": "composition",
+      "name": "Azure DevOps pipeline and offline plan stub",
+      "summary": "Parse azure-pipelines.yml or build definition JSON from mint.azure-devops-snapshot/v0 fixtures, plan lint/test stage alignment, and trigger the in-repo Azure DevOps API sandbox. Live mode uses AZURE_DEVOPS_TOKEN against dev.azure.com.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "source-control",
+        "ci-cd",
+        "platform-composition"
+      ],
+      "technologies": [
+        "azure-devops",
+        "azure-pipelines",
+        "http"
+      ],
+      "capabilities": [
+        "repo.pipeline.trigger",
+        "repo.azure.plan"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Azure DevOps adapter sandbox demo",
+          "ref": "make azure-devops-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline azure-pipelines snapshot fixture",
+          "ref": "sandbox/fixtures/azure-devops-snapshot.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Azure DevOps pipeline run API response shape fixture",
+          "ref": "sandbox/fixtures/azure-devops-run-response.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_azure_devops_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/azure-devops-pipeline.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
     {
       "id": "economics-opencost-allocation-sandbox",
       "kind": "composition",
@@ -144,82 +211,69 @@
       "verification_status": "reproducible"
     },
     {
-      "id": "infra-terraform-plan",
-      "mintIdentity": "infra.terraform.plan",
-      "kind": "mint",
-      "name": "plan (infra.terraform.plan)",
-      "summary": "Plan-only Terraform workspace changes from supplied plan snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Execute is refused.",
+      "id": "infra-pulumi-stack-export-sandbox",
+      "kind": "composition",
+      "name": "Pulumi stack export inventory snapshot",
+      "summary": "Normalize mint.pulumi-inventory-snapshot/v0 (inventory.v1-shaped) from offline Pulumi stack export fixtures via PulumiStackAdapter. Sandbox is the default; live mode reads PULUMI_STACK_EXPORT_PATH when INTEGRATIONS_PULUMI_MODE=live.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
         "url": "https://opsdevco.de/about"
       },
-      "maturity": "preview",
-      "verification": "conformance-tested",
-      "verification_status": "referenced",
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
       "visibility": "public",
       "products": [
-        "mint",
-        "repave"
+        "overpass",
+        "mint"
       ],
       "categories": [
-        "iac-governance",
-        "iac"
+        "iac",
+        "inventory",
+        "platform-composition"
       ],
       "technologies": [
-        "terraform",
-        "gitlab",
-        "http"
+        "pulumi",
+        "aws"
       ],
       "capabilities": [
-        "infrastructure.plan"
+        "infrastructure.inventory"
       ],
-      "executionSupport": "fake",
-      "phases": [
-        "describe",
-        "evidence",
-        "observe",
-        "plan",
-        "validate",
-        "verify"
-      ],
-      "targetKinds": [
-        "infra.terraform.workspace"
-      ],
-      "version": "0.1.0",
       "evidence": [
         {
-          "kind": "artifact",
-          "label": "Manifest digest (mint-registry pin)",
-          "ref": "sha256:d7b4bebfa151f9ecc0f0e0922ebcd203f6d5dbfb6f3a51e5b0cf45af67f11bc1"
+          "kind": "command",
+          "label": "Run Pulumi stack adapter sandbox demo",
+          "ref": "make pulumi-adapter-demo"
         },
         {
           "kind": "artifact",
-          "label": "Release wheel digest (mint-registry pin)",
-          "ref": "sha256:afa65559e8e5008661a510356d826c0f075091838c6692319aecc14d29d28d24"
+          "label": "Offline Pulumi stack export fixture",
+          "ref": "sandbox/fixtures/pulumi-stack-export-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_pulumi_adapter.py"
         }
       ],
       "docs": [
         {
-          "label": "GitHub Release wheel",
-          "url": "https://github.com/opsdevcode/mint-integration-terraform/releases/tag/v0.1.0-alpha.1"
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/infra-pulumi-stack-export.v0.yaml"
         },
         {
-          "label": "Integration Protocol v0 (language reference)",
-          "url": "https://github.com/opsdevcode/specmint-language/blob/main/specification/mint/v0/integration-protocol.md"
+          "label": "Overpass product briefing",
+          "url": "https://opsdevco.de/products/overpass"
         }
       ],
       "install": [
         {
-          "label": "Pin via mint integrations update --registry",
-          "url": "https://opsdevco.de/products/mint/integration-authors"
-        },
-        {
-          "label": "Source repository (opsdevcode/mint-integration-terraform)",
-          "url": "https://github.com/opsdevcode/mint-integration-terraform"
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
         }
       ],
-      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
     },
     {
       "id": "local-sandbox-ensure-marker",
@@ -359,82 +413,6 @@
       "verification_status": "reproducible"
     },
     {
-      "id": "observability-otel-query",
-      "mintIdentity": "observability.otel.query",
-      "kind": "mint",
-      "name": "query (observability.otel.query)",
-      "summary": "Plan-only OTel metrics query from supplied endpoint snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Conformance evidence: specmint-language PR #63 community fixture (reference_server digest sha256:feab6fd720e34ae8d35d5e25b143c71327ed549b72ab179d0dfabaddeae283a4). Execute is refused.",
-      "classification": "official",
-      "maintainer": {
-        "name": "OpsDevCode",
-        "url": "https://opsdevco.de/about"
-      },
-      "maturity": "preview",
-      "verification": "conformance-tested",
-      "verification_status": "referenced",
-      "visibility": "public",
-      "products": [
-        "mint"
-      ],
-      "categories": [
-        "observability"
-      ],
-      "technologies": [
-        "opentelemetry",
-        "prometheus",
-        "http"
-      ],
-      "capabilities": [
-        "observability.metrics.query"
-      ],
-      "executionSupport": "fake",
-      "phases": [
-        "describe",
-        "evidence",
-        "observe",
-        "plan",
-        "validate",
-        "verify"
-      ],
-      "targetKinds": [
-        "observability.otel.endpoint"
-      ],
-      "version": "0.1.0",
-      "evidence": [
-        {
-          "kind": "artifact",
-          "label": "Manifest digest (mint-registry pin)",
-          "ref": "sha256:fc8138ac3265d9e292bee87bc366d673e30eb065c0cd8165faeecc03912a0a05"
-        },
-        {
-          "kind": "artifact",
-          "label": "Release wheel digest (mint-registry pin)",
-          "ref": "sha256:6801f124e3d14c184af75fa1f8f61b9e4f5567deaf98f53309f1f13cd5a5b861"
-        }
-      ],
-      "docs": [
-        {
-          "label": "GitHub Release wheel",
-          "url": "https://github.com/opsdevcode/mint-integration-observability-otel/releases/tag/v0.1.0-alpha.1"
-        },
-        {
-          "label": "Integration Protocol v0 (language reference)",
-          "url": "https://github.com/opsdevcode/specmint-language/blob/main/specification/mint/v0/integration-protocol.md"
-        }
-      ],
-      "install": [
-        {
-          "label": "Pin via mint integrations update --registry",
-          "url": "https://opsdevco.de/products/mint/integration-authors"
-        },
-        {
-          "label": "Source repository (opsdevcode/mint-integration-observability-otel)",
-          "url": "https://github.com/opsdevcode/mint-integration-observability-otel"
-        }
-      ],
-      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
-    },
-    {
       "id": "observability-prometheus-metrics-sandbox",
       "kind": "composition",
       "name": "Prometheus PromQL metrics snapshot",
@@ -497,7 +475,7 @@
       "id": "overpass-toll-inventory-spend-compose",
       "kind": "composition",
       "name": "Overpass inventory with Toll spend attribution",
-      "summary": "Correlate Overpass canonical_address and resource_id lines with Toll focus-normalized economics.spend.attribute for the same sandbox tenant. Optional Dispatch routing evidence (INTEGRATIONS_COMPOSE_DISPATCH) adds authorizationBoundaries and routingEvidenceDigest. Products remain independently deployable.",
+      "summary": "Wave 5 cross-product composition: Overpass inventory plus graph and impact digests, Toll spend.attribute and spend.compare, optional Dispatch routing and execution.plan fixtures. INTEGRATIONS_COMPOSE_MODE=sandbox uses in-repo simulated HTTP; live mode uses OVERPASS_BASE_URL, TOLL_BASE_URL, and DISPATCH_BASE_URL. Product revision pins travel via OVERPASS_PRODUCT_REVISION, TOLL_PRODUCT_REVISION, and DISPATCH_PRODUCT_REVISION.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
@@ -517,15 +495,18 @@
         "finops"
       ],
       "technologies": [
-        "focus",
         "http",
-        "opencost",
-        "rest"
+        "rest",
+        "focus"
       ],
       "capabilities": [
         "capability.discovery",
+        "execution.plan",
+        "infrastructure.graph",
+        "infrastructure.impact",
         "infrastructure.inventory",
-        "economics.spend.attribute"
+        "economics.spend.attribute",
+        "economics.spend.compare"
       ],
       "evidence": [
         {
@@ -557,6 +538,21 @@
           "kind": "script",
           "label": "Composition driver",
           "ref": "sandbox/compose_overpass_toll.py"
+        },
+        {
+          "kind": "command",
+          "label": "Wave 5 graph, spend compare, and execution plan digests",
+          "ref": "make sandbox-compose-wave5"
+        },
+        {
+          "kind": "artifact",
+          "label": "Toll spend.compare fixture for vpc-sandbox",
+          "ref": "sandbox/fixtures/toll-spend-compare-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Dispatch execution.plan fixture",
+          "ref": "sandbox/fixtures/dispatch-execution-plan-sandbox.v0.json"
         }
       ],
       "docs": [
@@ -668,7 +664,6 @@
       ],
       "technologies": [
         "github",
-        "gitlab",
         "mint",
         "python"
       ],
