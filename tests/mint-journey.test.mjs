@@ -54,7 +54,13 @@ describe('mint sales and adoption journey', () => {
     assert.match(authors, /No live AWS, Azure, GCP/)
     assert.match(authors, /does not duplicate registry/)
     assert.match(start, /\/labs\/mint/)
-    assert.doesNotMatch(start, /mint\.opsdevco\.de/)
+    assert.match(start, /MINT_DOCS_URL/)
+  })
+
+  it('points Mint docs at the canonical language host', () => {
+    const site = read('lib/site.ts')
+    assert.match(site, /MINT_LANGUAGE_DOCS_URL = 'https:\/\/mint\.opsdevco\.de'/)
+    assert.match(site, /MINT_DOCS_URL = MINT_LANGUAGE_DOCS_URL/)
   })
 
   it('does not advertise https://mint.opsdevco.de as a product host', () => {

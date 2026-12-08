@@ -38,14 +38,12 @@ export const MINT_LANGUAGE_URL = 'https://github.com/opsdevcode/specmint-languag
 export const MINT_REGISTRY_URL = 'https://github.com/opsdevcode/mint-registry'
 export const MINT_REGISTRY_RELEASE_URL = `${MINT_REGISTRY_URL}/releases/tag/${MINT_REGISTRY_TAG}`
 export const SPECMINT_PLATFORM_URL = 'https://github.com/opsdevcode/specmint-platform'
-/**
- * Company Mint briefing. Do not advertise https://mint.opsdevco.de — that host
- * currently presents a TLS name mismatch. Public Mint stays on this site.
- */
+/** Canonical Mint language docs (public preview). Not a product door in PRODUCT_URLS. */
+export const MINT_LANGUAGE_DOCS_URL = 'https://mint.opsdevco.de'
 export const MINT_SITE_URL = '/products/mint'
 export const MINT_LAB_HREF = '/labs/mint'
 export const MINT_ISSUES_URL = `${MINT_LANGUAGE_URL}/issues`
-export const MINT_DOCS_URL = MINT_SITE_URL
+export const MINT_DOCS_URL = MINT_LANGUAGE_DOCS_URL
 export const MINT_QUICKSTART_URL = '/products/mint/get-started'
 export const MINT_COMMUNITY_URL = MINT_ISSUES_URL
 export const MINT_REFERENCE_URL = MINT_LANGUAGE_URL

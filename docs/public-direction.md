@@ -22,7 +22,7 @@ No family is verified public or GA. The public `/direction` page names Mint, Rep
 
 ## Mint and SpecMint
 
-Only [`PUBLIC_MINT_SPECMINT_ALLOWLIST`](../lib/public-direction.ts) may mention those names on `/direction` and `/updates`. Mint compiles without SpecMint. Hosted SpecMint is not a customer SKU. Do not advertise `https://mint.opsdevco.de`. Mint availability stays at `proof` (Alpha / Developer Preview) unless the founder raises it.
+Only [`PUBLIC_MINT_SPECMINT_ALLOWLIST`](../lib/public-direction.ts) may mention those names on `/direction` and `/updates`. Mint compiles without SpecMint. Hosted SpecMint is not a customer SKU. Mint language docs may link via `MINT_LANGUAGE_DOCS_URL` (`https://mint.opsdevco.de`); do not treat that host as a product door in `PRODUCT_URLS`. Mint availability stays at `proof` (Alpha / Developer Preview) unless the founder raises it.
 
 ## Leakage
 
