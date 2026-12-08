@@ -61,6 +61,10 @@
   to = "/services"
   status = 301
 [[redirects]]
+  from = "/contact"
+  to = "/evaluate"
+  status = 301
+[[redirects]]
   from = "/tools.html"
   to = "/products"
   status = 301
