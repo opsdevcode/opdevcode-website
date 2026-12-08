@@ -1,0 +1,36 @@
+{
+  "schema": "opsdevcode.wave5-axe-results/v1",
+  "lane": "7D",
+  "wave": 5,
+  "last_run": "2026-12-08T18:55:00Z",
+  "runner": "production-acceptance/run-nine-route-axe.mjs",
+  "matrix": "production-acceptance/verification-matrix.json",
+  "host_focus": "https://opsdevco.de",
+  "integration_routes": [
+    {
+      "id": "company-integrations",
+      "url": "https://opsdevco.de/integrations",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "id": "company-integrations-develop",
+      "url": "https://opsdevco.de/integrations/develop",
+      "violations": 0,
+      "ids": []
+    },
+    {
+      "id": "company-integration-detail-local-sandbox",
+      "url": "https://opsdevco.de/integrations/local-sandbox-ensure-marker",
+      "violations": 0,
+      "ids": []
+    }
+  ],
+  "full_scan": {
+    "scanned": 12,
+    "violationRules": 0,
+    "exit_code": 0,
+    "report": "production-acceptance/reports/production-axe-nine-routes.json"
+  },
+  "note": "Wave 5 Lane 7D production desktop WCAG2A/AA axe after catalog fixture refresh. Automated axe is necessary but not sufficient for accessibility — keyboard paths, focus order, and screen-reader copy still need manual review."
+}

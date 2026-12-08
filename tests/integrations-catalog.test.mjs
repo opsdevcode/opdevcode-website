@@ -15,17 +15,23 @@ describe('integration catalog (Track 7D)', () => {
   it('ships machine-readable catalog data and portfolio source', () => {
     const bundle = JSON.parse(read('data/integration-catalog.v0.json'))
     assert.equal(bundle.schema, 'opsdevcode.integration-catalog/v0')
-    assert.ok(bundle.entries.length >= 3)
+    assert.ok(bundle.entries.length >= 10)
     const ids = new Set(bundle.entries.map((entry) => entry.id))
     assert.ok(ids.has('local-sandbox-ensure-marker'))
     assert.ok(ids.has('repo-github-plan'))
+    assert.ok(ids.has('infra-terraform-plan'))
+    assert.ok(ids.has('observability-otel-query'))
     assert.ok(ids.has('repave-overpass-sandbox-compose'))
     assert.ok(ids.has('overpass-toll-inventory-spend-compose'))
+    assert.ok(ids.has('observability-prometheus-metrics-sandbox'))
+    assert.ok(ids.has('gitlab-ci-pipeline-sandbox'))
+    assert.ok(ids.has('economics-opencost-allocation-sandbox'))
     assert.equal(existsSync(join(root, 'catalog/fixtures/integration-portfolio.v0.json')), true)
     assert.equal(
-      existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.3.0-alpha.0.json')),
+      existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.4.0-alpha.0.json')),
       true
     )
+    assert.equal(bundle.mintRegistryPin.tag, 'v0.4.0-alpha.0')
   })
 
   it('publishes searchable directory routes and primary nav link', () => {
