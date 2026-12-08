@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { BrandMark } from '@/components/BrandMark'
+import ProductsMenu from '@/components/ProductsMenu'
 import { CALENDLY_URL } from '@/lib/site'
 
 const navItems = [
-  { href: '/products', label: 'Products', match: '/products' },
   { href: '/integrations', label: 'Integrations', match: '/integrations' },
   { href: '/labs', label: 'Labs', match: '/labs' },
   { href: '/evaluate', label: 'Evaluate', match: '/evaluate' },
@@ -62,6 +62,7 @@ export default function Header() {
             {open ? 'Close' : 'Menu'}
           </button>
           <nav id="site-nav" className={open ? 'is-open' : undefined} aria-label="Primary">
+            <ProductsMenu onNavigate={() => setOpen(false)} />
             {navItems.map((item) =>
               item.external ? (
                 <a

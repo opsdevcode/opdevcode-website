@@ -87,7 +87,7 @@ export const products: Product[] = [
     maturityNote:
       'Alpha / Developer Preview. The language CLI is installable and compiles offline without SpecMint or a domain runtime. There is no mint apply and no default live provider execution. Compilation is deterministic and fail-closed. Not production-ready. Hosted SpecMint stays private.',
     href: '/products/mint',
-    publicUrl: '/products/mint',
+    publicUrl: productSiteHref('mint'),
     ctaLabel: 'Get started',
     nextStepLabel: 'Get started',
     ctaHref: MINT_GET_STARTED_HREF,
@@ -308,10 +308,10 @@ export const products: Product[] = [
     maturityNote:
       'Emerging / Research Preview. The public lab is a deterministic fixture. Model execution is unverified. Not a coding assistant and not generally available.',
     href: '/products/lantern',
-    publicUrl: 'https://lantern.opsdevco.de',
+    publicUrl: productSiteHref('lantern'),
     ctaLabel: 'Open Lantern',
     nextStepLabel: 'Open Lantern',
-    ctaHref: 'https://lantern.opsdevco.de',
+    ctaHref: productSiteHref('lantern'),
   },
 ]
 

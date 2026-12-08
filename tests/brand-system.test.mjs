@@ -90,7 +90,7 @@ describe('governed-section brand system', () => {
   it('renders product chrome from official mark files', () => {
     const mark = readFileSync(join(root, 'components/BrandMark.tsx'), 'utf8')
     const site = readFileSync(join(root, 'lib/site.ts'), 'utf8')
-    const footer = readFileSync(join(root, 'components/Footer.tsx'), 'utf8')
+    const footer = readFileSync(join(root, 'components/EcosystemFooterLinks.tsx'), 'utf8')
     const productsPage = readFileSync(join(root, 'src/app/products/page.tsx'), 'utf8')
     assert.match(site, /mint: '\/brand\/mark-mint\.svg'/)
     assert.match(site, /repave: '\/brand\/mark-repave\.svg'/)
