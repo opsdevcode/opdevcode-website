@@ -15,4 +15,9 @@ export const VERIFY_LINE = 'Verify the result.'
 export const COMPANY_NAME = 'OpsDevCode'
 export const PLATFORM_NAME = 'OpsDevCode Platform'
 
+/** Strategic direction (RES-004). Not a claim that unreleased capability is available. */
+export const INTELLIGENCE_DIRECTION_1 = 'Centralized intelligence. Decentralized authority.'
+export const INTELLIGENCE_DIRECTION_2 =
+  'Intelligence available everywhere, required nowhere.'
+
 /** Commercial packaging is deferred. Do not publish Team or Growth as plans. */
