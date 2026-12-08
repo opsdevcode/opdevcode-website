@@ -25,6 +25,7 @@ function matchesQuery(entry: IntegrationCatalogEntry, query: string): boolean {
     entry.maturity,
     entry.verification,
     entry.verification_status,
+    entry.productNative ? 'product native' : '',
     ...entry.products,
     ...entry.categories,
     ...entry.technologies,

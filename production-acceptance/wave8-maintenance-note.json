@@ -1,0 +1,7 @@
+{
+  "schema": "opsdevcode.wave8-maintenance-note/v1",
+  "lane": "8A",
+  "capturedAt": "2026-12-08",
+  "action": "skip",
+  "reason": "npm test, catalog:check, and integrations pytest on main showed no reproducible defect requiring a dedicated fix in this wave; portfolio evidence kind doc corrected to artifact in integrations catalog."
+}

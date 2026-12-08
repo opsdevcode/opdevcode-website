@@ -34,6 +34,8 @@ export type IntegrationCatalogEntry = {
   maturity: IntegrationMaturity
   verification: IntegrationVerification
   verification_status: IntegrationVerificationStatus
+  /** Composition calls a product-native API on an OpsDevCode product host. */
+  productNative?: boolean
   visibility: 'public'
   evidence?: IntegrationEvidenceRef[]
   products: IntegrationProduct[]

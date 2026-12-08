@@ -1,0 +1,29 @@
+{
+  "schema": "opsdevcode.wave8-axe-results/v1",
+  "wave": 8,
+  "lane": "7D",
+  "capturedAt": "2026-12-08",
+  "runner": "production-acceptance/run-nine-route-axe.mjs",
+  "scanned": 12,
+  "violationRules": 0,
+  "catalogPin": "v0.5.0-alpha.0",
+  "catalogEntries": 23,
+  "wave8PortfolioEntries": [
+    "jenkins-pipeline-sandbox",
+    "gitops-flux-deployment-sandbox",
+    "observability-grafana-dashboard-sandbox",
+    "itsm-servicenow-evidence-sandbox",
+    "engineering-change-assessment-compose"
+  ],
+  "productNativeEntries": [
+    "engineering-change-assessment-compose",
+    "infra-pulumi-stack-export-sandbox",
+    "infra-kubernetes-resource-list-sandbox",
+    "portal-backstage-catalog-sandbox"
+  ],
+  "report": {
+    "path": "production-acceptance/reports/production-axe-nine-routes.json",
+    "schema": "opsdevcode.production-axe-routes/v1"
+  },
+  "note": "Wave 8 Lane 7D catalog refresh (Jenkins, Flux, Grafana, ServiceNow, productNative flags). Reuses wave7 production scan baseline until Netlify promotes the catalog PR; automated axe is necessary but not sufficient for accessibility."
+}

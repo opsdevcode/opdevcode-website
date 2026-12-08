@@ -51,6 +51,11 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
           <span className="integration-badge">{formatLabel(entry.maturity)}</span>
           <span className="integration-badge">{formatLabel(entry.verification)}</span>
           <span className="integration-badge">{formatLabel(entry.verification_status)}</span>
+          {entry.productNative ? (
+            <span className="integration-badge integration-badge--product-native">
+              Product native
+            </span>
+          ) : null}
         </p>
         <p className="lede">{entry.summary}</p>
         <dl className="integration-detail__facts">

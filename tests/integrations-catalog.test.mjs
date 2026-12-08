@@ -11,7 +11,7 @@ function read(rel) {
   return readFileSync(join(root, rel), 'utf8')
 }
 
-describe('integration catalog (Track 7D)', () => {
+describe('integration catalog (Track 7D / wave 8)', () => {
   it('ships machine-readable catalog data and portfolio source', () => {
     const bundle = JSON.parse(read('data/integration-catalog.v0.json'))
     assert.equal(bundle.schema, 'opsdevcode.integration-catalog/v0')
@@ -31,6 +31,14 @@ describe('integration catalog (Track 7D)', () => {
     assert.ok(ids.has('gitops-argocd-application-sandbox'))
     assert.ok(ids.has('portal-backstage-catalog-sandbox'))
     assert.ok(ids.has('repo-gitlab-plan'))
+    assert.ok(ids.has('jenkins-pipeline-sandbox'))
+    assert.ok(ids.has('gitops-flux-deployment-sandbox'))
+    assert.ok(ids.has('observability-grafana-dashboard-sandbox'))
+    assert.ok(ids.has('itsm-servicenow-evidence-sandbox'))
+    const changeAssessment = bundle.entries.find(
+      (entry) => entry.id === 'engineering-change-assessment-compose'
+    )
+    assert.equal(changeAssessment.productNative, true)
     assert.equal(existsSync(join(root, 'catalog/fixtures/integration-portfolio.v0.json')), true)
     assert.equal(
       existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.5.0-alpha.0.json')),
