@@ -11,7 +11,12 @@ const mintLanguage = {
 }
 
 const domains = [
-  { slug: 'repave' as const, name: 'Repave', domain: 'Software state', href: PRODUCT_URLS.repave },
+  {
+    slug: 'repave' as const,
+    name: 'Repave',
+    domain: 'Governed software delivery',
+    href: PRODUCT_URLS.repave,
+  },
   {
     slug: 'overpass' as const,
     name: 'Overpass',
@@ -58,8 +63,8 @@ function HeroCut() {
     <svg className="sysmap-section sysmap-field--desktop" viewBox="0 0 640 400" aria-hidden="true">
       <title>Partial section cut</title>
       <desc>
-        Software state and governed intent meet an ink policy gate. The gate is a plane, not a
-        product domain.
+        Governed software delivery and governed intent meet an ink policy gate. The gate is a
+        plane, not a product domain.
       </desc>
       <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.35">
         <path d="M48 28 H592 V372" />
@@ -277,7 +282,7 @@ function HeroMobile() {
   return (
     <ol className="sysmap-stack sysmap-field--mobile">
       <li className="sysmap-stack-item sysmap-stack-item--repave">
-        <p className="sysmap-kicker">Software state</p>
+        <p className="sysmap-kicker">Governed software delivery</p>
         <p>Repave reads the approved and observed repository cut.</p>
       </li>
       <li className="sysmap-stack-item sysmap-stack-item--dispatch">
@@ -478,9 +483,9 @@ function ContextMobile() {
 }
 
 const captions: Record<SystemMapVariant, string> = {
-  hero: 'Conceptual diagram. A partial section cut through the OpsDevCode engineering system. Software state and governed intent meet an ink policy gate. The gate is a plane, not a product domain. The frame is incomplete because this is not the whole drawing.',
+  hero: 'Conceptual diagram. A partial section cut through the OpsDevCode engineering system. Governed software delivery and governed intent meet an ink policy gate. The gate is a plane, not a product domain. The frame is incomplete because this is not the whole drawing.',
   family:
-    'Conceptual diagram. Mint is the language and compiles offline. Repave owns software state, Overpass owns infrastructure state, Toll owns economic state, and Dispatch owns governed intent. Neutral rules are context. Product-colored planes are authority. This is not a runtime hierarchy, not a required sequence, and Dispatch does not own the other domains.',
+    'Conceptual diagram. Mint is the language and compiles offline. Repave owns governed software delivery, Overpass owns infrastructure state, Toll owns economic state, and Dispatch owns governed intent. Neutral rules are context. Product-colored planes are authority. This is not a runtime hierarchy, not a required sequence, and Dispatch does not own the other domains.',
   policy:
     'Conceptual diagram. Policy is a cross-cutting decision boundary drawn in ink. Intent and context meet evaluation. Allowed work continues into a domain change; refused work stops. Policy is not a fifth product and does not receive a product accent.',
   context:

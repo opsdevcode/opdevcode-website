@@ -93,7 +93,7 @@ const structuredData = {
       name: 'Repave',
       applicationCategory: 'DeveloperApplication',
       url: REPAVE_URL,
-      description: 'Governed software state.',
+      description: 'Governed software delivery.',
     },
     {
       '@type': 'SoftwareApplication',
@@ -129,7 +129,7 @@ const structuredData = {
 
 const portfolioCopy: Record<ProductSlug, { title: string }> = {
   mint: { title: 'Governed automation language.' },
-  repave: { title: 'Governed software state.' },
+  repave: { title: 'Governed software delivery.' },
   overpass: { title: 'Infrastructure state and relationships.' },
   toll: { title: 'Engineering economics.' },
   dispatch: { title: 'Governed intent and action.' },
@@ -138,7 +138,7 @@ const portfolioCopy: Record<ProductSlug, { title: string }> = {
 
 const whyProducts: { name: string; job: string }[] = [
   { name: 'Mint', job: 'Governed automation language.' },
-  { name: 'Repave', job: 'Software and repository state.' },
+  { name: 'Repave', job: 'Governed software delivery.' },
   { name: 'Overpass', job: 'Infrastructure state and relationships.' },
   { name: 'Toll', job: 'Engineering economics.' },
   { name: 'Dispatch', job: 'Intent and governed action.' },

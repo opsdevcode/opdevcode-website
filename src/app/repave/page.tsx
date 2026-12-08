@@ -28,7 +28,7 @@ export default function RepaveSalesPage() {
           <section className="repave-hero" id="product" aria-labelledby="repave-hero-title">
             <p className="repave-eyebrow">
               <span className="repave-eyebrow-mark" aria-hidden="true" />
-              REPAVE · GOVERNED SOFTWARE STATE
+              REPAVE · GOVERNED SOFTWARE DELIVERY
             </p>
             <div className="repave-hero-grid">
               <div className="repave-hero-copy">

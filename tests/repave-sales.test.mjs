@@ -14,7 +14,7 @@ const sitemap = readFileSync(join(root, 'src/app/sitemap.ts'), 'utf8')
 
 describe('Repave sales first screen', () => {
   it('uses exact hero copy and the lifecycle model', () => {
-    assert.match(page, /REPAVE · GOVERNED SOFTWARE STATE/)
+    assert.match(page, /REPAVE · GOVERNED SOFTWARE DELIVERY/)
     assert.match(page, /Keep repositories aligned/)
     assert.match(page, /with the way they were meant/)
     assert.match(page, /to operate\./)

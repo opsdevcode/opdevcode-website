@@ -5,6 +5,8 @@ import SystemMap from '@/components/SystemMap'
 import ConvergePair from '@/components/ConvergePair'
 import {
   GOVERN_LINE,
+  INTELLIGENCE_DIRECTION_1,
+  INTELLIGENCE_DIRECTION_2,
   OUTCOME_LINE,
   PLATFORM_NAME,
   RELEASE_PHILOSOPHY,
@@ -44,6 +46,21 @@ export default function ApproachPage() {
           Architecture explains how the modules compose. This page explains how the work is supposed
           to happen, what we will not mix, and where a reader should go next.
         </p>
+      </section>
+
+      <section className="section" id="direction" aria-labelledby="direction-heading">
+        <p className="rail-label">Direction</p>
+        <h2 id="direction-heading" className="section-title">
+          How intelligence should work in the ecosystem
+        </h2>
+        <p className="lede approach-prose">
+          Philosophy and strategic direction — not a claim that any particular model, assistant, or
+          unreleased product is available today.
+        </p>
+        <ul className="approach-refuse">
+          <li>{INTELLIGENCE_DIRECTION_1}</li>
+          <li>{INTELLIGENCE_DIRECTION_2}</li>
+        </ul>
       </section>
 
       <section className="section" id="method" aria-labelledby="method-heading">
