@@ -51,6 +51,11 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
           <span className="integration-badge">{formatLabel(entry.maturity)}</span>
           <span className="integration-badge">{formatLabel(entry.verification)}</span>
           <span className="integration-badge">{formatLabel(entry.verification_status)}</span>
+          {entry.productNative ? (
+            <span className="integration-badge integration-badge--product-native">
+              Product native
+            </span>
+          ) : null}
         </p>
         <p className="lede">{entry.summary}</p>
         <dl className="integration-detail__facts">
@@ -119,16 +124,20 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
             </ul>
           </>
         ) : null}
-        <h2>Documentation</h2>
-        <ul>
-          {entry.docs.map((link) => (
-            <li key={link.url}>
-              <a href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {entry.docs && entry.docs.length > 0 ? (
+          <>
+            <h2>Documentation</h2>
+            <ul>
+              {entry.docs.map((link) => (
+                <li key={link.url}>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         {entry.install && entry.install.length > 0 ? (
           <>
             <h2>Installation and pins</h2>

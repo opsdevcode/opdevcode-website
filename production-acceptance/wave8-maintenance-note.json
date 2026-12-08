@@ -1,0 +1,8 @@
+{
+  "schema": "opsdevcode.wave8-maintenance-note/v1",
+  "lane": "8A",
+  "capturedAt": "2026-12-08",
+  "action": "fix",
+  "fix": "Guard integration detail docs when portfolio compositions omit docs; add docs row for integration-workflow-wiring-wave7.",
+  "reason": "CI a11y production build failed prerendering /integrations/integration-workflow-wiring-wave7 (entry.docs undefined)."
+}
