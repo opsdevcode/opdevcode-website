@@ -42,7 +42,7 @@ export type IntegrationCatalogEntry = {
   categories: string[]
   technologies: string[]
   capabilities: string[]
-  docs: IntegrationLink[]
+  docs?: IntegrationLink[]
   install?: IntegrationLink[]
   developerOnboardingHref?: string
   mintIdentity?: string

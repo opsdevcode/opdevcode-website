@@ -729,6 +729,12 @@
           "ref": "sandbox/run_integration_workflow_wiring.py"
         }
       ],
+      "docs": [
+        {
+          "label": "Wave 7 integration workflow wiring",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/docs/gtm/wave7-integration-workflow-wiring.md"
+        }
+      ],
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
       "verification_status": "reproducible"
     },
