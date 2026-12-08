@@ -22,6 +22,7 @@ describe('ecosystem navigation contract', () => {
   ]
 
   it('hardcodes company, directory, and guided evaluation URLs', () => {
+    assert.match(ecosystem, /ECOSYSTEM_CONTRACT_VERSION = '2026-12-08.1'/)
     assert.match(ecosystem, /ECOSYSTEM_COMPANY_URL = SITE_URL/)
     assert.match(ecosystem, /ECOSYSTEM_PRODUCTS_DIRECTORY_URL = `\$\{SITE_URL\}\/products`/)
     assert.match(ecosystem, /ECOSYSTEM_GUIDED_EVALUATION_URL = `\$\{SITE_URL\}\/evaluate`/)

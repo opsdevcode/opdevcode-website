@@ -2,6 +2,7 @@ import type { ProductSlug } from '@/lib/products'
 import { SITE_URL } from '@/lib/site'
 
 /** Shared ecosystem navigation contract (hardcoded; no live nav service). */
+export const ECOSYSTEM_CONTRACT_VERSION = '2026-12-08.1'
 export const ECOSYSTEM_COMPANY_URL = SITE_URL
 export const ECOSYSTEM_PRODUCTS_DIRECTORY_URL = `${SITE_URL}/products`
 export const ECOSYSTEM_GUIDED_EVALUATION_URL = `${SITE_URL}/evaluate`
