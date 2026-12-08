@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,6 +40,23 @@ describe('integration catalog (Track 7D)', () => {
     assert.match(sitemap, /\/integrations\/develop/)
     const journey = read('lib/mint-journey.ts')
     assert.match(journey, /MINT_INTEGRATIONS_HREF = '\/integrations'/)
+  })
+
+  it('lists integrations routes in production verification-matrix.json', () => {
+    const matrix = JSON.parse(read('production-acceptance/verification-matrix.json'))
+    assert.equal(matrix.schema, 'opsdevcode.production-axe-routes/v1')
+    const urls = new Set((matrix.cases || []).map((row) => row.url))
+    assert.ok(urls.has('https://opsdevco.de/integrations'))
+    assert.ok(urls.has('https://opsdevco.de/integrations/develop'))
+    assert.ok(urls.has('https://opsdevco.de/integrations/local-sandbox-ensure-marker'))
+  })
+
+  it('catalog:check passes with pinned mint-records fixture', () => {
+    const result = spawnSync(process.execPath, ['scripts/check-integration-catalog.mjs'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+    assert.equal(result.status, 0, result.stderr || result.stdout || 'catalog:check failed')
   })
 
   it('does not claim hosted registry or latest alias on integrations hub', () => {

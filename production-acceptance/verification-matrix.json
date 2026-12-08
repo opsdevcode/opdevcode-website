@@ -1,0 +1,68 @@
+{
+  "schema": "opsdevcode.production-axe-routes/v1",
+  "surface": "marketing-production",
+  "detailCatalogEntryId": "local-sandbox-ensure-marker",
+  "cases": [
+    {
+      "id": "company-home",
+      "url": "https://opsdevco.de/",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "company-mint",
+      "url": "https://opsdevco.de/products/mint",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "company-architecture",
+      "url": "https://opsdevco.de/architecture",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "company-integrations",
+      "url": "https://opsdevco.de/integrations",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "company-integrations-develop",
+      "url": "https://opsdevco.de/integrations/develop",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "company-integration-detail-local-sandbox",
+      "url": "https://opsdevco.de/integrations/local-sandbox-ensure-marker",
+      "verificationClass": "production-axe",
+      "catalogEntryId": "local-sandbox-ensure-marker"
+    },
+    {
+      "id": "lantern-home",
+      "url": "https://lantern.opsdevco.de/",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "lantern-technology",
+      "url": "https://lantern.opsdevco.de/technology",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "repave-home",
+      "url": "https://repave.opsdevco.de/",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "overpass-home",
+      "url": "https://overpass.opsdevco.de/",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "toll-home",
+      "url": "https://toll.opsdevco.de/",
+      "verificationClass": "production-axe"
+    },
+    {
+      "id": "dispatch-home",
+      "url": "https://dispatch.opsdevco.de/",
+      "verificationClass": "production-axe"
+    }
+  ]
+}

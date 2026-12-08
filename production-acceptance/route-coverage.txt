@@ -1,0 +1,18 @@
+ROUTE_COVERAGE (production GET, integrations wave)
+
+VERIFIED_APPROVED_EXPERIENCE (axe matrix)
+  https://opsdevco.de/
+  https://opsdevco.de/products/mint
+  https://opsdevco.de/architecture
+  https://opsdevco.de/integrations
+  https://opsdevco.de/integrations/develop
+  https://opsdevco.de/integrations/local-sandbox-ensure-marker
+  https://lantern.opsdevco.de/
+  https://lantern.opsdevco.de/technology
+  https://repave.opsdevco.de/
+  https://overpass.opsdevco.de/
+  https://toll.opsdevco.de/
+  https://dispatch.opsdevco.de/
+
+CI_STATIC_A11Y (ui-impact-map.json)
+  Same integrations paths on built static export under a11y/run.mjs
