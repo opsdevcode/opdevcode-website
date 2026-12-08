@@ -27,10 +27,11 @@ on Netlify; those names are Route53 aliases to the cluster NLB.
 
 Mint’s public funnel is the company page `https://opsdevco.de/products/mint`
 (plus audience, get-started, and `/labs/mint`). Do **not** put Mint in
-`PRODUCT_URLS` / `PRODUCT_HOST_LIVE`. Do **not** href `https://mint.opsdevco.de`
-from this site while that host presents a TLS name mismatch. Do **not**
-200-rewrite `mint.opsdevco.de` onto this Netlify site. DNS and serving for that
-hostname are a sibling workstream, not this repo.
+`PRODUCT_URLS` / `PRODUCT_HOST_LIVE`. Language reference docs may href
+`MINT_LANGUAGE_DOCS_URL` (`https://mint.opsdevco.de`) only — not as a product
+door. Do **not** 200-rewrite `mint.opsdevco.de` onto this Netlify site. DNS and
+serving for that hostname are owned by the specmint-language deploy, not this
+repo.
 
 `repave.dev` is a permanent **308** to `https://repave.opsdevco.de` (path and
 query preserved) via ingress-nginx; the portal `CanonicalHostMiddleware` is

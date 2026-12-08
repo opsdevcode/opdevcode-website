@@ -12,6 +12,7 @@ import {
 import { pageMeta } from '@/lib/seo'
 import {
   MINT_ACTION_RELEASE_URL,
+  MINT_DOCS_URL,
   MINT_LANGUAGE_URL,
   MINT_RELEASE_URL,
   MINT_STARTER_URL,
@@ -44,6 +45,9 @@ export default function MintGetStartedPage() {
         </p>
         <p className="cta-follow">
           <Link href={MINT_HUB_HREF}>Mint briefing</Link>
+          <a href={MINT_DOCS_URL} target="_blank" rel="noopener noreferrer">
+            Language docs
+          </a>
           <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
             Language source
           </a>
