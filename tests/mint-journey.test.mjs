@@ -63,22 +63,9 @@ describe('mint sales and adoption journey', () => {
     assert.match(site, /MINT_DOCS_URL = MINT_LANGUAGE_DOCS_URL/)
   })
 
-  it('does not advertise https://mint.opsdevco.de as a product host', () => {
-    const surfaces = [
-      'lib/site.ts',
-      'lib/products.ts',
-      'src/app/products/mint/page.tsx',
-      'src/app/products/mint/get-started/page.tsx',
-      'src/app/products/mint/developers/page.tsx',
-      'src/app/products/mint/platform-teams/page.tsx',
-      'src/app/products/mint/integration-authors/page.tsx',
-      'components/labs/MintLabWorkbench.tsx',
-      'components/Footer.tsx',
-      'src/app/page.tsx',
-    ]
-    for (const rel of surfaces) {
-      assert.doesNotMatch(read(rel), /href=\{?['"`]https:\/\/mint\.opsdevco\.de/, rel)
-      assert.doesNotMatch(read(rel), /href="https:\/\/mint\.opsdevco\.de/, rel)
-    }
+  it('routes ecosystem navigation to https://mint.opsdevco.de for Mint docs', () => {
+    const ecosystem = read('lib/ecosystem.ts')
+    assert.match(ecosystem, /siteUrl: 'https:\/\/mint\.opsdevco\.de'/)
+    assert.match(read('components/ProductOverviewActions.tsx'), /ecosystemProductSiteUrl/)
   })
 })

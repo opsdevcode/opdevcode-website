@@ -14,6 +14,8 @@ import {
   SUPPORTING,
   SUPPORTING_HEADLINE,
 } from '@/lib/platform'
+import ProductSiteLink from '@/components/ProductSiteLink'
+import { ECOSYSTEM_PRODUCTS } from '@/lib/ecosystem'
 import {
   CALENDLY_URL,
   COMPANY_BANNER_SRC,
@@ -136,14 +138,14 @@ const portfolioCopy: Record<ProductSlug, { title: string }> = {
   lantern: { title: 'Engineering intelligence.' },
 }
 
-const whyProducts: { name: string; job: string }[] = [
-  { name: 'Mint', job: 'Governed automation language.' },
-  { name: 'Repave', job: 'Governed software delivery.' },
-  { name: 'Overpass', job: 'Infrastructure state and relationships.' },
-  { name: 'Toll', job: 'Engineering economics.' },
-  { name: 'Dispatch', job: 'Intent and governed action.' },
-  { name: 'Lantern', job: 'Evidence across domains. Not a coding assistant.' },
-]
+const whyProductJobs: Record<ProductSlug, string> = {
+  mint: 'Governed automation language.',
+  repave: 'Governed software delivery.',
+  overpass: 'Infrastructure state and relationships.',
+  toll: 'Engineering economics.',
+  dispatch: 'Intent and governed action.',
+  lantern: 'Evidence across domains. Not a coding assistant.',
+}
 
 export default function HomePage() {
   return (
@@ -218,10 +220,12 @@ export default function HomePage() {
             later govern. You can also start on a domain product with no Mint install.
           </p>
           <ul className="why-list">
-            {whyProducts.map((item) => (
-              <li key={item.name}>
-                <strong>{item.name}</strong>
-                <span>{item.job}</span>
+            {ECOSYSTEM_PRODUCTS.map((item) => (
+              <li key={item.slug}>
+                <ProductSiteLink href={item.siteUrl}>
+                  <strong>{item.name}</strong>
+                </ProductSiteLink>
+                <span>{whyProductJobs[item.slug]}</span>
               </li>
             ))}
           </ul>

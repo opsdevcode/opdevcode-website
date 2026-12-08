@@ -6,6 +6,7 @@ import ProductSignature from '@/components/ProductSignature'
 import MaturityMeta from '@/components/MaturityMeta'
 import MintJourneyNav from '@/components/MintJourneyNav'
 import MintSpecificationWorkbench from '@/components/products/MintSpecificationWorkbench'
+import { ProductOverviewCtas, ProductRelatedProducts } from '@/components/ProductOverviewActions'
 import { pageMeta } from '@/lib/seo'
 import { getProduct } from '@/lib/products'
 import { MINT_AUDIENCES, MINT_GET_STARTED_HREF, MINT_INTEGRATIONS_HREF } from '@/lib/mint-journey'
@@ -81,11 +82,7 @@ mint version`}</code>
                 </p>
               </div>
               <ProductSignature slug={product.slug} />
-              <p className="cta-row">
-                <Link className="btn primary" href={MINT_GET_STARTED_HREF}>
-                  Get started
-                </Link>
-              </p>
+              <ProductOverviewCtas slug="mint" />
               <p className="cta-follow">
                 <Link href="/labs/mint">Mint lab</Link>
                 <a href={MINT_LANGUAGE_URL} target="_blank" rel="noopener noreferrer">
@@ -207,12 +204,11 @@ mint version`}</code>
               Browse verified listings on{' '}
               <Link href={MINT_INTEGRATIONS_HREF}>opsdevco.de/integrations</Link> (generated from
               pinned mint-registry records and portfolio metadata). CLI discovery still uses local{' '}
-              <code>mint.catalog-records/v0</code> data:{' '}
-              <code>search</code>, <code>inspect</code>, <code>add</code>, <code>remove</code>,{' '}
-              <code>verify</code>, <code>status</code>, and <code>update</code>. Those commands bind
-              digest pins in <code>mint.lock</code>. They do not pip-install, execute, or open a
-              network path. <code>status</code> reports the {'one-shot process supervisor'} as idle
-              — no daemon.
+              <code>mint.catalog-records/v0</code> data: <code>search</code>, <code>inspect</code>,{' '}
+              <code>add</code>, <code>remove</code>, <code>verify</code>, <code>status</code>, and{' '}
+              <code>update</code>. Those commands bind digest pins in <code>mint.lock</code>. They
+              do not pip-install, execute, or open a network path. <code>status</code> reports the{' '}
+              {'one-shot process supervisor'} as idle — no daemon.
             </p>
             <p>
               Refreshing official directory records is a separate step: cache a checkout of{' '}
@@ -281,11 +277,7 @@ mint version`}</code>
             </ul>
           </div>
         </div>
-        <p className="cta-row">
-          <Link className="btn primary" href={MINT_GET_STARTED_HREF}>
-            Install Mint
-          </Link>
-        </p>
+        <ProductRelatedProducts slug="mint" />
         <p className="cta-follow">
           <a href={SPECMINT_PLATFORM_URL} target="_blank" rel="noopener noreferrer">
             SpecMint source

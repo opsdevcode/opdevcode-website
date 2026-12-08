@@ -22,7 +22,9 @@ describe('navigation destinations', () => {
 
   it('keeps primary nav on real company routes and Talk on Calendly', () => {
     const header = read('components/Header.tsx')
-    assert.match(header, /href: '\/products'/)
+    const productsMenu = read('components/ProductsMenu.tsx')
+    assert.match(productsMenu, /href="\/products"/)
+    assert.match(header, /ProductsMenu/)
     assert.match(header, /href: '\/integrations'/)
     assert.match(header, /href: '\/labs'/)
     assert.match(header, /href: '\/evaluate'/)

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import PageFrame from '@/components/PageFrame'
+import { ProductOverviewCtas, ProductRelatedProducts } from '@/components/ProductOverviewActions'
 import ProductSignature from '@/components/ProductSignature'
 import MaturityMeta from '@/components/MaturityMeta'
 import { pageMeta } from '@/lib/seo'
@@ -64,29 +64,7 @@ export default async function ProductPage({ params }: Props) {
             </dl>
           </div>
           <ProductSignature slug={product.slug} />
-          <p className="cta-row">
-            <a
-              className="btn primary"
-              href={product.ctaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {product.ctaLabel}
-            </a>
-            {product.secondaryHref ? (
-              <a
-                className="btn"
-                href={product.secondaryHref}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {product.secondaryLabel}
-              </a>
-            ) : null}
-            <Link className="btn" href="/products">
-              All products
-            </Link>
-          </p>
+          <ProductOverviewCtas slug={product.slug} />
         </header>
         <div className="product-page-grid">
           <div>
@@ -122,6 +100,7 @@ export default async function ProductPage({ params }: Props) {
             </ul>
           </div>
         </div>
+        <ProductRelatedProducts slug={product.slug} />
       </section>
     </PageFrame>
   )

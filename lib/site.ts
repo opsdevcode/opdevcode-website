@@ -6,18 +6,22 @@ export const CALENDLY_URL = 'https://calendly.com/eric-opsdevco/30min'
 export const CONTACT_EMAIL = 'eric@opsdevco.de'
 
 export const PRODUCT_URLS = {
+  mint: 'https://mint.opsdevco.de',
   repave: 'https://repave.opsdevco.de',
   overpass: 'https://overpass.opsdevco.de',
   toll: 'https://toll.opsdevco.de',
   dispatch: 'https://dispatch.opsdevco.de',
+  lantern: 'https://lantern.opsdevco.de',
 } as const
 
-/** Dedicated product hosts that currently answer GET. Dead hosts must not be linked from the company site. */
+/** Dedicated product hosts linked from ecosystem navigation. */
 export const PRODUCT_HOST_LIVE: Record<keyof typeof PRODUCT_URLS, boolean> = {
+  mint: true,
   repave: true,
   overpass: true,
   toll: true,
   dispatch: true,
+  lantern: true,
 }
 
 export function productSiteHref(slug: keyof typeof PRODUCT_URLS): string {
