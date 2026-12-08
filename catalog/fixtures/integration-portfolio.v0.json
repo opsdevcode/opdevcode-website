@@ -3,7 +3,7 @@
   "version": "v0",
   "mintRegistryPin": {
     "repository": "opsdevcode/mint-registry",
-    "tag": "v0.3.0-alpha.0"
+    "tag": "v0.4.0-alpha.0"
   },
   "mintIncludeIdentities": [
     "local.sandbox.ensure_marker",

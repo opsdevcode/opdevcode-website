@@ -3,13 +3,13 @@
   "version": "v0",
   "mintRegistryPin": {
     "repository": "opsdevcode/mint-registry",
-    "tag": "v0.3.0-alpha.0"
+    "tag": "v0.4.0-alpha.0"
   },
   "generatedFrom": {
     "portfolioSchema": "opsdevcode.integration-portfolio/v0",
     "portfolioFixture": "catalog/fixtures/integration-portfolio.v0.json",
     "recordsSchema": "mint.catalog-records/v0",
-    "recordsFixture": "catalog/fixtures/mint-registry-records-v0.3.0-alpha.0.json"
+    "recordsFixture": "catalog/fixtures/mint-registry-records-v0.4.0-alpha.0.json"
   },
   "entries": [
     {

@@ -16,7 +16,7 @@ describe('mint release references', () => {
     assert.match(release, /MINT_PYPI_VERSION = '0\.11\.1a2'/)
     assert.match(release, /MINT_LAB_GITHUB_TAG = 'v0\.8\.0-alpha\.2'/)
     assert.match(release, /MINT_LAB_PYPI_VERSION = '0\.8\.0a2'/)
-    assert.match(release, /MINT_REGISTRY_TAG = 'v0\.3\.0-alpha\.0'/)
+    assert.match(release, /MINT_REGISTRY_TAG = 'v0\.4\.0-alpha\.0'/)
     assert.match(release, /MINT_ACTION_TAG = 'v0\.2\.0-alpha\.0'/)
     assert.match(site, /MINT_ACTION_RELEASE_URL/)
     assert.match(
@@ -29,7 +29,8 @@ describe('mint release references', () => {
     assert.match(mintPage, /MINT_LAB_GITHUB_TAG/)
     assert.match(mintPage, /already-cached catalog/)
     assert.match(site, /MINT_SITE_URL = '\/products\/mint'/)
-    assert.doesNotMatch(site, /mint: 'https:\/\/mint\.opsdevco\.de'/)
+    assert.match(site, /mint: 'https:\/\/mint\.opsdevco\.de'/)
+    assert.match(site, /MINT_LANGUAGE_DOCS_URL = 'https:\/\/mint\.opsdevco\.de'/)
     assert.doesNotMatch(site, /MINT_SITE_URL = 'https:\/\/mint\.opsdevco\.de'/)
   })
 })
