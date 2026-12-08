@@ -20,7 +20,12 @@ describe('integration catalog (Track 7D)', () => {
     assert.ok(ids.has('local-sandbox-ensure-marker'))
     assert.ok(ids.has('repo-github-plan'))
     assert.ok(ids.has('repave-overpass-sandbox-compose'))
-    assert.equal(existsSync(join(root, 'catalog/portfolio.v0.json')), true)
+    assert.ok(ids.has('overpass-toll-inventory-spend-compose'))
+    assert.equal(existsSync(join(root, 'catalog/fixtures/integration-portfolio.v0.json')), true)
+    assert.equal(
+      existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.3.0-alpha.0.json')),
+      true
+    )
   })
 
   it('publishes searchable directory routes and primary nav link', () => {
@@ -49,6 +54,15 @@ describe('integration catalog (Track 7D)', () => {
     assert.ok(urls.has('https://opsdevco.de/integrations'))
     assert.ok(urls.has('https://opsdevco.de/integrations/develop'))
     assert.ok(urls.has('https://opsdevco.de/integrations/local-sandbox-ensure-marker'))
+  })
+
+  it('exports verification_status derived from portfolio evidence', () => {
+    const bundle = JSON.parse(read('data/integration-catalog.v0.json'))
+    const compose = bundle.entries.find((entry) => entry.id === 'repave-overpass-sandbox-compose')
+    assert.equal(compose.verification_status, 'reproducible')
+    assert.ok(Array.isArray(compose.evidence) && compose.evidence.length >= 1)
+    const mint = bundle.entries.find((entry) => entry.id === 'local-sandbox-ensure-marker')
+    assert.equal(mint.verification_status, 'referenced')
   })
 
   it('catalog:check passes with pinned mint-records fixture', () => {

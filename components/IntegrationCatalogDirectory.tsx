@@ -24,6 +24,7 @@ function matchesQuery(entry: IntegrationCatalogEntry, query: string): boolean {
     entry.classification,
     entry.maturity,
     entry.verification,
+    entry.verification_status,
     ...entry.products,
     ...entry.categories,
     ...entry.technologies,
@@ -74,7 +75,10 @@ export default function IntegrationCatalogDirectory({ entries }: Props) {
         </label>
         <label className="integration-catalog__field">
           <span className="integration-catalog__label">Product</span>
-          <select value={product} onChange={(event) => setProduct(event.target.value as typeof product)}>
+          <select
+            value={product}
+            onChange={(event) => setProduct(event.target.value as typeof product)}
+          >
             <option value="all">All products</option>
             {INTEGRATION_PRODUCTS.map((slug) => (
               <option key={slug} value={slug}>

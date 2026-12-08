@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Regenerate data/integration-catalog.v0.json from catalog/portfolio.v0.json and a pinned
- * mint-registry records snapshot. Requires network unless MINT_RECORDS_PATH is set.
+ * Regenerate data/integration-catalog.v0.json from pinned catalog/fixtures only
+ * (integration-portfolio.v0.json + mint-registry records snapshot). No network.
  */
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -9,26 +9,77 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const release = readFileSync(join(root, 'lib/mint-release.ts'), 'utf8')
-const tagMatch = release.match(/MINT_REGISTRY_TAG = '([^']+)'/)
-const defaultTag = tagMatch?.[1]
-if (!defaultTag) {
-  console.error('Could not read MINT_REGISTRY_TAG from lib/mint-release.ts')
+const fixturesDir = join(root, 'catalog/fixtures')
+const portfolioPath = join(fixturesDir, 'integration-portfolio.v0.json')
+
+const portfolio = JSON.parse(readFileSync(portfolioPath, 'utf8'))
+const pinTag = portfolio.mintRegistryPin?.tag
+if (!pinTag) {
+  console.error(`set mintRegistryPin.tag in ${portfolioPath}`)
   process.exit(1)
 }
 
-const portfolio = JSON.parse(readFileSync(join(root, 'catalog/portfolio.v0.json'), 'utf8'))
-const pinTag = portfolio.mintRegistryPin?.tag || defaultTag
+const recordsPath = join(fixturesDir, `mint-registry-records-${pinTag}.json`)
+let records
+try {
+  records = JSON.parse(readFileSync(recordsPath, 'utf8'))
+} catch (error) {
+  console.error(`read mint-registry fixture: ${recordsPath} (${error.message})`)
+  process.exit(1)
+}
 
 /** @param {string} identity */
 function mintSlug(identity) {
-  return identity.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return identity
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+/**
+ * Derive machine-readable verification_status from portfolio evidence rows.
+ * @param {unknown} evidence
+ */
+function verificationStatusFromEvidence(evidence) {
+  if (!Array.isArray(evidence) || evidence.length === 0) {
+    return 'metadata_only'
+  }
+  const kinds = new Set(
+    evidence
+      .filter((row) => row && typeof row === 'object')
+      .map((row) => String(row.kind || ''))
+      .filter(Boolean)
+  )
+  if (kinds.has('command')) return 'reproducible'
+  return 'referenced'
+}
+
+/** @param {Record<string, unknown>} integration */
+function mintRegistryEvidence(integration) {
+  /** @type {{ kind: string; label: string; ref: string }[]} */
+  const rows = []
+  if (integration.manifestDigest) {
+    rows.push({
+      kind: 'artifact',
+      label: 'Manifest digest (mint-registry pin)',
+      ref: String(integration.manifestDigest),
+    })
+  }
+  if (integration.artifactDigest) {
+    rows.push({
+      kind: 'artifact',
+      label: 'Release wheel digest (mint-registry pin)',
+      ref: String(integration.artifactDigest),
+    })
+  }
+  return rows
 }
 
 /** @param {Record<string, unknown>} integration @param {Record<string, unknown>} overlay */
 function expandMint(integration, overlay) {
   const identity = String(integration.identity)
-  const releaseInfo = integration.release && typeof integration.release === 'object' ? integration.release : null
+  const releaseInfo =
+    integration.release && typeof integration.release === 'object' ? integration.release : null
   const docs = [
     {
       label: 'Integration Protocol v0 (language reference)',
@@ -52,6 +103,7 @@ function expandMint(integration, overlay) {
   const capabilities = (integration.capabilities || [])
     .filter((item) => item && typeof item === 'object')
     .map((item) => String(item.id))
+  const evidence = mintRegistryEvidence(integration)
   return {
     id: mintSlug(identity),
     mintIdentity: identity,
@@ -62,6 +114,7 @@ function expandMint(integration, overlay) {
     maintainer: { name: 'OpsDevCode', url: 'https://opsdevco.de/about' },
     maturity: 'preview',
     verification: integration.executionSupport === 'fake' ? 'conformance-tested' : 'documented',
+    verification_status: verificationStatusFromEvidence(evidence),
     visibility: 'public',
     products: overlay.products,
     categories: overlay.categories,
@@ -71,26 +124,23 @@ function expandMint(integration, overlay) {
     phases: integration.phases || [],
     targetKinds: integration.targetKinds || [],
     version: String(integration.version || ''),
+    evidence,
     docs,
     install,
     developerOnboardingHref: 'https://opsdevco.de/integrations/develop',
   }
 }
 
-async function loadRecords() {
-  const localPath = process.env.MINT_RECORDS_PATH
-  if (localPath) {
-    return JSON.parse(readFileSync(localPath, 'utf8'))
+/** @param {Record<string, unknown>} item */
+function expandComposition(item) {
+  const evidence = Array.isArray(item.evidence) ? item.evidence : []
+  return {
+    ...item,
+    evidence,
+    verification_status: verificationStatusFromEvidence(evidence),
   }
-  const url = `https://raw.githubusercontent.com/opsdevcode/mint-registry/${pinTag}/records/v0.json`
-  const response = await fetch(url)
-  if (!response.ok) {
-    throw new Error(`fetch ${url} failed: ${response.status}`)
-  }
-  return response.json()
 }
 
-const records = await loadRecords()
 const include = new Set(portfolio.mintIncludeIdentities || [])
 const overlays = portfolio.mintOverlays || {}
 const byIdentity = Object.fromEntries(
@@ -110,7 +160,9 @@ for (const identity of [...include].sort()) {
   entries.push(expandMint(byIdentity[identity], overlays[identity]))
 }
 for (const item of portfolio.entries || []) {
-  if (item?.visibility === 'public' && item?.kind === 'composition') entries.push(item)
+  if (item?.visibility === 'public' && item?.kind === 'composition') {
+    entries.push(expandComposition(item))
+  }
 }
 entries.sort((a, b) => String(a.id).localeCompare(String(b.id)))
 
@@ -120,7 +172,9 @@ const bundle = {
   mintRegistryPin: portfolio.mintRegistryPin,
   generatedFrom: {
     portfolioSchema: 'opsdevcode.integration-portfolio/v0',
+    portfolioFixture: 'catalog/fixtures/integration-portfolio.v0.json',
     recordsSchema: 'mint.catalog-records/v0',
+    recordsFixture: `catalog/fixtures/mint-registry-records-${pinTag}.json`,
   },
   entries,
 }

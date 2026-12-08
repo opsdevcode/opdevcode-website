@@ -7,23 +7,22 @@ export type IntegrationClassification = 'official' | 'partner' | 'community'
 export type IntegrationKind = 'mint' | 'composition'
 export type IntegrationMaturity = 'experimental' | 'preview' | 'stable'
 export type IntegrationVerification =
-  | 'verified'
-  | 'conformance-tested'
-  | 'documented'
-  | 'sandbox-reproduced'
+  'verified' | 'conformance-tested' | 'documented' | 'sandbox-reproduced'
 
-export type IntegrationProduct =
-  | 'repave'
-  | 'overpass'
-  | 'toll'
-  | 'dispatch'
-  | 'mint'
-  | 'lantern'
+export type IntegrationProduct = 'repave' | 'overpass' | 'toll' | 'dispatch' | 'mint' | 'lantern'
 
 export type IntegrationLink = {
   label: string
   url: string
 }
+
+export type IntegrationEvidenceRef = {
+  kind: 'command' | 'artifact' | 'script'
+  label: string
+  ref: string
+}
+
+export type IntegrationVerificationStatus = 'metadata_only' | 'referenced' | 'reproducible'
 
 export type IntegrationCatalogEntry = {
   id: string
@@ -34,7 +33,9 @@ export type IntegrationCatalogEntry = {
   maintainer: { name: string; url?: string }
   maturity: IntegrationMaturity
   verification: IntegrationVerification
+  verification_status: IntegrationVerificationStatus
   visibility: 'public'
+  evidence?: IntegrationEvidenceRef[]
   products: IntegrationProduct[]
   categories: string[]
   technologies: string[]
