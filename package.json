@@ -11,6 +11,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "catalog:sync": "node scripts/sync-integration-catalog.mjs",
+    "catalog:check": "node scripts/check-integration-catalog.mjs",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm test",
     "postinstall": "patch-package",
     "test": "A11Y_SKIP_BROWSER=1 node --test tests/*.test.mjs",

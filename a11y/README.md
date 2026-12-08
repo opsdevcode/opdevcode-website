@@ -36,7 +36,7 @@ A11Y_SKIP_BROWSER=0 node --test tests/a11y-fixture-gate.test.mjs
 
 ## Mapping
 
-[`ui-impact-map.json`](ui-impact-map.json) maps UI-affecting path globs to routes and states (`default`, `menu-open`). Edit the map when routes or path ownership change.
+[`ui-impact-map.json`](ui-impact-map.json) maps UI-affecting path globs to routes and states (`default`, `menu-open`). Edit the map when routes or path ownership change. Integrations directory routes (`/integrations`, `/integrations/develop`, and a representative detail page) are included alongside [`production-acceptance/verification-matrix.json`](../production-acceptance/verification-matrix.json) for live production axe runs.
 
 | Impact      | Behavior                                                                                                                      |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
