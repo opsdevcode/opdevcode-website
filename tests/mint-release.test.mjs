@@ -16,7 +16,7 @@ describe('mint release references', () => {
     assert.match(release, /MINT_PYPI_VERSION = '0\.11\.1a2'/)
     assert.match(release, /MINT_LAB_GITHUB_TAG = 'v0\.8\.0-alpha\.2'/)
     assert.match(release, /MINT_LAB_PYPI_VERSION = '0\.8\.0a2'/)
-    assert.match(release, /MINT_REGISTRY_TAG = 'v0\.3\.0-alpha\.0'/)
+    assert.match(release, /MINT_REGISTRY_TAG = 'v0\.5\.0-alpha\.0'/)
     assert.match(release, /MINT_ACTION_TAG = 'v0\.2\.0-alpha\.0'/)
     assert.match(site, /MINT_ACTION_RELEASE_URL/)
     assert.match(

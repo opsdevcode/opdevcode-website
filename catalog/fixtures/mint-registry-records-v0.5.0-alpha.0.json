@@ -1,0 +1,292 @@
+{
+  "capabilities": [
+    {
+      "id": "local.sandbox.ensure_marker",
+      "support": "full",
+      "targetKinds": [
+        "local.sandbox",
+        "sandbox"
+      ],
+      "version": "v1alpha1"
+    },
+    {
+      "id": "repo.settings",
+      "support": "full",
+      "targetKinds": [
+        "repo.github"
+      ],
+      "version": "v1alpha1"
+    },
+    {
+      "id": "observability.metrics.query",
+      "support": "full",
+      "targetKinds": [
+        "observability.otel.endpoint"
+      ],
+      "version": "v1alpha1"
+    },
+    {
+      "id": "infrastructure.plan",
+      "support": "full",
+      "targetKinds": [
+        "infra.terraform.workspace"
+      ],
+      "version": "v1alpha1"
+    },
+    {
+      "id": "repo.gitlab.plan",
+      "support": "full",
+      "targetKinds": [
+        "repo.gitlab"
+      ],
+      "version": "v1alpha1"
+    },
+    {
+      "id": "repo.pipeline.trigger",
+      "support": "full",
+      "targetKinds": [
+        "repo.gitlab"
+      ],
+      "version": "v1alpha1"
+    }
+  ],
+  "integrations": [
+    {
+      "artifactDigest": "sha256:1cf952cceb4fec8008b42b5a6e12e1f604d24dec37fcbcb7371dfc7eb3a3a35d",
+      "capabilities": [
+        {
+          "id": "local.sandbox.ensure_marker",
+          "version": "v1alpha1"
+        }
+      ],
+      "executionSupport": "fake",
+      "identity": "local.sandbox.ensure_marker",
+      "manifestDigest": "sha256:cde4adf9e5f4c9e0b127cd11e6e977d25857d4a72602702ffe8a57223b05100e",
+      "name": "ensure_marker",
+      "origin": "github",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "release": {
+        "artifact": "mint_integration_local-0.2.1a1-py3-none-any.whl",
+        "commit": "c0fc6e734a2ffbe95508a6cc9183b382d458bcd6",
+        "repository": "opsdevcode/mint-integration-local",
+        "tag": "v0.2.1-alpha.1",
+        "url": "https://github.com/opsdevcode/mint-integration-local/releases/tag/v0.2.1-alpha.1"
+      },
+      "summary": "GitHub Release wheel for local.sandbox.ensure_marker. Canonical distribution is the prerelease, not PyPI.",
+      "targetKinds": [
+        "local.sandbox",
+        "sandbox"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "artifactDigest": "sha256:2307ee7cb58229851b42b02408bb7eb5d9ce3b2878153e6b620a8e54a0c9a0e5",
+      "capabilities": [
+        {
+          "id": "repo.settings",
+          "version": "v1alpha1"
+        }
+      ],
+      "executionSupport": "fake",
+      "identity": "repo.github.plan",
+      "manifestDigest": "sha256:1b805a915d950c614c99089942252abbe6d846658afa741b28824330feba41f9",
+      "name": "plan",
+      "origin": "github",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "release": {
+        "artifact": "mint_integration_github-0.3.0a1-py3-none-any.whl",
+        "commit": "53df7396b03c0af5ddf28255d5003cd61e838e97",
+        "repository": "opsdevcode/mint-integration-github",
+        "tag": "v0.3.0-alpha.1",
+        "url": "https://github.com/opsdevcode/mint-integration-github/releases/tag/v0.3.0-alpha.1"
+      },
+      "summary": "Plan-only GitHub repository settings from a supplied snapshot. Canonical distribution is the GitHub prerelease, not PyPI. Execute is refused.",
+      "targetKinds": [
+        "repo.github"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "artifactDigest": "sha256:6801f124e3d14c184af75fa1f8f61b9e4f5567deaf98f53309f1f13cd5a5b861",
+      "capabilities": [
+        {
+          "id": "observability.metrics.query",
+          "version": "v1alpha1"
+        }
+      ],
+      "executionSupport": "fake",
+      "identity": "observability.otel.query",
+      "manifestDigest": "sha256:fc8138ac3265d9e292bee87bc366d673e30eb065c0cd8165faeecc03912a0a05",
+      "name": "query",
+      "origin": "github",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "release": {
+        "artifact": "mint_integration_observability_otel-0.1.0a1-py3-none-any.whl",
+        "commit": "a77fcd4834698bd4a4dbd564ee8491dc73db9186",
+        "repository": "opsdevcode/mint-integration-observability-otel",
+        "tag": "v0.1.0-alpha.1",
+        "url": "https://github.com/opsdevcode/mint-integration-observability-otel/releases/tag/v0.1.0-alpha.1"
+      },
+      "summary": "Plan-only OTel metrics query from supplied endpoint snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Conformance evidence: specmint-language PR #63 community fixture (reference_server digest sha256:feab6fd720e34ae8d35d5e25b143c71327ed549b72ab179d0dfabaddeae283a4). Execute is refused.",
+      "targetKinds": [
+        "observability.otel.endpoint"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "artifactDigest": "sha256:afa65559e8e5008661a510356d826c0f075091838c6692319aecc14d29d28d24",
+      "capabilities": [
+        {
+          "id": "infrastructure.plan",
+          "version": "v1alpha1"
+        }
+      ],
+      "executionSupport": "fake",
+      "identity": "infra.terraform.plan",
+      "manifestDigest": "sha256:d7b4bebfa151f9ecc0f0e0922ebcd203f6d5dbfb6f3a51e5b0cf45af67f11bc1",
+      "name": "plan",
+      "origin": "github",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "release": {
+        "artifact": "mint_integration_terraform-0.1.0a1-py3-none-any.whl",
+        "commit": "4c1d17723f330eb1c8c67eef0eec6c27f8f6b845",
+        "repository": "opsdevcode/mint-integration-terraform",
+        "tag": "v0.1.0-alpha.1",
+        "url": "https://github.com/opsdevcode/mint-integration-terraform/releases/tag/v0.1.0-alpha.1"
+      },
+      "summary": "Plan-only Terraform workspace changes from supplied plan snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Execute is refused.",
+      "targetKinds": [
+        "infra.terraform.workspace"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "artifactDigest": "sha256:a1e1c0be20cc3a633fc1b8de470fe43cb3fb028671bae7291db42c61594a0c4b",
+      "capabilities": [
+        {
+          "id": "repo.gitlab.plan",
+          "version": "v1alpha1"
+        },
+        {
+          "id": "repo.pipeline.trigger",
+          "version": "v1alpha1"
+        }
+      ],
+      "executionSupport": "fake",
+      "identity": "repo.gitlab.plan",
+      "manifestDigest": "sha256:9f3c7527fb719fb8f3c461e09be3f5fa7227034468f4ea3ade2cb8e382698027",
+      "name": "plan",
+      "origin": "github",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "release": {
+        "artifact": "mint_integration_gitlab-0.1.0a1-py3-none-any.whl",
+        "commit": "2142ecc0100a8f05654344b526c3fa1625e6516c",
+        "repository": "opsdevcode/mint-integration-gitlab",
+        "tag": "v0.1.0-alpha.1",
+        "url": "https://github.com/opsdevcode/mint-integration-gitlab/releases/tag/v0.1.0-alpha.1"
+      },
+      "summary": "Plan-only GitLab CI pipeline changes from supplied gitlab-ci snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Conformance evidence: specmint-language community fixture (reference_server digest sha256:7a590445a694cfb30d084f0105ff9760ffd0e00a0ccb6270b7af90f18e015006). Execute is refused.",
+      "targetKinds": [
+        "repo.gitlab"
+      ],
+      "version": "0.1.0"
+    }
+  ],
+  "schema": "mint.catalog-records/v0",
+  "targetKinds": [
+    {
+      "fields": [
+        [
+          "id",
+          "string"
+        ]
+      ],
+      "kind": "local.sandbox"
+    },
+    {
+      "fields": [
+        [
+          "id",
+          "string"
+        ]
+      ],
+      "kind": "infra.terraform.workspace"
+    },
+    {
+      "fields": [
+        [
+          "id",
+          "string"
+        ]
+      ],
+      "kind": "observability.otel.endpoint"
+    },
+    {
+      "fields": [
+        [
+          "owner",
+          "string"
+        ],
+        [
+          "name",
+          "string"
+        ]
+      ],
+      "kind": "repo.github"
+    },
+    {
+      "fields": [
+        [
+          "id",
+          "string"
+        ]
+      ],
+      "kind": "repo.gitlab"
+    },
+    {
+      "fields": [
+        [
+          "id",
+          "string"
+        ]
+      ],
+      "kind": "sandbox"
+    }
+  ],
+  "version": "v0"
+}

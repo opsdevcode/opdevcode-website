@@ -26,12 +26,17 @@ describe('integration catalog (Track 7D)', () => {
     assert.ok(ids.has('observability-prometheus-metrics-sandbox'))
     assert.ok(ids.has('gitlab-ci-pipeline-sandbox'))
     assert.ok(ids.has('economics-opencost-allocation-sandbox'))
+    assert.ok(ids.has('engineering-change-assessment-compose'))
+    assert.ok(ids.has('infra-kubernetes-resource-list-sandbox'))
+    assert.ok(ids.has('gitops-argocd-application-sandbox'))
+    assert.ok(ids.has('portal-backstage-catalog-sandbox'))
+    assert.ok(ids.has('repo-gitlab-plan'))
     assert.equal(existsSync(join(root, 'catalog/fixtures/integration-portfolio.v0.json')), true)
     assert.equal(
-      existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.4.0-alpha.0.json')),
+      existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.5.0-alpha.0.json')),
       true
     )
-    assert.equal(bundle.mintRegistryPin.tag, 'v0.4.0-alpha.0')
+    assert.equal(bundle.mintRegistryPin.tag, 'v0.5.0-alpha.0')
   })
 
   it('publishes searchable directory routes and primary nav link', () => {

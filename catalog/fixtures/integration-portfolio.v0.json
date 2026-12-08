@@ -3,11 +3,14 @@
   "version": "v0",
   "mintRegistryPin": {
     "repository": "opsdevcode/mint-registry",
-    "tag": "v0.3.0-alpha.0"
+    "tag": "v0.5.0-alpha.0"
   },
   "mintIncludeIdentities": [
+    "infra.terraform.plan",
     "local.sandbox.ensure_marker",
-    "repo.github.plan"
+    "observability.otel.query",
+    "repo.github.plan",
+    "repo.gitlab.plan"
   ],
   "mintOverlays": {
     "local.sandbox.ensure_marker": {
@@ -33,6 +36,49 @@
       ],
       "technologies": [
         "github",
+        "gitlab",
+        "mint",
+        "python"
+      ]
+    },
+    "observability.otel.query": {
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "observability"
+      ],
+      "technologies": [
+        "opentelemetry",
+        "prometheus",
+        "http"
+      ]
+    },
+    "infra.terraform.plan": {
+      "products": [
+        "mint",
+        "repave"
+      ],
+      "categories": [
+        "iac-governance",
+        "iac"
+      ],
+      "technologies": [
+        "terraform",
+        "gitlab",
+        "http"
+      ]
+    },
+    "repo.gitlab.plan": {
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "source-control",
+        "ci-cd"
+      ],
+      "technologies": [
+        "gitlab",
         "mint",
         "python"
       ]
@@ -40,10 +86,286 @@
   },
   "entries": [
     {
-      "id": "repave-overpass-sandbox-compose",
+      "id": "engineering-change-assessment-compose",
       "kind": "composition",
-      "name": "Repave generate preview with Overpass inventory",
-      "summary": "Composable HTTP workflows: portal-style Repave generate preview (dry-run forced) and Overpass stored-state inventory lookup. Reproduced in the integrations runtime sandbox; products remain independently deployable.",
+      "name": "Engineering change assessment",
+      "summary": "Wave 6 composition: Repave blueprint compatibility, Overpass graph.change, Toll spend resources, Dispatch simulate/plan; revision pins and real/fixture/simulation labels.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "dispatch",
+        "overpass",
+        "repave",
+        "toll"
+      ],
+      "categories": [
+        "platform-composition",
+        "iac",
+        "inventory",
+        "finops"
+      ],
+      "technologies": [
+        "http",
+        "rest",
+        "terraform",
+        "focus"
+      ],
+      "capabilities": [
+        "repository.generate",
+        "infrastructure.graph",
+        "infrastructure.graph.change",
+        "infrastructure.inventory",
+        "economics.spend.attribute",
+        "execution.plan",
+        "execution.simulate"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run engineering change assessment sandbox demo",
+          "ref": "make change-assessment-demo"
+        },
+        {
+          "kind": "script",
+          "label": "Composition driver",
+          "ref": "sandbox/change_assessment.py"
+        },
+        {
+          "kind": "artifact",
+          "label": "Repave blueprint compatibility fixture",
+          "ref": "sandbox/fixtures/repave-blueprint-compatibility-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Overpass graph.change fixture",
+          "ref": "sandbox/fixtures/overpass-graph-change-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Dispatch execution.simulate fixture",
+          "ref": "sandbox/fixtures/dispatch-execution-simulate-sandbox.v0.json"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Architecture \u2014 independent products",
+          "url": "https://opsdevco.de/architecture"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "azure-devops-pipeline-sandbox",
+      "kind": "composition",
+      "name": "Azure DevOps pipeline and offline plan stub",
+      "summary": "Parse azure-pipelines.yml or build definition JSON from mint.azure-devops-snapshot/v0 fixtures, plan lint/test stage alignment, and trigger the in-repo Azure DevOps API sandbox. Live mode uses AZURE_DEVOPS_TOKEN against dev.azure.com.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "source-control",
+        "ci-cd",
+        "platform-composition"
+      ],
+      "technologies": [
+        "azure-devops",
+        "azure-pipelines",
+        "http"
+      ],
+      "capabilities": [
+        "repo.pipeline.trigger",
+        "repo.azure.plan"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Azure DevOps adapter sandbox demo",
+          "ref": "make azure-devops-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline azure-pipelines snapshot fixture",
+          "ref": "sandbox/fixtures/azure-devops-snapshot.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Azure DevOps pipeline run API response shape fixture",
+          "ref": "sandbox/fixtures/azure-devops-run-response.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_azure_devops_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/azure-devops-pipeline.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "economics-opencost-allocation-sandbox",
+      "kind": "composition",
+      "name": "OpenCost allocation to Toll FOCUS lines",
+      "summary": "Normalize OpenCost /allocation JSON into opsdevcode.opencost-allocation-normalized/v0 with Toll FOCUS-shaped focusLines via OpenCostAllocationAdapter. Sandbox uses offline fixtures; live mode queries OPENCOST_BASE_URL when INTEGRATIONS_OPENCOST_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "toll"
+      ],
+      "categories": [
+        "finops",
+        "platform-composition"
+      ],
+      "technologies": [
+        "opencost",
+        "kubernetes",
+        "http"
+      ],
+      "capabilities": [
+        "economics.cost.allocation"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run OpenCost adapter sandbox demo",
+          "ref": "make opencost-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "OpenCost allocation sandbox fixture",
+          "ref": "sandbox/fixtures/opencost-allocation-sandbox.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_opencost_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/economics-opencost-allocation.v0.yaml"
+        },
+        {
+          "label": "Toll product briefing",
+          "url": "https://opsdevco.de/products/toll"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "gitlab-ci-pipeline-sandbox",
+      "kind": "composition",
+      "name": "GitLab CI pipeline and offline plan stub",
+      "summary": "Parse gitlab-ci.yml from mint.gitlab-ci-snapshot/v0 fixtures, plan lint/test stage alignment, and trigger the in-repo GitLab API sandbox. Live mode uses GITLAB_TOKEN against GitLab api/v4.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "source-control",
+        "ci-cd",
+        "platform-composition"
+      ],
+      "technologies": [
+        "gitlab",
+        "gitlab-ci",
+        "http"
+      ],
+      "capabilities": [
+        "repo.pipeline.trigger",
+        "repo.gitlab.plan"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run GitLab adapter sandbox demo",
+          "ref": "make gitlab-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline gitlab-ci.yml snapshot fixture",
+          "ref": "sandbox/fixtures/gitlab-ci-snapshot.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "GitLab pipeline API response shape fixture",
+          "ref": "sandbox/fixtures/gitlab-pipeline-trigger-response.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_gitlab_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/gitlab-ci-pipeline.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "gitops-argocd-application-sandbox",
+      "kind": "composition",
+      "name": "Argo CD Application gitops snapshot",
+      "summary": "Normalize mint.gitops-application-snapshot/v0 from offline Argo CD Application manifest fixtures via ArgoCdApplicationAdapter. Sandbox is the default; live mode reads ARGOCD_APPLICATION_MANIFEST_PATH when INTEGRATIONS_ARGOCD_MODE=live.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
@@ -54,46 +376,344 @@
       "visibility": "public",
       "products": [
         "repave",
-        "overpass"
+        "mint"
       ],
       "categories": [
-        "platform-composition",
-        "iac",
-        "inventory"
+        "gitops",
+        "delivery",
+        "platform-composition"
       ],
       "technologies": [
-        "http",
-        "terraform",
-        "rest"
+        "argocd",
+        "kubernetes"
       ],
       "capabilities": [
-        "repository.generate",
+        "delivery.gitops.application",
+        "delivery.gitops.plan"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Argo CD application adapter sandbox demo",
+          "ref": "make argocd-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Argo CD Application manifest fixture",
+          "ref": "sandbox/fixtures/argocd-application-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_argocd_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/gitops-argocd-application.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "infra-kubernetes-resource-list-sandbox",
+      "kind": "composition",
+      "name": "Kubernetes resource list inventory snapshot",
+      "summary": "Normalize mint.k8s-inventory-snapshot/v0 (inventory.v1-shaped) from offline kubectl JSON list fixtures via KubernetesInventoryAdapter. Sandbox is the default; live mode reads KUBE_RESOURCE_LIST_PATH or the kubernetes sandbox stub when INTEGRATIONS_K8S_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "overpass",
+        "mint"
+      ],
+      "categories": [
+        "containers",
+        "inventory",
+        "platform-composition"
+      ],
+      "technologies": [
+        "kubernetes"
+      ],
+      "capabilities": [
         "infrastructure.inventory"
       ],
       "evidence": [
         {
           "kind": "command",
-          "label": "Two-workflow sandbox demo with replay",
-          "ref": "make demo"
+          "label": "Run Kubernetes inventory adapter sandbox demo",
+          "ref": "make kubernetes-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline kube resource list fixture",
+          "ref": "sandbox/fixtures/kube-resource-list-fixture.v0.json"
         },
         {
           "kind": "script",
-          "label": "In-repo contract sandboxes",
-          "ref": "src/opsdevcode_integrations/demo.py"
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_kubernetes_adapter.py"
         }
       ],
       "docs": [
         {
-          "label": "Architecture \u2014 independent products",
-          "url": "https://opsdevco.de/architecture"
-        },
-        {
-          "label": "Repave product briefing",
-          "url": "https://opsdevco.de/products/repave"
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/infra-kubernetes-resource-list.v0.yaml"
         },
         {
           "label": "Overpass product briefing",
           "url": "https://opsdevco.de/products/overpass"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "infra-pulumi-stack-export-sandbox",
+      "kind": "composition",
+      "name": "Pulumi stack export inventory snapshot",
+      "summary": "Normalize mint.pulumi-inventory-snapshot/v0 (inventory.v1-shaped) from offline Pulumi stack export fixtures via PulumiStackAdapter. Sandbox is the default; live mode reads PULUMI_STACK_EXPORT_PATH when INTEGRATIONS_PULUMI_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "overpass",
+        "mint"
+      ],
+      "categories": [
+        "iac",
+        "inventory",
+        "platform-composition"
+      ],
+      "technologies": [
+        "pulumi",
+        "aws"
+      ],
+      "capabilities": [
+        "infrastructure.inventory"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Pulumi stack adapter sandbox demo",
+          "ref": "make pulumi-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Pulumi stack export fixture",
+          "ref": "sandbox/fixtures/pulumi-stack-export-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_pulumi_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/infra-pulumi-stack-export.v0.yaml"
+        },
+        {
+          "label": "Overpass product briefing",
+          "url": "https://opsdevco.de/products/overpass"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "observability-datadog-metrics-sandbox",
+      "kind": "composition",
+      "name": "Datadog metrics query snapshot",
+      "summary": "Normalize mint.observability-datadog-snapshot/v0 from offline Datadog metrics fixtures via ObservabilityDatadogAdapter. Sandbox uses embedded time-series data; live mode queries DATADOG_API_URL when INTEGRATIONS_DATADOG_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "observability",
+        "platform-composition"
+      ],
+      "technologies": [
+        "datadog",
+        "http"
+      ],
+      "capabilities": [
+        "observability.metrics.query"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Datadog adapter sandbox demo",
+          "ref": "make datadog-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Datadog metrics fixture",
+          "ref": "sandbox/fixtures/datadog-metrics-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_datadog_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-datadog.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "observability-otel-metrics-sandbox",
+      "kind": "composition",
+      "name": "OpenTelemetry metrics snapshot alignment",
+      "summary": "Normalize mint.observability-otel-snapshot/v0 fixtures and plan Prometheus query alignment via ObservabilityOtelAdapter. Sandbox uses offline fixtures; live mode queries OTEL_METRICS_BASE_URL when INTEGRATIONS_OTEL_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "observability",
+        "platform-composition"
+      ],
+      "technologies": [
+        "opentelemetry",
+        "prometheus",
+        "http"
+      ],
+      "capabilities": [
+        "observability.metrics.query"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run OTel adapter sandbox demo",
+          "ref": "make otel-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Normalized metrics snapshot fixture",
+          "ref": "sandbox/fixtures/otel-metrics-snapshot.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_otel_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-otel-query.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "observability-prometheus-metrics-sandbox",
+      "kind": "composition",
+      "name": "Prometheus PromQL metrics snapshot",
+      "summary": "Normalize mint.observability-prometheus-snapshot/v0 from offline PromQL fixtures via ObservabilityPrometheusAdapter. Sandbox uses embedded vector data; live mode queries PROMETHEUS_URL when INTEGRATIONS_PROMETHEUS_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "observability",
+        "platform-composition"
+      ],
+      "technologies": [
+        "prometheus",
+        "http"
+      ],
+      "capabilities": [
+        "observability.metrics.query"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Prometheus adapter sandbox demo",
+          "ref": "make prometheus-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline PromQL fixture",
+          "ref": "sandbox/fixtures/prometheus-promql-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_prometheus_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-prometheus.v0.yaml"
         }
       ],
       "install": [
@@ -207,10 +827,10 @@
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
     },
     {
-      "id": "observability-otel-metrics-sandbox",
+      "id": "portal-backstage-catalog-sandbox",
       "kind": "composition",
-      "name": "OpenTelemetry metrics snapshot alignment",
-      "summary": "Normalize mint.observability-otel-snapshot/v0 fixtures and plan Prometheus query alignment via ObservabilityOtelAdapter. Sandbox uses offline fixtures; live mode queries OTEL_METRICS_BASE_URL when INTEGRATIONS_OTEL_MODE=live.",
+      "name": "Backstage catalog developer portal snapshot",
+      "summary": "Normalize mint.backstage-catalog-snapshot/v0 from offline catalog-info.yaml fixtures via BackstageCatalogAdapter. Extracts Component/API entities and repave.dev lineage for developer portal evidence without Repave backstage-audit scans.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
@@ -220,41 +840,41 @@
       "verification": "sandbox-reproduced",
       "visibility": "public",
       "products": [
-        "mint"
+        "mint",
+        "repave"
       ],
       "categories": [
-        "observability",
+        "developer-portal",
         "platform-composition"
       ],
       "technologies": [
-        "opentelemetry",
-        "prometheus",
-        "http"
+        "backstage",
+        "yaml"
       ],
       "capabilities": [
-        "observability.metrics.query"
+        "portal.catalog.idp"
       ],
       "evidence": [
         {
           "kind": "command",
-          "label": "Run OTel adapter sandbox demo",
-          "ref": "make otel-adapter-demo"
+          "label": "Run Backstage catalog adapter sandbox demo",
+          "ref": "make backstage-adapter-demo"
         },
         {
           "kind": "artifact",
-          "label": "Normalized metrics snapshot fixture",
-          "ref": "sandbox/fixtures/otel-metrics-snapshot.v0.json"
+          "label": "Offline Backstage catalog fixture",
+          "ref": "sandbox/fixtures/backstage-catalog-fixture.v0.json"
         },
         {
           "kind": "script",
           "label": "Adapter demo driver",
-          "ref": "sandbox/run_otel_adapter.py"
+          "ref": "sandbox/run_backstage_adapter.py"
         }
       ],
       "docs": [
         {
           "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-otel-query.v0.yaml"
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/portal-backstage-catalog.v0.yaml"
         }
       ],
       "install": [
@@ -266,10 +886,10 @@
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
     },
     {
-      "id": "economics-opencost-allocation-sandbox",
+      "id": "repave-overpass-sandbox-compose",
       "kind": "composition",
-      "name": "OpenCost allocation to Toll FOCUS lines",
-      "summary": "Normalize OpenCost /allocation JSON into opsdevcode.opencost-allocation-normalized/v0 with Toll FOCUS-shaped focusLines via OpenCostAllocationAdapter. Sandbox uses offline fixtures; live mode queries OPENCOST_BASE_URL when INTEGRATIONS_OPENCOST_MODE=live.",
+      "name": "Repave generate preview with Overpass inventory",
+      "summary": "Composable HTTP workflows: portal-style Repave generate preview (dry-run forced) and Overpass stored-state inventory lookup. Reproduced in the integrations runtime sandbox; products remain independently deployable.",
       "classification": "official",
       "maintainer": {
         "name": "OpsDevCode",
@@ -279,287 +899,43 @@
       "verification": "sandbox-reproduced",
       "visibility": "public",
       "products": [
-        "toll"
+        "repave",
+        "overpass"
       ],
       "categories": [
-        "finops",
-        "platform-composition"
-      ],
-      "technologies": [
-        "opencost",
-        "kubernetes",
-        "http"
-      ],
-      "capabilities": [
-        "economics.cost.allocation"
-      ],
-      "evidence": [
-        {
-          "kind": "command",
-          "label": "Run OpenCost adapter sandbox demo",
-          "ref": "make opencost-adapter-demo"
-        },
-        {
-          "kind": "artifact",
-          "label": "OpenCost allocation sandbox fixture",
-          "ref": "sandbox/fixtures/opencost-allocation-sandbox.v0.json"
-        },
-        {
-          "kind": "script",
-          "label": "Adapter demo driver",
-          "ref": "sandbox/run_opencost_adapter.py"
-        }
-      ],
-      "docs": [
-        {
-          "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/economics-opencost-allocation.v0.yaml"
-        },
-        {
-          "label": "Toll product briefing",
-          "url": "https://opsdevco.de/products/toll"
-        }
-      ],
-      "install": [
-        {
-          "label": "Try simulated labs (no production wiring)",
-          "url": "https://opsdevco.de/labs"
-        }
-      ],
-      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
-    },
-    {
-      "id": "observability-prometheus-metrics-sandbox",
-      "kind": "composition",
-      "name": "Prometheus PromQL metrics snapshot",
-      "summary": "Normalize mint.observability-prometheus-snapshot/v0 from offline PromQL fixtures via ObservabilityPrometheusAdapter. Sandbox uses embedded vector data; live mode queries PROMETHEUS_URL when INTEGRATIONS_PROMETHEUS_MODE=live.",
-      "classification": "official",
-      "maintainer": {
-        "name": "OpsDevCode",
-        "url": "https://opsdevco.de/about"
-      },
-      "maturity": "experimental",
-      "verification": "sandbox-reproduced",
-      "visibility": "public",
-      "products": ["mint"],
-      "categories": ["observability", "platform-composition"],
-      "technologies": ["prometheus", "http"],
-      "capabilities": [
-        "observability.metrics.query"
-      ],
-      "evidence": [
-        {
-          "kind": "command",
-          "label": "Run Prometheus adapter sandbox demo",
-          "ref": "make prometheus-adapter-demo"
-        },
-        {
-          "kind": "artifact",
-          "label": "Offline PromQL fixture",
-          "ref": "sandbox/fixtures/prometheus-promql-fixture.v0.json"
-        },
-        {
-          "kind": "script",
-          "label": "Adapter demo driver",
-          "ref": "sandbox/run_prometheus_adapter.py"
-        }
-      ],
-      "docs": [
-        {
-          "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-prometheus.v0.yaml"
-        }
-      ],
-      "install": [
-        {
-          "label": "Try simulated labs (no production wiring)",
-          "url": "https://opsdevco.de/labs"
-        }
-      ],
-      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
-    },
-    {
-      "id": "gitlab-ci-pipeline-sandbox",
-      "kind": "composition",
-      "name": "GitLab CI pipeline and offline plan stub",
-      "summary": "Parse gitlab-ci.yml from mint.gitlab-ci-snapshot/v0 fixtures, plan lint/test stage alignment, and trigger the in-repo GitLab API sandbox. Live mode uses GITLAB_TOKEN against GitLab api/v4.",
-      "classification": "official",
-      "maintainer": {
-        "name": "OpsDevCode",
-        "url": "https://opsdevco.de/about"
-      },
-      "maturity": "experimental",
-      "verification": "sandbox-reproduced",
-      "visibility": "public",
-      "products": [
-        "mint"
-      ],
-      "categories": [
-        "source-control",
-        "ci-cd",
-        "platform-composition"
-      ],
-      "technologies": [
-        "gitlab",
-        "gitlab-ci",
-        "http"
-      ],
-      "capabilities": [
-        "repo.pipeline.trigger",
-        "repo.gitlab.plan"
-      ],
-      "evidence": [
-        {
-          "kind": "command",
-          "label": "Run GitLab adapter sandbox demo",
-          "ref": "make gitlab-adapter-demo"
-        },
-        {
-          "kind": "artifact",
-          "label": "Offline gitlab-ci.yml snapshot fixture",
-          "ref": "sandbox/fixtures/gitlab-ci-snapshot.v0.json"
-        },
-        {
-          "kind": "artifact",
-          "label": "GitLab pipeline API response shape fixture",
-          "ref": "sandbox/fixtures/gitlab-pipeline-trigger-response.v0.json"
-        },
-        {
-          "kind": "script",
-          "label": "Adapter demo driver",
-          "ref": "sandbox/run_gitlab_adapter.py"
-        }
-      ],
-      "docs": [
-        {
-          "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/gitlab-ci-pipeline.v0.yaml"
-        }
-      ],
-      "install": [
-        {
-          "label": "Try simulated labs (no production wiring)",
-          "url": "https://opsdevco.de/labs"
-        }
-      ],
-      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
-    },
-    {
-      "id": "azure-devops-pipeline-sandbox",
-      "kind": "composition",
-      "name": "Azure DevOps pipeline and offline plan stub",
-      "summary": "Parse azure-pipelines.yml or build definition JSON from mint.azure-devops-snapshot/v0 fixtures, plan lint/test stage alignment, and trigger the in-repo Azure DevOps API sandbox. Live mode uses AZURE_DEVOPS_TOKEN against dev.azure.com.",
-      "classification": "official",
-      "maintainer": {
-        "name": "OpsDevCode",
-        "url": "https://opsdevco.de/about"
-      },
-      "maturity": "experimental",
-      "verification": "sandbox-reproduced",
-      "visibility": "public",
-      "products": [
-        "mint"
-      ],
-      "categories": [
-        "source-control",
-        "ci-cd",
-        "platform-composition"
-      ],
-      "technologies": [
-        "azure-devops",
-        "azure-pipelines",
-        "http"
-      ],
-      "capabilities": [
-        "repo.pipeline.trigger",
-        "repo.azure.plan"
-      ],
-      "evidence": [
-        {
-          "kind": "command",
-          "label": "Run Azure DevOps adapter sandbox demo",
-          "ref": "make azure-devops-adapter-demo"
-        },
-        {
-          "kind": "artifact",
-          "label": "Offline azure-pipelines snapshot fixture",
-          "ref": "sandbox/fixtures/azure-devops-snapshot.v0.json"
-        },
-        {
-          "kind": "artifact",
-          "label": "Azure DevOps pipeline run API response shape fixture",
-          "ref": "sandbox/fixtures/azure-devops-run-response.v0.json"
-        },
-        {
-          "kind": "script",
-          "label": "Adapter demo driver",
-          "ref": "sandbox/run_azure_devops_adapter.py"
-        }
-      ],
-      "docs": [
-        {
-          "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/azure-devops-pipeline.v0.yaml"
-        }
-      ],
-      "install": [
-        {
-          "label": "Try simulated labs (no production wiring)",
-          "url": "https://opsdevco.de/labs"
-        }
-      ],
-      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
-    },
-    {
-      "id": "infra-pulumi-stack-export-sandbox",
-      "kind": "composition",
-      "name": "Pulumi stack export inventory snapshot",
-      "summary": "Normalize mint.pulumi-inventory-snapshot/v0 (inventory.v1-shaped) from offline Pulumi stack export fixtures via PulumiStackAdapter. Sandbox is the default; live mode reads PULUMI_STACK_EXPORT_PATH when INTEGRATIONS_PULUMI_MODE=live.",
-      "classification": "official",
-      "maintainer": {
-        "name": "OpsDevCode",
-        "url": "https://opsdevco.de/about"
-      },
-      "maturity": "experimental",
-      "verification": "sandbox-reproduced",
-      "visibility": "public",
-      "products": [
-        "overpass",
-        "mint"
-      ],
-      "categories": [
+        "platform-composition",
         "iac",
-        "inventory",
-        "platform-composition"
+        "inventory"
       ],
       "technologies": [
-        "pulumi",
-        "aws"
+        "http",
+        "terraform",
+        "rest"
       ],
       "capabilities": [
+        "repository.generate",
         "infrastructure.inventory"
       ],
       "evidence": [
         {
           "kind": "command",
-          "label": "Run Pulumi stack adapter sandbox demo",
-          "ref": "make pulumi-adapter-demo"
-        },
-        {
-          "kind": "artifact",
-          "label": "Offline Pulumi stack export fixture",
-          "ref": "sandbox/fixtures/pulumi-stack-export-fixture.v0.json"
+          "label": "Two-workflow sandbox demo with replay",
+          "ref": "make demo"
         },
         {
           "kind": "script",
-          "label": "Adapter demo driver",
-          "ref": "sandbox/run_pulumi_adapter.py"
+          "label": "In-repo contract sandboxes",
+          "ref": "src/opsdevcode_integrations/demo.py"
         }
       ],
       "docs": [
         {
-          "label": "Integration metadata",
-          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/infra-pulumi-stack-export.v0.yaml"
+          "label": "Architecture \u2014 independent products",
+          "url": "https://opsdevco.de/architecture"
+        },
+        {
+          "label": "Repave product briefing",
+          "url": "https://opsdevco.de/products/repave"
         },
         {
           "label": "Overpass product briefing",
