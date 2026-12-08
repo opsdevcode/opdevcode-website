@@ -68,15 +68,17 @@ Redirects: `/tools` → `/products`, `/agentic` → `/products/dispatch`.
 
 ## Scripts
 
-| Command               | Description                                               |
-| --------------------- | --------------------------------------------------------- |
-| `npm run dev`         | Next.js dev server                                        |
-| `npm run build`       | Static production export                                  |
-| `npm start`           | Serve the Next production server (not used by Netlify)    |
-| `npm run check`       | Lint, format, typecheck, tests                            |
-| `npm test`            | Node test runner against `lib/` contracts + a11y detector |
-| `npm run test:a11y`   | axe WCAG 2.2 A/AA suite (requires build + Chromium)       |
-| `npm run og:generate` | Generate OG image (requires Playwright)                   |
+| Command                 | Description                                                                   |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`           | Next.js dev server                                                            |
+| `npm run build`         | Static production export                                                      |
+| `npm start`             | Serve the Next production server (not used by Netlify)                        |
+| `npm run check`         | Lint, format, typecheck, tests                                                |
+| `npm run catalog:sync`  | Regenerate `data/integration-catalog.v0.json` from pinned `catalog/fixtures/` |
+| `npm run catalog:check` | Fail CI when generated catalog drifts from fixtures                           |
+| `npm test`              | Node test runner against `lib/` contracts + a11y detector                     |
+| `npm run test:a11y`     | axe WCAG 2.2 A/AA suite (requires build + Chromium)                           |
+| `npm run og:generate`   | Generate OG image (requires Playwright)                                       |
 
 ## Deployment
 
@@ -89,3 +91,23 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for workflow and PR guidelines.
 
 Product hostname ownership and activation rules are documented in
 [docs/PRODUCT-DOMAINS.md](docs/PRODUCT-DOMAINS.md).
+
+## Integration catalog fixtures
+
+Public integration metadata is generated offline from committed pins under
+`catalog/fixtures/` (no private repo credentials or live registry fetch in CI).
+
+| Fixture                            | Role                                                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `integration-portfolio.v0.json`    | Sanitized `opsdevcode.integration-portfolio/v0` fragment (compositions, overlays, evidence refs) |
+| `mint-registry-records-<tag>.json` | Snapshot of `mint.catalog-records/v0` at the pinned registry tag                                 |
+
+To refresh after authoritative metadata changes in `opsdevcode/integrations` or
+`opsdevcode/mint-registry`:
+
+1. Update `catalog/fixtures/integration-portfolio.v0.json` with any new public
+   composition entries or evidence rows.
+2. Refresh the mint-registry snapshot at the tag named in `mintRegistryPin`
+   (copy `records/v0.json` into `catalog/fixtures/mint-registry-records-<tag>.json`).
+3. Run `npm run catalog:sync` and commit both fixtures and `data/integration-catalog.v0.json`.
+4. Confirm `npm run catalog:check` passes locally (CI runs the same check).

@@ -7,7 +7,9 @@
   },
   "generatedFrom": {
     "portfolioSchema": "opsdevcode.integration-portfolio/v0",
-    "recordsSchema": "mint.catalog-records/v0"
+    "portfolioFixture": "catalog/fixtures/integration-portfolio.v0.json",
+    "recordsSchema": "mint.catalog-records/v0",
+    "recordsFixture": "catalog/fixtures/mint-registry-records-v0.3.0-alpha.0.json"
   },
   "entries": [
     {
@@ -23,6 +25,7 @@
       },
       "maturity": "preview",
       "verification": "conformance-tested",
+      "verification_status": "referenced",
       "visibility": "public",
       "products": [
         "mint"
@@ -52,6 +55,18 @@
         "sandbox"
       ],
       "version": "0.1.0",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "label": "Manifest digest (mint-registry pin)",
+          "ref": "sha256:cde4adf9e5f4c9e0b127cd11e6e977d25857d4a72602702ffe8a57223b05100e"
+        },
+        {
+          "kind": "artifact",
+          "label": "Release wheel digest (mint-registry pin)",
+          "ref": "sha256:1cf952cceb4fec8008b42b5a6e12e1f604d24dec37fcbcb7371dfc7eb3a3a35d"
+        }
+      ],
       "docs": [
         {
           "label": "GitHub Release wheel",
@@ -73,6 +88,73 @@
         }
       ],
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "overpass-toll-inventory-spend-compose",
+      "kind": "composition",
+      "name": "Overpass inventory with Toll spend attribution",
+      "summary": "Correlate Overpass canonical inventory resource_id lines with Toll economics.spend.attribute records for the same sandbox tenant. Reproduced via sandbox/compose_overpass_toll.py; products remain independently deployable.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "overpass",
+        "toll"
+      ],
+      "categories": [
+        "platform-composition",
+        "inventory",
+        "finops"
+      ],
+      "technologies": [
+        "http",
+        "rest",
+        "focus"
+      ],
+      "capabilities": [
+        "infrastructure.inventory",
+        "economics.spend.attribute"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Overpass + Toll sandbox composition",
+          "ref": "make sandbox-compose"
+        },
+        {
+          "kind": "artifact",
+          "label": "Toll spend fixture correlated to vpc-sandbox",
+          "ref": "sandbox/fixtures/toll-spend-sandbox.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Composition driver",
+          "ref": "sandbox/compose_overpass_toll.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Overpass product briefing",
+          "url": "https://opsdevco.de/products/overpass"
+        },
+        {
+          "label": "Toll product briefing",
+          "url": "https://opsdevco.de/products/toll"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
     },
     {
       "id": "repave-overpass-sandbox-compose",
@@ -105,6 +187,18 @@
         "repository.generate",
         "infrastructure.inventory"
       ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Two-workflow sandbox demo with replay",
+          "ref": "make demo"
+        },
+        {
+          "kind": "script",
+          "label": "In-repo contract sandboxes",
+          "ref": "src/opsdevcode_integrations/demo.py"
+        }
+      ],
       "docs": [
         {
           "label": "Architecture — independent products",
@@ -125,7 +219,8 @@
           "url": "https://opsdevco.de/labs"
         }
       ],
-      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
     },
     {
       "id": "repo-github-plan",
@@ -140,6 +235,7 @@
       },
       "maturity": "preview",
       "verification": "conformance-tested",
+      "verification_status": "referenced",
       "visibility": "public",
       "products": [
         "mint"
@@ -169,6 +265,18 @@
         "repo.github"
       ],
       "version": "0.1.0",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "label": "Manifest digest (mint-registry pin)",
+          "ref": "sha256:1b805a915d950c614c99089942252abbe6d846658afa741b28824330feba41f9"
+        },
+        {
+          "kind": "artifact",
+          "label": "Release wheel digest (mint-registry pin)",
+          "ref": "sha256:2307ee7cb58229851b42b02408bb7eb5d9ce3b2878153e6b620a8e54a0c9a0e5"
+        }
+      ],
       "docs": [
         {
           "label": "GitHub Release wheel",

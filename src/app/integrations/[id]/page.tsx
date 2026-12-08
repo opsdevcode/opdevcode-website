@@ -50,6 +50,7 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
           </span>
           <span className="integration-badge">{formatLabel(entry.maturity)}</span>
           <span className="integration-badge">{formatLabel(entry.verification)}</span>
+          <span className="integration-badge">{formatLabel(entry.verification_status)}</span>
         </p>
         <p className="lede">{entry.summary}</p>
         <dl className="integration-detail__facts">
@@ -86,6 +87,18 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
             </div>
           ) : null}
         </dl>
+        {entry.evidence && entry.evidence.length > 0 ? (
+          <>
+            <h2>Verification evidence</h2>
+            <ul>
+              {entry.evidence.map((item) => (
+                <li key={`${item.kind}:${item.ref}`}>
+                  <strong>{item.label}</strong> — <code>{item.ref}</code> ({formatLabel(item.kind)})
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <h2>Supported capabilities</h2>
         <ul>
           {entry.capabilities.map((cap) => (
@@ -129,7 +142,10 @@ export default async function IntegrationDetailPage({ params }: PageProps) {
           </>
         ) : null}
         <p className="cta-row">
-          <Link className="btn primary" href={entry.developerOnboardingHref ?? INTEGRATIONS_DEVELOP_HREF}>
+          <Link
+            className="btn primary"
+            href={entry.developerOnboardingHref ?? INTEGRATIONS_DEVELOP_HREF}
+          >
             Developer onboarding
           </Link>
           <Link className="btn" href={INTEGRATIONS_HREF}>
