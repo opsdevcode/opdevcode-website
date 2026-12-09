@@ -66,7 +66,8 @@
         },
         { "path": "/about", "states": ["default"] },
         { "path": "/services", "states": ["default"] },
-        { "path": "/privacy", "states": ["default"] }
+        { "path": "/privacy", "states": ["default"] },
+        { "path": "/security", "states": ["default"] }
       ]
     },
     {

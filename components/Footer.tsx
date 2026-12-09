@@ -38,6 +38,7 @@ export default function Footer() {
             Talk
           </a>
           <Link href="/privacy">Privacy</Link>
+          <Link href="/security">Security</Link>
         </div>
         <div>
           <p className="footer-label">Resources</p>
