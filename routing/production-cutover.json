@@ -1,0 +1,7 @@
+{
+  "public_host": "repave.opsdevco.de",
+  "enabled": false,
+  "static_origin": "https://repave-opsdevco.netlify.app",
+  "runtime_origin": "https://repave-runtime.opsdevco.de",
+  "notes": "enabled is false until founder authorization. Applying this file does not change DNS. The runtime origin name is the existing product origin behind the canonical host, not a new hostname to create."
+}
