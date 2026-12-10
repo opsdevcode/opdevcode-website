@@ -3,13 +3,13 @@
   "version": "v0",
   "mintRegistryPin": {
     "repository": "opsdevcode/mint-registry",
-    "tag": "v0.3.0-alpha.0"
+    "tag": "v0.5.0-alpha.0"
   },
   "generatedFrom": {
     "portfolioSchema": "opsdevcode.integration-portfolio/v0",
     "portfolioFixture": "catalog/fixtures/integration-portfolio.v0.json",
     "recordsSchema": "mint.catalog-records/v0",
-    "recordsFixture": "catalog/fixtures/mint-registry-records-v0.3.0-alpha.0.json"
+    "recordsFixture": "catalog/fixtures/mint-registry-records-v0.5.0-alpha.0.json"
   },
   "entries": [
     {
@@ -144,6 +144,135 @@
       "verification_status": "reproducible"
     },
     {
+      "id": "engineering-change-assessment-compose",
+      "kind": "composition",
+      "name": "Engineering change assessment",
+      "productNative": true,
+      "summary": "Wave 7/8 engineering change assessment: Wave 7 uses change.preview, spend.assessment, execution.simulate; Wave 8 uses upgrades.confirm, lifecycle.assess, budget.assessment, execution.readiness; revision pins and fixture/simulation labels.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "dispatch",
+        "overpass",
+        "repave",
+        "toll"
+      ],
+      "categories": [
+        "platform-composition",
+        "iac",
+        "inventory",
+        "finops"
+      ],
+      "technologies": [
+        "http",
+        "rest",
+        "terraform",
+        "focus"
+      ],
+      "capabilities": [
+        "repository.generate",
+        "infrastructure.graph",
+        "infrastructure.change.preview",
+        "infrastructure.inventory",
+        "economics.spend.assessment",
+        "economics.spend.attribute",
+        "execution.plan",
+        "execution.simulate"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run engineering change assessment sandbox demo",
+          "ref": "make change-assessment-wave7-demo"
+        },
+        {
+          "kind": "command",
+          "label": "Wave 7 change assessment gate",
+          "ref": "make gtm-wave7-change-assessment"
+        },
+        {
+          "kind": "command",
+          "label": "Run Wave 8 change assessment sandbox demo",
+          "ref": "make change-assessment-wave8-demo"
+        },
+        {
+          "kind": "command",
+          "label": "Wave 8 change assessment gate",
+          "ref": "make gtm-wave8-change-assessment"
+        },
+        {
+          "kind": "artifact",
+          "label": "Wave 8 change assessment walkthrough",
+          "ref": "docs/gtm/wave8/change-assessment-walkthrough.md"
+        },
+        {
+          "kind": "script",
+          "label": "Composition driver",
+          "ref": "sandbox/change_assessment.py"
+        },
+        {
+          "kind": "artifact",
+          "label": "Repave upgrade plan fixture",
+          "ref": "sandbox/fixtures/repave-upgrade-plan-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Overpass change.preview fixture",
+          "ref": "sandbox/fixtures/overpass-change-preview-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Toll spend.assessment fixture",
+          "ref": "sandbox/fixtures/toll-spend-assessment-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Dispatch execution.simulate fixture",
+          "ref": "sandbox/fixtures/dispatch-execution-simulate-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Repave upgrades.confirm fixture",
+          "ref": "sandbox/fixtures/repave-upgrade-confirm-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Overpass lifecycle.assess fixture",
+          "ref": "sandbox/fixtures/overpass-lifecycle-assess-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Toll budget.assessment fixture",
+          "ref": "sandbox/fixtures/toll-budget-assessment-sandbox.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Dispatch execution.readiness fixture",
+          "ref": "sandbox/fixtures/dispatch-execution-readiness-sandbox.v0.json"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Architecture — independent products",
+          "url": "https://opsdevco.de/architecture"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
       "id": "gitlab-ci-pipeline-sandbox",
       "kind": "composition",
       "name": "GitLab CI pipeline and offline plan stub",
@@ -211,9 +340,199 @@
       "verification_status": "reproducible"
     },
     {
+      "id": "gitops-argocd-application-sandbox",
+      "kind": "composition",
+      "name": "Argo CD Application gitops snapshot",
+      "summary": "Normalize mint.gitops-application-snapshot/v0 from offline Argo CD Application manifest fixtures via ArgoCdApplicationAdapter. Sandbox is the default; live mode reads ARGOCD_APPLICATION_MANIFEST_PATH when INTEGRATIONS_ARGOCD_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "repave",
+        "mint"
+      ],
+      "categories": [
+        "gitops",
+        "delivery",
+        "platform-composition"
+      ],
+      "technologies": [
+        "argocd",
+        "kubernetes"
+      ],
+      "capabilities": [
+        "delivery.gitops.application",
+        "delivery.gitops.plan"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Argo CD application adapter sandbox demo",
+          "ref": "make argocd-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Argo CD Application manifest fixture",
+          "ref": "sandbox/fixtures/argocd-application-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_argocd_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/gitops-argocd-application.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
+      "id": "gitops-flux-deployment-sandbox",
+      "kind": "composition",
+      "name": "Flux CD gitops deployment snapshot",
+      "summary": "Normalize mint.gitops-deployment-snapshot/v0 from offline Flux HelmRelease or Kustomization manifest fixtures via FluxGitopsAdapter. Sandbox is the default; live mode reads FLUX_MANIFEST_PATH when INTEGRATIONS_FLUX_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "repave",
+        "mint"
+      ],
+      "categories": [
+        "gitops",
+        "delivery",
+        "platform-composition"
+      ],
+      "technologies": [
+        "flux",
+        "kubernetes"
+      ],
+      "capabilities": [
+        "delivery.gitops.deployment",
+        "delivery.gitops.plan"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Flux gitops adapter sandbox demo",
+          "ref": "make flux-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Flux HelmRelease manifest fixture",
+          "ref": "sandbox/fixtures/flux-gitops-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_flux_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/gitops-flux-deployment.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
+      "id": "infra-kubernetes-resource-list-sandbox",
+      "kind": "composition",
+      "name": "Kubernetes resource list inventory snapshot",
+      "productNative": true,
+      "summary": "Normalize mint.k8s-inventory-snapshot/v0 (inventory.v1-shaped) from offline kubectl JSON list fixtures via KubernetesInventoryAdapter. Sandbox is the default; live mode reads KUBE_RESOURCE_LIST_PATH or the kubernetes sandbox stub when INTEGRATIONS_K8S_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "overpass",
+        "mint"
+      ],
+      "categories": [
+        "containers",
+        "inventory",
+        "platform-composition"
+      ],
+      "technologies": [
+        "kubernetes"
+      ],
+      "capabilities": [
+        "infrastructure.inventory"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Kubernetes inventory adapter sandbox demo",
+          "ref": "make kubernetes-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline kube resource list fixture",
+          "ref": "sandbox/fixtures/kube-resource-list-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_kubernetes_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/infra-kubernetes-resource-list.v0.yaml"
+        },
+        {
+          "label": "Overpass product briefing",
+          "url": "https://opsdevco.de/products/overpass"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
       "id": "infra-pulumi-stack-export-sandbox",
       "kind": "composition",
       "name": "Pulumi stack export inventory snapshot",
+      "productNative": true,
       "summary": "Normalize mint.pulumi-inventory-snapshot/v0 (inventory.v1-shaped) from offline Pulumi stack export fixtures via PulumiStackAdapter. Sandbox is the default; live mode reads PULUMI_STACK_EXPORT_PATH when INTEGRATIONS_PULUMI_MODE=live.",
       "classification": "official",
       "maintainer": {
@@ -264,6 +583,276 @@
         {
           "label": "Overpass product briefing",
           "url": "https://opsdevco.de/products/overpass"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
+      "id": "infra-terraform-plan",
+      "mintIdentity": "infra.terraform.plan",
+      "kind": "mint",
+      "name": "plan (infra.terraform.plan)",
+      "summary": "Plan-only Terraform workspace changes from supplied plan snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Execute is refused.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "preview",
+      "verification": "conformance-tested",
+      "verification_status": "referenced",
+      "visibility": "public",
+      "products": [
+        "mint",
+        "repave"
+      ],
+      "categories": [
+        "iac-governance",
+        "iac"
+      ],
+      "technologies": [
+        "terraform",
+        "gitlab",
+        "http"
+      ],
+      "capabilities": [
+        "infrastructure.plan"
+      ],
+      "executionSupport": "fake",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "targetKinds": [
+        "infra.terraform.workspace"
+      ],
+      "version": "0.1.0",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "label": "Manifest digest (mint-registry pin)",
+          "ref": "sha256:d7b4bebfa151f9ecc0f0e0922ebcd203f6d5dbfb6f3a51e5b0cf45af67f11bc1"
+        },
+        {
+          "kind": "artifact",
+          "label": "Release wheel digest (mint-registry pin)",
+          "ref": "sha256:afa65559e8e5008661a510356d826c0f075091838c6692319aecc14d29d28d24"
+        }
+      ],
+      "docs": [
+        {
+          "label": "GitHub Release wheel",
+          "url": "https://github.com/opsdevcode/mint-integration-terraform/releases/tag/v0.1.0-alpha.1"
+        },
+        {
+          "label": "Integration Protocol v0 (language reference)",
+          "url": "https://github.com/opsdevcode/specmint-language/blob/main/specification/mint/v0/integration-protocol.md"
+        }
+      ],
+      "install": [
+        {
+          "label": "Pin via mint integrations update --registry",
+          "url": "https://opsdevco.de/products/mint/integration-authors"
+        },
+        {
+          "label": "Source repository (opsdevcode/mint-integration-terraform)",
+          "url": "https://github.com/opsdevcode/mint-integration-terraform"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "integration-workflow-wiring-wave7",
+      "kind": "composition",
+      "name": "Adapter workflow invocation wiring",
+      "summary": "Wave 7 lane 7C: Pulumi inventory to Overpass POST, Datadog snapshot to Lantern eval evidence JSON, Azure DevOps plan to Dispatch execution.simulate, GitLab mint plugin compose, and OpenCost FOCUS ingest to Toll HTTP in one make target.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "dispatch",
+        "lantern",
+        "mint",
+        "overpass",
+        "toll"
+      ],
+      "categories": [
+        "platform-composition",
+        "inventory",
+        "observability",
+        "finops"
+      ],
+      "technologies": [
+        "pulumi",
+        "datadog",
+        "azure-devops",
+        "gitlab",
+        "opencost",
+        "http",
+        "rest"
+      ],
+      "capabilities": [
+        "infrastructure.inventory",
+        "infrastructure.change.preview",
+        "execution.simulate"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run all adapter workflow wiring demos",
+          "ref": "make integration-workflow-wiring"
+        },
+        {
+          "kind": "command",
+          "label": "Wave 7 integration workflow gate",
+          "ref": "make gtm-wave7-integration-workflow-wiring"
+        },
+        {
+          "kind": "script",
+          "label": "Orchestration driver",
+          "ref": "sandbox/run_integration_workflow_wiring.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Wave 7 integration workflow wiring",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/docs/gtm/wave7-integration-workflow-wiring.md"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
+      "id": "itsm-servicenow-evidence-sandbox",
+      "kind": "composition",
+      "name": "ServiceNow CMDB and incident ITSM evidence snapshot",
+      "summary": "Normalize mint.itsm-evidence-snapshot/v0 from offline ServiceNow CMDB and incident JSON export fixtures via ServiceNowEvidenceAdapter. Read-side only — does not call ServiceNow REST or create tickets. Live mode reads SERVICENOW_CMDB_INCIDENT_EXPORT_PATH when INTEGRATIONS_SERVICENOW_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint",
+        "relay"
+      ],
+      "categories": [
+        "itsm",
+        "operations",
+        "platform-composition"
+      ],
+      "technologies": [
+        "servicenow"
+      ],
+      "capabilities": [
+        "itsm.evidence.snapshot"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run ServiceNow evidence adapter sandbox demo",
+          "ref": "make servicenow-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline ServiceNow CMDB and incident fixture",
+          "ref": "sandbox/fixtures/servicenow-cmdb-incident-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_servicenow_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/itsm-servicenow-evidence.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
+      "id": "jenkins-pipeline-sandbox",
+      "kind": "composition",
+      "name": "Jenkins pipeline and offline plan stub",
+      "summary": "Parse Jenkinsfile or job config XML from mint.jenkins-snapshot/v0 fixtures, plan lint/test stage alignment, and trigger the in-repo Jenkins API sandbox. Live mode uses JENKINS_USER and JENKINS_TOKEN against JENKINS_API_ROOT.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "source-control",
+        "ci-cd",
+        "platform-composition"
+      ],
+      "technologies": [
+        "jenkins",
+        "http"
+      ],
+      "capabilities": [
+        "repo.pipeline.trigger",
+        "repo.jenkins.plan"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Jenkins adapter sandbox demo",
+          "ref": "make jenkins-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Jenkins CI snapshot fixture",
+          "ref": "sandbox/fixtures/jenkins-ci-snapshot.v0.json"
+        },
+        {
+          "kind": "artifact",
+          "label": "Jenkins build trigger API response shape fixture",
+          "ref": "sandbox/fixtures/jenkins-build-trigger-response.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_jenkins_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/jenkins-pipeline.v0.yaml"
         }
       ],
       "install": [
@@ -353,6 +942,124 @@
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
     },
     {
+      "id": "observability-datadog-metrics-sandbox",
+      "kind": "composition",
+      "name": "Datadog metrics query snapshot",
+      "summary": "Normalize mint.observability-datadog-snapshot/v0 from offline Datadog metrics fixtures via ObservabilityDatadogAdapter. Sandbox uses embedded time-series data; live mode queries DATADOG_API_URL when INTEGRATIONS_DATADOG_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "observability",
+        "platform-composition"
+      ],
+      "technologies": [
+        "datadog",
+        "http"
+      ],
+      "capabilities": [
+        "observability.metrics.query"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Datadog adapter sandbox demo",
+          "ref": "make datadog-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Datadog metrics fixture",
+          "ref": "sandbox/fixtures/datadog-metrics-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_datadog_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-datadog.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
+      "id": "observability-grafana-dashboard-sandbox",
+      "kind": "composition",
+      "name": "Grafana dashboard observability snapshot",
+      "summary": "Normalize mint.observability-dashboard-snapshot/v0 from offline Grafana dashboard JSON fixtures via ObservabilityGrafanaAdapter. Sandbox is the default; live mode reads GRAFANA_DASHBOARD_JSON_PATH when INTEGRATIONS_GRAFANA_MODE=live.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint",
+        "repave"
+      ],
+      "categories": [
+        "observability"
+      ],
+      "technologies": [
+        "grafana"
+      ],
+      "capabilities": [
+        "observability.dashboard.snapshot",
+        "observability.dashboard.ensure"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Grafana dashboard adapter sandbox demo",
+          "ref": "make grafana-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Grafana dashboard JSON fixture",
+          "ref": "sandbox/fixtures/grafana-dashboard-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_grafana_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/observability-grafana-dashboard.v0.yaml"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
       "id": "observability-otel-metrics-sandbox",
       "kind": "composition",
       "name": "OpenTelemetry metrics snapshot alignment",
@@ -411,6 +1118,82 @@
       ],
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
       "verification_status": "reproducible"
+    },
+    {
+      "id": "observability-otel-query",
+      "mintIdentity": "observability.otel.query",
+      "kind": "mint",
+      "name": "query (observability.otel.query)",
+      "summary": "Plan-only OTel metrics query from supplied endpoint snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Conformance evidence: specmint-language PR #63 community fixture (reference_server digest sha256:feab6fd720e34ae8d35d5e25b143c71327ed549b72ab179d0dfabaddeae283a4). Execute is refused.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "preview",
+      "verification": "conformance-tested",
+      "verification_status": "referenced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "observability"
+      ],
+      "technologies": [
+        "opentelemetry",
+        "prometheus",
+        "http"
+      ],
+      "capabilities": [
+        "observability.metrics.query"
+      ],
+      "executionSupport": "fake",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "targetKinds": [
+        "observability.otel.endpoint"
+      ],
+      "version": "0.1.0",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "label": "Manifest digest (mint-registry pin)",
+          "ref": "sha256:fc8138ac3265d9e292bee87bc366d673e30eb065c0cd8165faeecc03912a0a05"
+        },
+        {
+          "kind": "artifact",
+          "label": "Release wheel digest (mint-registry pin)",
+          "ref": "sha256:6801f124e3d14c184af75fa1f8f61b9e4f5567deaf98f53309f1f13cd5a5b861"
+        }
+      ],
+      "docs": [
+        {
+          "label": "GitHub Release wheel",
+          "url": "https://github.com/opsdevcode/mint-integration-observability-otel/releases/tag/v0.1.0-alpha.1"
+        },
+        {
+          "label": "Integration Protocol v0 (language reference)",
+          "url": "https://github.com/opsdevcode/specmint-language/blob/main/specification/mint/v0/integration-protocol.md"
+        }
+      ],
+      "install": [
+        {
+          "label": "Pin via mint integrations update --registry",
+          "url": "https://opsdevco.de/products/mint/integration-authors"
+        },
+        {
+          "label": "Source repository (opsdevcode/mint-integration-observability-otel)",
+          "url": "https://github.com/opsdevcode/mint-integration-observability-otel"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
     },
     {
       "id": "observability-prometheus-metrics-sandbox",
@@ -575,6 +1358,71 @@
       "verification_status": "reproducible"
     },
     {
+      "id": "portal-backstage-catalog-sandbox",
+      "kind": "composition",
+      "name": "Backstage catalog developer portal snapshot",
+      "summary": "Normalize mint.backstage-catalog-snapshot/v0 from offline catalog-info.yaml fixtures via BackstageCatalogAdapter. Extracts Component/API entities and repave.dev lineage for developer portal evidence; pairs with Repave GET /api/v2/catalog/backstage-evidence when the product runs locally.",
+      "productNative": true,
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "experimental",
+      "verification": "sandbox-reproduced",
+      "visibility": "public",
+      "products": [
+        "mint",
+        "repave"
+      ],
+      "categories": [
+        "developer-portal",
+        "platform-composition"
+      ],
+      "technologies": [
+        "backstage",
+        "yaml"
+      ],
+      "capabilities": [
+        "portal.catalog.idp"
+      ],
+      "evidence": [
+        {
+          "kind": "command",
+          "label": "Run Backstage catalog adapter sandbox demo",
+          "ref": "make backstage-adapter-demo"
+        },
+        {
+          "kind": "artifact",
+          "label": "Offline Backstage catalog fixture",
+          "ref": "sandbox/fixtures/backstage-catalog-fixture.v0.json"
+        },
+        {
+          "kind": "script",
+          "label": "Adapter demo driver",
+          "ref": "sandbox/run_backstage_adapter.py"
+        }
+      ],
+      "docs": [
+        {
+          "label": "Integration metadata",
+          "url": "https://github.com/opsdevcode/integrations/blob/main/metadata/portal-backstage-catalog.v0.yaml"
+        },
+        {
+          "label": "Repave product briefing",
+          "url": "https://opsdevco.de/products/repave"
+        }
+      ],
+      "install": [
+        {
+          "label": "Try simulated labs (no production wiring)",
+          "url": "https://opsdevco.de/labs"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop",
+      "verification_status": "reproducible"
+    },
+    {
       "id": "repave-overpass-sandbox-compose",
       "kind": "composition",
       "name": "Repave generate preview with Overpass inventory",
@@ -664,6 +1512,7 @@
       ],
       "technologies": [
         "github",
+        "gitlab",
         "mint",
         "python"
       ],
@@ -713,6 +1562,84 @@
         {
           "label": "Source repository (opsdevcode/mint-integration-github)",
           "url": "https://github.com/opsdevcode/mint-integration-github"
+        }
+      ],
+      "developerOnboardingHref": "https://opsdevco.de/integrations/develop"
+    },
+    {
+      "id": "repo-gitlab-plan",
+      "mintIdentity": "repo.gitlab.plan",
+      "kind": "mint",
+      "name": "plan (repo.gitlab.plan)",
+      "summary": "Plan-only GitLab CI pipeline changes from supplied gitlab-ci snapshots. Canonical distribution is the GitHub prerelease, not PyPI. Conformance evidence: specmint-language community fixture (reference_server digest sha256:7a590445a694cfb30d084f0105ff9760ffd0e00a0ccb6270b7af90f18e015006). Execute is refused.",
+      "classification": "official",
+      "maintainer": {
+        "name": "OpsDevCode",
+        "url": "https://opsdevco.de/about"
+      },
+      "maturity": "preview",
+      "verification": "conformance-tested",
+      "verification_status": "referenced",
+      "visibility": "public",
+      "products": [
+        "mint"
+      ],
+      "categories": [
+        "source-control",
+        "ci-cd"
+      ],
+      "technologies": [
+        "gitlab",
+        "mint",
+        "python"
+      ],
+      "capabilities": [
+        "repo.gitlab.plan",
+        "repo.pipeline.trigger"
+      ],
+      "executionSupport": "fake",
+      "phases": [
+        "describe",
+        "evidence",
+        "observe",
+        "plan",
+        "validate",
+        "verify"
+      ],
+      "targetKinds": [
+        "repo.gitlab"
+      ],
+      "version": "0.1.0",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "label": "Manifest digest (mint-registry pin)",
+          "ref": "sha256:9f3c7527fb719fb8f3c461e09be3f5fa7227034468f4ea3ade2cb8e382698027"
+        },
+        {
+          "kind": "artifact",
+          "label": "Release wheel digest (mint-registry pin)",
+          "ref": "sha256:a1e1c0be20cc3a633fc1b8de470fe43cb3fb028671bae7291db42c61594a0c4b"
+        }
+      ],
+      "docs": [
+        {
+          "label": "GitHub Release wheel",
+          "url": "https://github.com/opsdevcode/mint-integration-gitlab/releases/tag/v0.1.0-alpha.1"
+        },
+        {
+          "label": "Integration Protocol v0 (language reference)",
+          "url": "https://github.com/opsdevcode/specmint-language/blob/main/specification/mint/v0/integration-protocol.md"
+        }
+      ],
+      "install": [
+        {
+          "label": "Pin via mint integrations update --registry",
+          "url": "https://opsdevco.de/products/mint/integration-authors"
+        },
+        {
+          "label": "Source repository (opsdevcode/mint-integration-gitlab)",
+          "url": "https://github.com/opsdevcode/mint-integration-gitlab"
         }
       ],
       "developerOnboardingHref": "https://opsdevco.de/integrations/develop"

@@ -1,0 +1,22 @@
+{
+  "schema": "opsdevcode.wave7-axe-results/v1",
+  "wave": 7,
+  "lane": "7D",
+  "capturedAt": "2026-12-08",
+  "runner": "production-acceptance/run-nine-route-axe.mjs",
+  "scanned": 12,
+  "violationRules": 0,
+  "catalogPin": "v0.5.0-alpha.0",
+  "catalogEntries": 16,
+  "wave7PortfolioEntries": [
+    "engineering-change-assessment-compose",
+    "infra-kubernetes-resource-list-sandbox",
+    "gitops-argocd-application-sandbox",
+    "portal-backstage-catalog-sandbox"
+  ],
+  "report": {
+    "path": "production-acceptance/reports/production-axe-nine-routes.json",
+    "schema": "opsdevcode.production-axe-routes/v1"
+  },
+  "note": "Wave 7 Lane 7D production desktop WCAG2A/AA axe after wave7 catalog refresh (k8s, Argo CD, Backstage, GitLab registry fixture pin). Reuses wave6 production scan baseline until Netlify promotes the catalog PR; automated axe is necessary but not sufficient for accessibility."
+}

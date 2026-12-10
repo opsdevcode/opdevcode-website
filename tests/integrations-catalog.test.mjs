@@ -11,7 +11,7 @@ function read(rel) {
   return readFileSync(join(root, rel), 'utf8')
 }
 
-describe('integration catalog (Track 7D)', () => {
+describe('integration catalog (Track 7D / wave 8)', () => {
   it('ships machine-readable catalog data and portfolio source', () => {
     const bundle = JSON.parse(read('data/integration-catalog.v0.json'))
     assert.equal(bundle.schema, 'opsdevcode.integration-catalog/v0')
@@ -19,20 +19,32 @@ describe('integration catalog (Track 7D)', () => {
     const ids = new Set(bundle.entries.map((entry) => entry.id))
     assert.ok(ids.has('local-sandbox-ensure-marker'))
     assert.ok(ids.has('repo-github-plan'))
-    assert.ok(ids.has('infra-pulumi-stack-export-sandbox'))
-    assert.ok(ids.has('observability-otel-metrics-sandbox'))
-    assert.ok(ids.has('azure-devops-pipeline-sandbox'))
+    assert.ok(ids.has('infra-terraform-plan'))
+    assert.ok(ids.has('observability-otel-query'))
     assert.ok(ids.has('repave-overpass-sandbox-compose'))
     assert.ok(ids.has('overpass-toll-inventory-spend-compose'))
     assert.ok(ids.has('observability-prometheus-metrics-sandbox'))
     assert.ok(ids.has('gitlab-ci-pipeline-sandbox'))
     assert.ok(ids.has('economics-opencost-allocation-sandbox'))
+    assert.ok(ids.has('engineering-change-assessment-compose'))
+    assert.ok(ids.has('infra-kubernetes-resource-list-sandbox'))
+    assert.ok(ids.has('gitops-argocd-application-sandbox'))
+    assert.ok(ids.has('portal-backstage-catalog-sandbox'))
+    assert.ok(ids.has('repo-gitlab-plan'))
+    assert.ok(ids.has('jenkins-pipeline-sandbox'))
+    assert.ok(ids.has('gitops-flux-deployment-sandbox'))
+    assert.ok(ids.has('observability-grafana-dashboard-sandbox'))
+    assert.ok(ids.has('itsm-servicenow-evidence-sandbox'))
+    const changeAssessment = bundle.entries.find(
+      (entry) => entry.id === 'engineering-change-assessment-compose'
+    )
+    assert.equal(changeAssessment.productNative, true)
     assert.equal(existsSync(join(root, 'catalog/fixtures/integration-portfolio.v0.json')), true)
     assert.equal(
-      existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.3.0-alpha.0.json')),
+      existsSync(join(root, 'catalog/fixtures/mint-registry-records-v0.5.0-alpha.0.json')),
       true
     )
-    assert.equal(bundle.mintRegistryPin.tag, 'v0.3.0-alpha.0')
+    assert.equal(bundle.mintRegistryPin.tag, 'v0.5.0-alpha.0')
   })
 
   it('publishes searchable directory routes and primary nav link', () => {
