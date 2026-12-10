@@ -1,0 +1,7 @@
+{
+  "public_host": "repave.opsdevco.de",
+  "enabled": false,
+  "static_origin": "https://repave-opsdevco.netlify.app",
+  "runtime_origin": "https://existing-runtime-origin.invalid",
+  "notes": "enabled stays false. Do not publish this file and do not create a new hostname. Replace runtime_origin with the current cluster origin behind repave.opsdevco.de before any cutover. That origin is not named here because this repository does not own the ingress."
+}

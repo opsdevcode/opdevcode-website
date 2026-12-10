@@ -7,3 +7,5 @@ dist/
 out/
 a11y-results/
 tsconfig.tsbuildinfo
+
+__pycache__/
