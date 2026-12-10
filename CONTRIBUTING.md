@@ -89,6 +89,7 @@ Standing review rule (also in `.cursor/rules/html-pr-review.mdc`):
 - Reuse existing pages. Do not create thin pages just to retire an anchor.
 - Links navigate; buttons act. Keep native new-tab behavior on external URLs.
 - Accept a change only after desktop, mobile menu, keyboard (focus, skip link, Escape), direct URL load, Back, and product-selection journeys work.
+- Public marketing and documentation sites must not show a hosting-provider promotional badge, including "Powered by Netlify". Turn the badge off in the Netlify project settings. Do not upgrade the plan to remove it. If that setting is locked, use a script-src policy that does not allow unsafe-inline, and do not weaken an existing policy to do so. Verify in a fresh browser session on desktop and mobile.
 
 For CLI-based deploy and domain setup, see [docs/CLI-SETUP.md](docs/CLI-SETUP.md).
 
