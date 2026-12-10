@@ -84,7 +84,7 @@ def test_production_config_preserves_canonical_host_and_https() -> None:
     config = load_config_text(CUTOVER.read_text(encoding="utf-8"))
     assert config.public_host == "repave.opsdevco.de"
     assert config.static_origin.origin.startswith("https://")
-    assert config.runtime_origin.origin.startswith("https://")
+    assert config.runtime_origin.origin == "https://existing-runtime-origin.invalid"
     assert config.enabled is False
 
 
